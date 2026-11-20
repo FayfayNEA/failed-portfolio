@@ -46,9 +46,6 @@ function ProjectCard({ project, index }: { project: ProjectEntry; index: number 
 
         {/* Card body */}
         <div className="px-4 py-3.5">
-          <p className="mb-0.5 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">
-            {project.year}
-          </p>
           <p className="mb-1 text-[0.88rem] font-medium leading-snug text-zinc-900 group-hover:text-zinc-700 transition-colors">
             {project.title}
           </p>
@@ -76,12 +73,9 @@ export function CategoryProjectsFooter({
   const categoryHref = CATEGORY_HREFS[cat] ?? `/${category}`;
 
   return (
-    <div className="mt-19 border-t border-zinc-200/50 pt-14 pb-4">
+    <div className="mt-19 pt-14 pb-4">
       {/* Header row */}
       <div className="mb-8 flex items-baseline justify-between gap-4">
-        <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">
-          more in {categoryLabel}
-        </p>
         <Link
           href={categoryHref}
           className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400 underline underline-offset-2 transition-colors hover:text-zinc-600"

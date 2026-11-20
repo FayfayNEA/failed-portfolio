@@ -69,7 +69,6 @@ export default function IrisWorldPage() {
                   ["Build",    "esbuild"],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <p className="mb-1 font-sans text-[10px] font-normal uppercase tracking-[0.16em] text-[#A0A0A0]">{label}</p>
                     <p className="text-[0.8125rem] font-normal leading-snug text-zinc-950">{value}</p>
                   </div>
                 ))}

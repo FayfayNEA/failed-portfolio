@@ -177,7 +177,6 @@ function TradingDashboard({ visible }: { visible: boolean }) {
               transition={{ delay: 0.15, duration: 0.3 }}
             >
               <div className="mb-1 flex items-center gap-1">
-                <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-zinc-400">Portfolio · 1D</span>
                 <div className="ml-auto flex gap-0.5">
                   {["1D", "1W", "1M", "1Y"].map((tf, i) => (
                     <span
@@ -298,7 +297,6 @@ export function EtradeComparisonDiagram() {
       <div className="relative z-[1] flex flex-col gap-0">
         {/* The trader's task */}
         <div className="border-b border-zinc-200/50 px-3 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">A swing trader sits down to trade</p>
           <p className="mt-1 text-[0.82rem] italic text-zinc-600">
             &ldquo;Just let me check one position and place a single trade.&rdquo;
           </p>
@@ -309,7 +307,6 @@ export function EtradeComparisonDiagram() {
           {/* Today — legacy platform */}
           <div className="border-b border-zinc-200/40 p-5 md:border-b-0 md:border-r">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#e05252]/80">Today · Display Disorder</p>
               <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
                 everything at once
               </span>
@@ -326,7 +323,6 @@ export function EtradeComparisonDiagram() {
           {/* Goal — organized dashboard */}
           <div className="p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-violet-600/80">Goal · Systemic Clarity</p>
               <span
                 className={[
                   "rounded-full px-2.5 py-0.5 font-mono text-[8px] ring-1 transition-colors duration-300",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { useLiquidGlassRefraction } from "@/components/liquid-glass-refraction";
 
 const LINKS = [
   { href: "/", label: "home" },
@@ -34,6 +35,8 @@ export function LiquidGlassNav() {
   const isDark      = pathname.startsWith("/work/fither") || pathname === "/orb";
   const isLiveTool  = pathname === "/teatimer" || pathname === "/orb" || pathname.startsWith("/work/fither");
 
+  const barRef = useRef<HTMLDivElement>(null);
+  const glass = useLiquidGlassRefraction(barRef);
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Lets the nav-section show once the expand animation finishes
   // (overflow stays hidden while the width animates).
@@ -127,12 +130,14 @@ export function LiquidGlassNav() {
         {/* Frosted white shell */}
         <div className="relative rounded-full">
           {/* Bar */}
+          {glass.filter}
           <div
+            ref={barRef}
             className={cn(
               "relative isolate overflow-hidden rounded-full border",
               isDark
                 ? "liquid-glass-surface-dark"
-                : "liquid-glass-surface"
+                : cn("liquid-glass-surface", glass.enabled && "lg-refract")
             )}
           >
             <motion.div layout transition={{ layout: { duration: reduced ? 0 : 0.55, ease: [0.23, 1, 0.32, 1] } }} className="relative flex min-w-0 items-center gap-0 px-3 py-2 md:px-6 md:py-2.5">

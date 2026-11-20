@@ -144,113 +144,10 @@ export default function NightterrorsPage() {
           ),
         },
         {
-          id: "research",
-          label: "THE RESEARCH",
-          content: (
-            <>
-              <h2 className="mb-2 font-mono font-medium text-[1.4rem] leading-[1.2] tracking-[-0.02em] text-zinc-950">
-                Target User
-              </h2>
-              <PersonaCards
-                personas={JSON.stringify([
-                  {
-                    name: "Isabella",
-                    photo: "/nightterrors/user for n1ghtterrors.JPEG",
-                    photoScale: 1.5,
-                    photoOffsetY: "-40%",
-                    age: "21",
-                    role: "Environmental Studies Student",
-                    photoCaption: "Portrait generated with Gemini",
-                    bullets: [
-                      "The site feels intentionally chaotic, but key controls (menu vs cart) aren't equally discoverable.",
-                      "The typeface matches the brand, yet long reading moments become tiring without clearer hierarchy.",
-                      "Unconventional interactions are exciting, but she needs small cues to understand what's clickable and what comes next.",
-                    ],
-                  },
-                ])}
-                accent="black"
-                variant="keycards"
-                rightColumnHeading="Frustrations"
-                hmw="How might we create a website which encapsulates the raw edge of N1ghtterrors clothes?"
-                hmw-answer="By creating a unique website with atypical interactions and graphics which mimic the clothes."
-              />
-
-              <h2 className="mt-14 mb-2 font-mono font-medium text-[1.4rem] leading-[1.2] tracking-[-0.02em] text-zinc-950">
-                Collage
-              </h2>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://framerusercontent.com/images/1jDQdQtoryMLpiSEBBAskaF7qSg.png?width=1512&height=799"
-                alt="N1ghtterrors inspiration collage"
-                className="mx-auto my-8 block w-full max-w-[min(920px,calc(100vw-1.5rem))] rounded-2xl object-contain shadow-[0_4px_32px_-8px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]"
-              />
-              <p className="-mt-4 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">
-                Created with Photoshop
-              </p>
-              
-
-            </>
-          ),
-        },
-        {
           id: "how-might-we",
           label: "HOW MIGHT WE",
           navOnly: true,
           content: null,
-        },
-        {
-          id: "user-testing",
-          label: "USER TESTING",
-          content: (
-            <>
-              <h2 className="mb-2 font-mono font-medium text-[1.4rem] leading-[1.2] tracking-[-0.02em] text-zinc-950">
-                Tested with the brand community and first-time buyers.
-              </h2>
-
-              <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-stretch sm:gap-6">
-                {[
-                  {
-                    stat: "38%",
-                    insight: "Didn't recognise the menu as clickable until prompted — the affordance relied on convention, not visual design.",
-                    next: "Next: visual affordance added while preserving the typographic treatment",
-                  },
-                  {
-                    stat: "63%",
-                    insight: "Found the menu through convention or trial — most users got there, but without a clear visual cue guiding them.",
-                    next: "Next: make the interaction legible without flattening the aesthetic",
-                  },
-                  {
-                    stat: "50%",
-                    insight: "Of launch inventory sold in the first week — the site carried the brand's edge directly into the purchase flow.",
-                    next: "Next: restock cycle and inventory tracking automated in v2",
-                  },
-                  {
-                    stat: "0",
-                    insight: "Redesign requests from the brand after delivery — the visual language landed on first delivery.",
-                    next: "Next: v2 scoped for expanded merch integration",
-                  },
-                ].map(({ stat, insight, next }) => (
-                  <div
-                    key={stat + next}
-                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/50 bg-white/[0.07] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.08),inset_0_1px_0_0_rgba(255,255,255,0.40)] ring-[0.5px] ring-black/[0.04] backdrop-blur-xl backdrop-saturate-110"
-                  >
-                    <div className="flex flex-1 flex-col bg-zinc-900/[0.03] px-5 py-4">
-                      <p className="text-[0.82rem] leading-[1.65] text-zinc-800">
-                        <span className="mb-1.5 block font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] text-zinc-950">
-                          {stat}
-                        </span>
-                        {insight}
-                      </p>
-                    </div>
-                    <div className="mt-auto shrink-0 border-t border-white/40 bg-white/[0.22] px-5 py-4">
-                      <p className="font-mono text-[0.7rem] tracking-[0.04em] text-zinc-500">{next}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </>
-          ),
         },
         {
           id: "engineering",
@@ -293,20 +190,6 @@ export default function NightterrorsPage() {
               </div>
 
           
-              {/* Key learnings, zinc/dark, mirroring Buddy's violet cards */}
-              <div className="space-y-4">
-                {KEY_LEARNINGS.map(({ heading, body }) => (
-                  <div
-                    key={heading}
-                    className="rounded-xl bg-zinc-100 p-5 ring-1 ring-zinc-200/70"
-                  >
-                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500">
-                      {heading}
-                    </p>
-                    <p className="text-[0.85rem] font-medium leading-relaxed text-zinc-800">{body}</p>
-                  </div>
-                ))}
-              </div>
             </>
           ),
         },
@@ -346,7 +229,6 @@ export default function NightterrorsPage() {
                   },
                 ].map(({ decision, chose, alt, why }) => (
                   <div key={decision} className="rounded-2xl border border-zinc-200/60 bg-white/60 p-5 backdrop-blur-sm">
-                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{decision}</p>
                     <div className="mb-3 flex flex-wrap items-center gap-2">
                       <span className="rounded-full bg-zinc-900/[0.08] px-2.5 py-1 font-mono text-[0.7rem] text-zinc-800 ring-1 ring-zinc-300/50">{chose}</span>
                       <span className="font-mono text-[0.65rem] text-zinc-300">vs</span>
@@ -402,61 +284,6 @@ export default function NightterrorsPage() {
           ),
         },
         {
-          id: "impact",
-          label: "IMPACT",
-          content: (
-            <>
-              <h2 className="mb-6 text-[clamp(1.1rem,2.2vw,1.45rem)] font-medium leading-[1.25] tracking-[-0.03em] text-zinc-950">
-                A live site that the band actively uses and promotes.
-              </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {[
-                  { stat: "50%", label: "of launch inventory sold in week one" },
-                  { stat: "38%", label: "of users needed a navigation cue. Fixed post-testing without a layout change." },
-                  { stat: "0", label: "redesign requests after delivery" },
-                ].map(({ stat, label }) => (
-                  <div key={stat} className="rounded-2xl bg-zinc-900/[0.06] p-6 ring-1 ring-zinc-300/40">
-                    <p className="mb-1 font-mono text-[2rem] font-medium leading-none tracking-[-0.04em] text-zinc-900">{stat}</p>
-                    <p className="text-[0.82rem] font-medium text-zinc-600">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </>
-          ),
-        },
-        {
-          id: "what-i-learned",
-          label: "WHAT I LEARNED",
-          content: (
-            <ol className="mt-2 w-full space-y-4">
-              {[
-                {
-                  title: "Brand fidelity over personal style",
-                  body: "N1ghtterrors has a specific visual language, raw, nocturnal, confrontational. The job was to serve that language, not impose my own aesthetic. Learning when to disappear as a designer is as important as knowing when to lead.",
-                },
-                {
-                  title: "Motion is meaning",
-                  body: "Every animation on the site was chosen to feel like the music: abrupt, textured, unresolved. Motion that matches the emotional register of the brand communicates something copy never can.",
-                },
-                {
-                  title: "Shipped work teaches what mockups don't",
-                  body: "Seeing the site live on real devices, in real contexts, revealed edge cases no Figma frame anticipates. Building and shipping is the fastest feedback loop available.",
-                },
-              ].map((card, i) => (
-                <li key={card.title}>
-                  <div className="flex gap-5 rounded-2xl bg-zinc-900/5 p-6 ring-1 ring-zinc-200/60">
-                    <span className="mt-0.5 flex-shrink-0 font-mono text-[0.75rem] font-medium text-zinc-500">{i + 1}</span>
-                    <div className="min-w-0">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{card.title}</p>
-                      <p className="text-[0.9rem] font-medium leading-[1.65] text-zinc-700">{card.body}</p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ),
-        },
-        {
           id: "considerations",
           label: "CONSIDERATIONS",
           hideFromNav: true,
@@ -464,16 +291,13 @@ export default function NightterrorsPage() {
             <>
               {/* Header row */}
               <div className="mb-1 hidden grid-cols-[1fr_1.2fr_1.4fr] gap-px md:grid">
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Goal Pillar</p>
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Design Intervention</p>
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Potential Impact</p>
               </div>
 
               <div className="mb-12 overflow-hidden rounded-2xl ring-1 ring-zinc-300/40">
                 {PILLARS.map(({ n, pillar, interventions, impact }, i, arr) => (
                   <div
                     key={pillar}
-                    className={`grid grid-cols-1 gap-0 md:grid-cols-[1fr_1.2fr_1.4fr] ${i < arr.length - 1 ? "border-b border-zinc-200/50" : ""}`}
+                    className={`grid grid-cols-1 gap-0 md:grid-cols-[1fr_1.2fr_1.4fr] ${i < arr.length - 1 ? "" : ""}`}
                   >
                     <div className="flex items-start gap-3 bg-zinc-900/[0.04] px-5 py-5 md:border-r md:border-zinc-200/50">
                       <span className="mt-0.5 font-mono text-[0.65rem] text-zinc-400/70">{n}</span>
@@ -494,7 +318,6 @@ export default function NightterrorsPage() {
               </div>
 
               <div className="mb-10 rounded-2xl border-[0.5px] border-white/70 bg-white/[0.26] p-5 shadow-[0_18px_60px_-26px_rgba(0,0,0,0.18),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-                <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">Tradeoff made</p>
                 <p className="text-[0.88rem] leading-relaxed text-zinc-600">
                   Unconventional navigation was chosen over standard menu patterns. The gain: a site that felt genuinely like the brand, not a template with a dark theme applied. The cost: the menu wasn't immediately discoverable and needed post-testing copy fixes to surface the entry point without breaking the aesthetic. That fix was a few lines of copy, not a layout change — which confirmed the core direction was right. Discoverability was a solvable problem. Sacrificing the brand register would not have been.
                 </p>

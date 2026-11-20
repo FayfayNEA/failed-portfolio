@@ -21,6 +21,9 @@ export type BreadcrumbSegment = {
  *   ]} />
  */
 export function CaseBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) {
+  // Retired: every page now has the one path at the top left (PathCrumb), so the
+  // pages don't repeat it. Kept so the pages that still render it don't break.
+  if (segments.length >= 0) return null;
   return (
     <nav
       aria-label="Breadcrumb"

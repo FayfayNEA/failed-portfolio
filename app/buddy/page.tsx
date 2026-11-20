@@ -32,15 +32,9 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "project-overview", label: "PROJECT OVERVIEW" },
-  { id: "the-challenge", label: "THE CHALLENGE" },
-  { id: "the-research", label: "THE RESEARCH" },
   { id: "the-solution", label: "IDEATION" },
-  { id: "user-testing", label: "USER TESTING" },
   { id: "engineering", label: "ENGINEERING" },
-  { id: "hardware", label: "HARDWARE" },
   { id: "final-product", label: "FINAL PRODUCT" },
-  { id: "what-i-learned", label: "WHAT I LEARNED" },
-  { id: "impact", label: "IMPACT" },
   { id: "bibliography", label: "BIBLIOGRAPHY" },
 ];
 
@@ -368,12 +362,10 @@ const BIBLIOGRAPHY = [
 
 /* ---------- tiny helpers ---------- */
 
+/** Section eyebrows are retired: sections open straight on their content. */
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-6 font-sans text-[10px] font-normal uppercase tracking-[0.18em] text-[#A0A0A0]">
-      {children}
-    </p>
-  );
+  void children;
+  return null;
 }
 
 /** Case-study intro copy (matches ManualProjectPage / Eidolon). */
@@ -392,7 +384,7 @@ function buddyStatCard(hi: boolean) {
 }
 
 function Divider() {
-  return <div className="mt-19 mb-0 h-px w-full bg-zinc-200/50" />;
+  return <div aria-hidden className="mt-19" />;
 }
 
 /* eslint-disable @next/next/no-img-element */
@@ -480,8 +472,8 @@ export default function BuddyPage() {
         className={cn(
           "pb-40 font-sans antialiased",
           "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0 max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3 max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
-          "min-[1001px]:ml-[calc(30px+max(22rem,12.5vw))] min-[1001px]:min-w-0 min-[1001px]:max-w-none min-[1001px]:pt-[50px]",
-          "min-[1001px]:pl-[max(0.75rem,calc((100vw-min(900px,96vw))/2-30px-max(22rem,12.5vw)))] min-[1001px]:pr-12"
+          "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)] min-[1001px]:pt-[calc(2rem+50px)]",
+          "min-[1001px]:px-6"
         )}
       >
 
@@ -490,7 +482,7 @@ export default function BuddyPage() {
           <div className="w-full max-w-[min(1216px,calc(100vw-1.5rem))]">
             <p
               className={cn(
-                "mb-8 mt-0 w-full text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600"
+                "mb-8 mt-0 w-full text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600"
               )}
             >
               {BUDDY_DESCRIPTION}
@@ -509,9 +501,6 @@ export default function BuddyPage() {
         <div className="mb-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
           {METADATA_ROWS.map(({ label, value }) => (
             <div key={label}>
-              <p className="mb-2 font-sans text-[10px] font-normal uppercase tracking-[0.16em] text-[#A0A0A0]">
-                {label}
-              </p>
               <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
                 {value}
               </p>
@@ -609,151 +598,11 @@ export default function BuddyPage() {
 
         <Divider />
 
-        {/* THE CHALLENGE */}
-        <section id="the-challenge" className="scroll-mt-24">
-          <CaseChallengeDisclosure variant="display" summary="One of the largest bottlenecks in design is miscommunication, what if we could create a tool to rectify this issue?" />
-          <p className="mt-5 max-w-[min(56rem,100%)] text-[1.05rem] font-normal leading-[1.55] text-zinc-800">
-            We could create a tool that generates visual interpretations of conversation, helping users surface cultural bias and reach shared understanding faster than words alone.
-          </p>
-        </section>
-
-        <Divider />
-
-        {/* THE RESEARCH, problems/solutions diagrams first, participant + HMW below */}
-        <section id="the-research" className="scroll-mt-24">
-          <SectionLabel>The Research</SectionLabel>
-          
-
-          <PersonaCards
-            className="!mt-19"
-            accent="violet"
-            variant="liquid"
-            rightColumnHeading="Frustrations"
-            personas={JSON.stringify([
-              {
-                name: "Soren",
-                photo: "/buddy/user for buddy.JPEG",
-                age: "27",
-                role: "Industrial Designer at USM",
-                bullets: [
-                  "Hard to regain alignment when spoken ideas are interpreted differently by each teammate.",
-                  "Little visibility into what was actually agreed on once a working session ends.",
-                  "Good work still feels like it stalls when concepts are lost to misarticulation or memory.",
-                ],
-              },
-            ])}
-          />
-
-          <div className="mt-19 scroll-mt-24 rounded-2xl border border-white/55 bg-white/[0.12] p-8 shadow-[0_0_28px_-10px_rgba(139,92,246,0.22),0_8px_32px_-8px_rgba(0,0,0,0.06),inset_0_1px_0_0_rgba(255,255,255,0.55)] ring-[0.5px] ring-violet-300/30 backdrop-blur-xl backdrop-saturate-125 transition-shadow duration-300 hover:shadow-[0_0_72px_-6px_rgba(139,92,246,0.55),0_8px_32px_-8px_rgba(0,0,0,0.08),inset_0_1px_0_0_rgba(255,255,255,0.55)] hover:ring-violet-300/60">
-            <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-violet-600/60">
-              How Might We
-            </p>
-            <p className="text-[clamp(1.2rem,2.6vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.03em] text-violet-700/80">
-              Improve group communication by clarifying ideas visually through real-time LLM image generation?
-            </p>
-            <p className="mt-4 text-[0.85rem] leading-relaxed text-violet-800/50">
-              By giving every spoken idea a visual form the moment it leaves the room.
-            </p>
-          </div>
-
-
-
-
-        </section>
-
-        <Divider />
-
         {/* IDEATION */}
         <section id="the-solution" className="scroll-mt-24">
           <SectionLabel>Ideation</SectionLabel>
 
-          <h2 className="mb-2 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
-            Low-Fi Wireframes
-          </h2>
-          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-            Early Drawings
-          </p>
-
-          <div className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              {
-                n: "01",
-                area: "Familiar Layout",
-                detail: "Zero learning curve.",
-              },
-              {
-                n: "02",
-                area: "Visual Output",
-                detail: "Pictures over text.",
-              },
-              {
-                n: "03",
-                area: "On-device Audio",
-                detail: "Nothing leaves the room.",
-              },
-              {
-                n: "04",
-                area: "Passive Form",
-                detail: "Ambient, never the focus.",
-              },
-            ].map(({ n, area, detail }) => (
-              <div key={n} className="rounded-xl border border-zinc-300/60 bg-transparent p-5 shadow-[0_2px_16px_-8px_rgba(0,0,0,0.08)]">
-                <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{n}</p>
-                <p className="mb-2 text-[0.88rem] font-medium leading-snug text-zinc-950">{area}</p>
-                <p className="text-[0.75rem] leading-relaxed text-zinc-600">{detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mx-auto w-full max-w-[min(920px,calc(100vw-1.5rem))]">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,300px)_1fr] lg:items-start lg:gap-8">
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-lime-600/70">
-                    Iteration 1
-                  </p>
-                  <span className="rounded-full bg-lime-500/10 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.15em] text-lime-700 ring-1 ring-lime-300/40">
-                    Selected for construction
-                  </span>
-                </div>
-                <ImageLightbox
-                  src="/buddy/c2f6280b-4888-4ae9-b642-f4c0a7be4e6d-0.jpg"
-                  alt="Buddy iteration 1, dial and on/off variants"
-                  imgClassName={SKETCH_IMG_VERTICAL}
-                  wrapperClassName="overflow-hidden !rounded-2xl"
-                />
-                <p className="text-center text-[0.72rem] leading-snug text-zinc-500">Dial for changing through iterations, button for on/off on top, and version with an on/off and commit button on the front.</p>
-              </div>
-
-              <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5">
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">Iteration 3</p>
-                <ImageLightbox
-                  src="/buddy/c2f6280b-4888-4ae9-b642-f4c0a7be4e6d-1.jpg"
-                  alt="Buddy iteration 3, send button and on/off on the front"
-                  imgClassName={SKETCH_IMG_HORIZONTAL}
-                  wrapperClassName="overflow-hidden !rounded-2xl"
-                />
-                <p className="text-center text-[0.72rem] leading-snug text-zinc-500">Send button and an on/off on the front.</p>
-              </div>
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">Iteration 4</p>
-                <ImageLightbox
-                  src={encodeURI("/buddy/Screenshot 2026-05-14 232311.png")}
-                  alt="Buddy iteration 4, basic set up with visual as main portion"
-                  imgClassName={SKETCH_IMG_HORIZONTAL}
-                  wrapperClassName="overflow-hidden !rounded-2xl"
-                />
-                <p className="text-center text-[0.72rem] leading-snug text-zinc-500">Basic set up with visual as main portion.</p>
-              </div>
-              </div>
-            </div>
-          </div>
-          <p className="mt-5 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">
-            Hand-drawn sketches
-          </p>
-
-          <div id="why" className="mt-19 scroll-mt-24">
+          <div id="why" data-keep-colour className="scroll-mt-24">
             <h2 className="mb-3 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
               Design Decisions
             </h2>
@@ -768,74 +617,6 @@ export default function BuddyPage() {
             </div>
           </div>
 
-          <h2 className="mb-8 mt-19 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
-            Hi-Fi Mockups
-          </h2>
-
-          <div className="mx-auto w-full max-w-[min(920px,calc(100vw-1.5rem))] space-y-12">
-            <IterationVideoFrame
-              src="/buddy/wrHrmZ69AdkxtkdsugFkXXvlfQ.mp4"
-              caption="First iteration, prototyped in Figma"
-            />
-            <IterationVideoFrame
-              src="/buddy/antoher.mp4"
-              caption="Second iteration, running locally, built with React and FastAPI"
-            />
-          </div>
-        </section>
-
-        <Divider />
-
-        {/* USER TESTING */}
-        <section id="user-testing" className="scroll-mt-24">
-          <SectionLabel>User Testing</SectionLabel>
-          <h2 className={CASE_INTRO_H2}>
-            Tested with a group of designers and engineers during a live working session.
-          </h2>
-          {/* Testing cards */}
-          <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-stretch sm:gap-6">
-            {USER_TESTING.map(({ n, stat, insight, action, nextTag }) => (
-              <div
-                key={n}
-                className="flex h-full flex-col overflow-hidden rounded-xl border border-white/50 bg-white/[0.07] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.08),inset_0_1px_0_0_rgba(255,255,255,0.40)] ring-[0.5px] ring-black/[0.04] backdrop-blur-xl backdrop-saturate-110"
-              >
-                <div className="flex flex-1 flex-col bg-violet-500/[0.04] px-5 py-4">
-                  <p className="text-[0.82rem] leading-[1.65] text-zinc-800">
-                    <span className="mb-1.5 block font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] text-violet-600">
-                      {stat}
-                    </span>
-                    {insight}
-                  </p>
-                </div>
-                <div className="mt-auto shrink-0 border-t border-white/40 bg-white/[0.22] px-5 py-4">
-                  {nextTag && (
-                    <p className="font-mono text-[0.7rem] tracking-[0.04em] text-violet-600/60">{nextTag.replace("→ ", "")}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Reactions */}
-          <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Some thinkable quotes</p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-violet-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(139,92,246,0.18)]">
-              <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                &ldquo;I stopped taking notes halfway through and just focused on the convo.&rdquo;
-              </p>
-            </div>
-            <div className="rounded-xl border border-violet-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(139,92,246,0.18)]">
-              <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                &ldquo;The diagram it made was close but not exactly what we were saying.&rdquo;
-              </p>
-            </div>
-            <div className="rounded-xl border border-violet-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(139,92,246,0.18)]">
-              <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                &ldquo;I&apos;d want this on my phone so I could reference it throughout the day.&rdquo;
-              </p>
-            </div>
-          </div>
-
         </section>
 
         <Divider />
@@ -844,7 +625,6 @@ export default function BuddyPage() {
         <section id="engineering" className="scroll-mt-24">
           <SectionLabel>Engineering</SectionLabel>
 
-          <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Stack decisions</p>
           <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               {
@@ -873,7 +653,6 @@ export default function BuddyPage() {
               },
             ].map(({ decision, chose, alt, why }) => (
               <div key={decision} className="rounded-xl border border-zinc-200/60 bg-white/60 p-5 backdrop-blur-sm">
-                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{decision}</p>
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[0.7rem] text-violet-800 ring-1 ring-violet-300/40">{chose}</span>
                   <span className="font-mono text-[0.65rem] text-zinc-300">vs</span>
@@ -918,59 +697,7 @@ export default function BuddyPage() {
           <p className="mb-10 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">
             Diagrams made with Mermaid.js (rendered from Python)
           </p>
-          <div className="mb-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6">
-            <CodeBlock code={CODE_SYSTEM_PROMPT} className="my-0 h-full min-h-0" />
-            <CodeBlock code={CODE_PDF_EXPORT} className="my-0 h-full min-h-0" />
-          </div>
 
-          <div className="mt-19 space-y-4">
-            {KEY_LEARNINGS.map(({ heading, body }, i) => (
-              <div
-                key={heading}
-                className={
-                  i === 1
-                    ? "rounded-xl bg-violet-500/[0.08] p-5 ring-1 ring-violet-300/35"
-                    : "rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
-                }
-              >
-                <p className={`font-mono text-[9px] uppercase tracking-[0.18em] mb-3 ${i === 1 ? "text-violet-700/85" : "text-zinc-400"}`}>
-                  {heading}
-                </p>
-                <p className={`text-[0.85rem] leading-relaxed ${i === 1 ? "text-violet-950" : "text-zinc-950"}`}>{body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <Divider />
-
-        {/* HARDWARE */}
-        <section id="hardware" className="scroll-mt-24">
-          <SectionLabel>Hardware</SectionLabel>
-
-          <h2 className="font-mono font-medium text-[1.4rem] leading-[1.2] tracking-[-0.02em] text-zinc-950 mb-2">
-            Progress Photos
-          </h2>
-          <p className="text-[0.85rem] leading-relaxed text-zinc-500 mb-8">
-            I designed and 3D-printed the enclosure around a Raspberry Pi. Hardware constraints forced architectural clarity that cloud deployment never would have.
-          </p>
-
-          <div className="mt-19 mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
-            <ProjectGalleryRow
-              images={HARDWARE_PROGRESS_GALLERY}
-              theme="violet"
-              glassVariant="liquid"
-              frameSize="compact"
-              className="my-0 min-w-0"
-            />
-            <ProjectGalleryRow
-              images={FINAL_GALLERY}
-              theme="violet"
-              glassVariant="liquid"
-              frameSize="compact"
-              className="my-0 min-w-0"
-            />
-          </div>
         </section>
 
         <Divider />
@@ -998,111 +725,10 @@ export default function BuddyPage() {
 
         <Divider />
 
-        {/* WHAT I LEARNED */}
-        <section id="what-i-learned" className="scroll-mt-24">
-          <SectionLabel>What I Learned</SectionLabel>
-          <ol className="mt-2 w-full space-y-4">
-            {REFLECTIONS.map(({ n, title, body }, i) => (
-              <li key={n}>
-                <div
-                  className={
-                    i === 1
-                      ? "flex gap-5 rounded-xl bg-violet-500/[0.08] p-6 ring-1 ring-violet-300/35"
-                      : "flex gap-5 rounded-xl border border-white/55 bg-white/[0.14] p-6 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
-                  }
-                >
-                  <span className="mt-0.5 flex-shrink-0 font-mono text-[0.75rem] font-medium text-violet-600/70">{i + 1}</span>
-                  <div className="min-w-0">
-                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-violet-600/70">{title}</p>
-                    <p className={`text-[0.9rem] font-medium leading-[1.65] ${i === 1 ? "text-violet-950/80" : "text-zinc-700"}`}>{body}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <Divider />
-
-        {/* IMPACT */}
-        <section id="impact" className="scroll-mt-24">
-          <SectionLabel>Impact</SectionLabel>
-
-          {/* 4-pillar table */}
-          <div className="mb-1 hidden grid-cols-[1fr_1.2fr_1.4fr] gap-px md:grid">
-            <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Goal Pillar</p>
-            <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Design Intervention</p>
-            <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Impact</p>
-          </div>
-          <div className="mb-12 overflow-hidden rounded-2xl border-[0.5px] border-white/60 bg-white/40 backdrop-blur-xl">
-            {PILLARS.map(({ n, pillar, interventions, stat, impact }, i, arr) => (
-              <div
-                key={pillar}
-                className={`grid grid-cols-1 gap-0 md:grid-cols-[1fr_1.2fr_1.4fr]${i < arr.length - 1 ? " border-b border-white/40" : ""}`}
-              >
-                <div className="flex items-start gap-3 bg-white/[0.18] px-5 py-5 md:border-r md:border-white/40">
-                  <span className="mt-0.5 font-mono text-[0.65rem] text-violet-500/60">{n}</span>
-                  <p className="text-[0.85rem] font-medium leading-snug text-zinc-950">{pillar}</p>
-                </div>
-                <div className="flex flex-wrap content-start gap-1.5 px-5 py-5 md:border-r md:border-white/40">
-                  {interventions.map((tag) => (
-                    <span key={tag} className="rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-violet-800 ring-1 ring-violet-300/40">{tag}</span>
-                  ))}
-                </div>
-                <div className="px-5 py-5">
-                  <p className="mb-1.5 font-mono text-[1.25rem] font-medium leading-none tracking-[-0.03em] text-violet-600">
-                    {stat}
-                  </p>
-                  <p className="text-[0.8rem] leading-relaxed text-zinc-600">{impact}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Next Steps */}
-          <div className="mb-8 rounded-2xl border border-violet-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(139,92,246,0.18)]">
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.22em] text-violet-600/70">Next Steps</p>
-            <ol className="mt-3 space-y-2.5 text-[0.82rem] leading-relaxed text-zinc-600">
-              {USER_TESTING.map(({ n, nextLead, nextBody }) => (
-                <li key={n} className="flex gap-3">
-                  <span className="mt-0.5 shrink-0 font-mono text-[0.65rem] text-violet-600">{n}</span>
-                  <p>
-                    <span className="font-medium text-zinc-800">{nextLead}</span> {nextBody}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* Tradeoff card */}
-          <div className="mt-19 rounded-2xl border-[0.5px] border-white/70 bg-white/[0.26] p-5 shadow-[0_18px_60px_-26px_rgba(0,0,0,0.18),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-            <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">Tradeoff made</p>
-            <div className="space-y-3 text-[0.88rem] leading-relaxed text-zinc-600">
-              <p>
-                The largest tradeoff was not including video. Image-generation APIs are priced per call, and
-                sessions burned through credits quickly—adding live video would have overrun both budget and the
-                two-week sprint. v1 stayed audio → diagram or still image → PDF export; video waits until usage
-                and hardware can support it.
-              </p>
-              <p>
-                Every hardware decision bent toward keeping the bill of materials under $300. An external battery
-                replaced an internal cell—lithium cost and assembly complexity were harder to justify than a
-                sealed USB pack. The Raspberry Pi was a step down from the RAM target; more memory would have
-                helped concurrent transcription and generation, but unit cost had to win for v1.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Divider />
-
         {/* BIBLIOGRAPHY */}
         <section id="bibliography" className="scroll-mt-24">
           <SectionLabel>Bibliography</SectionLabel>
           <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
-            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400 mb-5">
-              Links
-            </p>
             <ul className="space-y-5">
               {BIBLIOGRAPHY.map(({ id, cite, href, linkText }) => (
                 <li

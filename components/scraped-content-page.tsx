@@ -72,10 +72,9 @@ export async function ScrapedContentPage({
           "max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3",
           "max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
           // wide / desktop, identical offsets to /buddy
-          "min-[1001px]:ml-[calc(30px+max(22rem,12.5vw))] min-[1001px]:min-w-0 min-[1001px]:max-w-none",
-          "min-[1001px]:pt-[50px]",
-          "min-[1001px]:pl-[max(0.75rem,calc((100vw-min(900px,96vw))/2-30px-max(22rem,12.5vw)))]",
-          "min-[1001px]:pr-12"
+          "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)]",
+          "min-[1001px]:pt-[calc(2rem+50px)]",
+          "min-[1001px]:px-6",
         )}
       >
         <div className="min-[1001px]:hidden">
@@ -127,16 +126,13 @@ export async function ScrapedContentPage({
             <div className="mb-12 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4 md:gap-x-10">
               {metaCells.map(({ label, value }) => (
                 <div key={label}>
-                  <p className="mb-2 font-sans text-[10px] font-normal uppercase tracking-[0.16em] text-[#A0A0A0]">
-                    {label}
-                  </p>
                   <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
                     {value}
                   </p>
                 </div>
               ))}
             </div>
-            <div className="mb-14 h-px w-full bg-zinc-200/50" />
+            <div aria-hidden className="mb-14" />
           </>
         )}
 
@@ -146,7 +142,7 @@ export async function ScrapedContentPage({
             <section id="the-challenge" className="scroll-mt-24 mb-10">
               <CaseChallengeDisclosure summary={challengeText} />
             </section>
-            <div className="mb-14 h-px w-full bg-zinc-200/50" />
+            <div aria-hidden className="mb-14" />
           </>
         )}
 
@@ -159,9 +155,6 @@ export async function ScrapedContentPage({
         {bibliography && (
           <div className="mt-14 max-w-[min(52rem,100%)]">
             <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
-              <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-                Bibliography
-              </p>
               <div className="[&_p]:mb-3 [&_p]:text-[0.8rem] [&_p]:leading-relaxed [&_p]:text-zinc-500 [&_a]:text-violet-700 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-violet-900">
                 <ContentMdx source={bibliography} variant="paper" />
               </div>

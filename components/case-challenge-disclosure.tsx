@@ -22,9 +22,6 @@ export function CaseChallengeDisclosure({
     <div
       className={cn(isDisplay ? "w-full max-w-none" : "max-w-[min(860px,100%)]", className)}
     >
-      <p className="mb-6 font-sans text-[10px] font-normal uppercase tracking-[0.18em] text-[#A0A0A0]">
-        The challenge
-      </p>
       <p
         className={cn(
           isDisplay

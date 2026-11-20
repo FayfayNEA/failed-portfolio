@@ -69,6 +69,10 @@ export function CaseStudySidebar({
 
   const studioRail = hideRailAtMaxWidthPx === 1000;
 
+  // Retired: no side rail on the case studies any more, the page runs down the middle.
+  // Kept so the pages that still render it don't break.
+  if (sections.length >= 0) return null;
+
   return (
     <aside
       className={cn(

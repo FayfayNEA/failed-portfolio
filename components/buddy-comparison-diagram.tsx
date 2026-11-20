@@ -25,7 +25,7 @@ function YouSketch() {
       <path d="M18 50 Q28 48 40 50 Q52 52 62 50 Q72 48 80 50" stroke="#ccc" strokeWidth="0.8" strokeLinecap="round" />
       {/* CTA inside hero */}
       <rect x="40" y="56" width="36" height="8" rx="4" stroke="#aaa" strokeWidth="0.8" />
-      <text x="58" y="63" fontFamily="monospace" fontSize="5" fill="#bbb" textAnchor="middle">CTA?</text>
+      <text x="58" y="63" fontFamily="var(--font-geist), sans-serif" fontSize="5" fill="#bbb" textAnchor="middle">CTA?</text>
 
       {/* two cards side by side */}
       <path d="M6 71 L74 71.3 L73.8 118 L6.2 117.7 Z" stroke="#aaa8a2" strokeWidth="0.9" strokeLinejoin="round" />
@@ -42,14 +42,14 @@ function YouSketch() {
       <rect x="84" y="107" width="22" height="6" rx="3" stroke="#ccc" strokeWidth="0.7" />
 
       {/* separate CTA row */}
-      <text x="10" y="130" fontFamily="monospace" fontSize="6" fill="#bbb">wait.. cta goes here?</text>
+      <text x="10" y="130" fontFamily="var(--font-geist), sans-serif" fontSize="6" fill="#bbb">wait.. cta goes here?</text>
       <rect x="44" y="134" width="52" height="10" rx="5" stroke="#aaa8a2" strokeWidth="0.9" />
       <path d="M44 134 L96 144" stroke="#e05252" strokeWidth="0.8" strokeLinecap="round" />
       <path d="M96 134 L44 144" stroke="#e05252" strokeWidth="0.8" strokeLinecap="round" />
       <rect x="48" y="148" width="50" height="10" rx="5" stroke="#aaa8a2" strokeWidth="0.8" strokeDasharray="2 1.5" />
 
       {/* confused annotation */}
-      <text x="6" y="172" fontFamily="monospace" fontSize="5.5" fill="#c0bcb5">or maybe no CTA?? ugh</text>
+      <text x="6" y="172" fontFamily="var(--font-geist), sans-serif" fontSize="5.5" fill="#c0bcb5">or maybe no CTA?? ugh</text>
       <path d="M6 176 L149 176.3" stroke="#eee" strokeWidth="0.5" />
     </svg>
   );
@@ -66,20 +66,20 @@ function CoworkerSketch() {
       <path d="M10 10 Q30 8 70 12 Q110 16 145 10 Q148 30 146 50 Q144 70 140 72 Q110 76 70 74 Q30 76 12 72 Q8 60 10 40 Q8 20 10 10 Z"
         stroke="#8b7355" strokeWidth="1.4" fill="rgba(139,115,85,0.05)" strokeLinejoin="round" />
       {/* blob label */}
-      <text x="78" y="40" fontFamily="monospace" fontSize="7" fill="#8b7355" textAnchor="middle" fontWeight="bold">HERO!!!</text>
+      <text x="78" y="40" fontFamily="var(--font-geist), sans-serif" fontSize="7" fill="#8b7355" textAnchor="middle" fontWeight="bold">HERO!!!</text>
       <path d="M40 50 Q55 46 70 50 Q85 54 100 50" stroke="#a08060" strokeWidth="1.1" strokeLinecap="round" />
       <path d="M55 60 Q68 58 80 60 Q92 62 100 60" stroke="#b09070" strokeWidth="0.9" strokeLinecap="round" />
 
       {/* CTA at top — different from "You" who put it elsewhere */}
-      <text x="78" y="88" fontFamily="monospace" fontSize="6" fill="#8b7355" textAnchor="middle">CTA FIRST (trust me)</text>
+      <text x="78" y="88" fontFamily="var(--font-geist), sans-serif" fontSize="6" fill="#8b7355" textAnchor="middle">CTA FIRST (trust me)</text>
       <path d="M30 90 Q78 94 126 90" stroke="#8b7355" strokeWidth="1.3" strokeLinecap="round" />
       <path d="M38 90 Q38 92 30 90" stroke="#8b7355" strokeWidth="1" strokeLinecap="round" />
       <path d="M118 90 Q118 92 126 90" stroke="#8b7355" strokeWidth="1" strokeLinecap="round" />
       <ellipse cx="78" cy="100" rx="32" ry="9" stroke="#8b7355" strokeWidth="1.2" />
-      <text x="78" y="103" fontFamily="monospace" fontSize="6" fill="#8b7355" textAnchor="middle">click here</text>
+      <text x="78" y="103" fontFamily="var(--font-geist), sans-serif" fontSize="6" fill="#8b7355" textAnchor="middle">click here</text>
 
       {/* cards — stacked vertically not side by side */}
-      <text x="10" y="120" fontFamily="monospace" fontSize="6" fill="#a08060">cards = vertical stack obvi</text>
+      <text x="10" y="120" fontFamily="var(--font-geist), sans-serif" fontSize="6" fill="#a08060">cards = vertical stack obvi</text>
       <path d="M10 123 Q78 121 146 123 L145 142 Q78 144 11 142 Z" stroke="#a08060" strokeWidth="1.1" strokeLinejoin="round" fill="rgba(160,128,96,0.04)" />
       <path d="M22 131 Q35 129 50 131 Q64 133 76 131" stroke="#c0a880" strokeWidth="1" strokeLinecap="round" />
       <path d="M22 138 Q38 136 56 138 Q72 140 86 138 Q100 136 112 138" stroke="#d0b898" strokeWidth="0.9" strokeLinecap="round" />
@@ -89,7 +89,7 @@ function CoworkerSketch() {
       <path d="M22 160 Q38 158 56 160 Q72 162 86 160 Q100 158 112 160" stroke="#d0b898" strokeWidth="0.9" strokeLinecap="round" />
 
       {/* nav? arrow pointing up confused */}
-      <text x="78" y="178" fontFamily="monospace" fontSize="5.5" fill="#c0b8a8" textAnchor="middle">nav?? prob not needed lol</text>
+      <text x="78" y="178" fontFamily="var(--font-geist), sans-serif" fontSize="5.5" fill="#c0b8a8" textAnchor="middle">nav?? prob not needed lol</text>
     </svg>
   );
 }
@@ -202,9 +202,6 @@ export function BuddyComparisonDiagram() {
       <div className="relative z-[1] flex flex-col gap-0">
         {/* Spoken in meeting prompt */}
         <div className="border-b border-zinc-200/50 px-3 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-            Spoken in meeting
-          </p>
           <p className="mt-1 text-[0.82rem] italic text-zinc-600">
             &ldquo;Can you set up a product brief page? Nav at the top, big hero with a headline and a short subhead, two feature cards side by side below that, and a CTA button centered underneath. Keep it clean.&rdquo;
           </p>
@@ -216,9 +213,6 @@ export function BuddyComparisonDiagram() {
           {/* Old Way — two sub-sketches */}
           <div className="border-b border-zinc-200/40 p-5 md:border-b-0 md:border-r">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#e05252]/80">
-                Archaic way of working
-              </p>
               <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
                 ~15 min
               </span>
@@ -227,14 +221,12 @@ export function BuddyComparisonDiagram() {
             <div className="grid grid-cols-2 gap-3">
               {/* You */}
               <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-zinc-400">You</p>
                 <div className="h-[230px]">
                   <YouSketch />
                 </div>
               </div>
               {/* Coworker */}
               <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-zinc-400">Your bestie coworker</p>
                 <div className="h-[230px]">
                   <CoworkerSketch />
                 </div>
@@ -245,9 +237,6 @@ export function BuddyComparisonDiagram() {
           {/* Buddy */}
           <div className="p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-violet-500/80">
-                Buddy
-              </p>
               <span className={[
                 "rounded-full px-2.5 py-0.5 font-mono text-[8px] ring-1 transition-colors duration-300",
                 generated

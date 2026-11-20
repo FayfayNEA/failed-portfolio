@@ -280,7 +280,7 @@ function HapticPad() {
           x="160"
           y="30"
           textAnchor="middle"
-          fontFamily="ui-monospace, monospace"
+          fontFamily="var(--font-geist), sans-serif"
           fontSize="18"
           fontWeight="600"
           letterSpacing="1"
@@ -344,7 +344,6 @@ function MoneyScreen({ variant }: { variant: "squareTotal" | "ogGray" | "topLeft
       {variant === "squareTotal" && (
         // Earliest concept: a plain square-edged bar pinned to the bottom that always shows the running money total.
         <div className="absolute inset-x-2 bottom-2 flex items-center justify-between bg-zinc-900 px-2 py-1.5">
-          <span className="font-mono text-[7px] uppercase tracking-[0.1em] text-zinc-400">total</span>
           <span className="font-mono text-[9px] font-medium tabular-nums text-white">$1,240</span>
         </div>
       )}
@@ -370,7 +369,6 @@ function MoneyScreen({ variant }: { variant: "squareTotal" | "ogGray" | "topLeft
       )}
       {variant === "greenBottom" && (
         <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 border-t border-lime-200/60 bg-lime-50 px-2 py-1.5">
-          <span className="font-mono text-[7px] uppercase tracking-[0.1em] text-lime-700">budget</span>
           <span className="ml-auto h-1.5 w-16 rounded-full bg-lime-200/70">
             <span className="block h-full w-2/3 rounded-full bg-lime-500" />
             <span className="-mt-1.5 ml-[66%] block h-1.5 w-1.5 rounded-full bg-violet-500 ring-2 ring-white" />
@@ -387,7 +385,6 @@ function ErrorState({ variant }: { variant: "screenRed" | "concernedRed" | "onTh
     // The whole screen flashes red and shouts. Maximum panic.
     return (
       <div className="flex h-[128px] w-[150px] flex-col items-center justify-center gap-1.5 rounded-lg bg-red-500 px-4 text-center ring-1 ring-red-600/40">
-        <span className="font-mono text-[12px] font-bold uppercase tracking-[0.12em] text-white">Error!</span>
         <span className="text-[8px] font-medium leading-snug text-white/90">oh no, there is an error!</span>
       </div>
     );
@@ -397,7 +394,6 @@ function ErrorState({ variant }: { variant: "screenRed" | "concernedRed" | "onTh
     return (
       <div className="flex h-[128px] w-[150px] flex-col items-center justify-center gap-1 rounded-lg bg-[#f7f7f5] ring-1 ring-red-200">
         <AvatarGlyph size={52} expression="concerned" />
-        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-red-600">Error!</span>
       </div>
     );
   }

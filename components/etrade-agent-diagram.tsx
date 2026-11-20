@@ -37,7 +37,6 @@ export function EtradeAgentDiagram() {
     <div className="rounded-2xl border border-zinc-200/60 bg-white/50 p-5 backdrop-blur-sm sm:p-6">
       {/* Confidence demo toggle */}
       <div className="mb-5 flex items-center gap-2">
-        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">Try it</span>
         <div className="flex flex-wrap gap-1">
           {[
             { label: "High confidence", val: "high" as AgentMode, active: "bg-sky-500 text-white" },
@@ -62,7 +61,6 @@ export function EtradeAgentDiagram() {
       <div className="flex flex-col gap-3 md:flex-row md:items-stretch">
         {/* Inputs */}
         <div className="flex flex-1 flex-col">
-          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-sky-600/70">Inputs</p>
           <div className="flex flex-1 flex-col justify-center gap-2">
             <InputNode title="Live positions" />
             <InputNode title="Market feed" />
@@ -188,7 +186,6 @@ export function EtradeAgentDiagram() {
                 >
                   <div className="mt-1 space-y-1.5 rounded-lg bg-red-500/[0.06] p-2.5 ring-1 ring-red-200/60">
                     <p className="text-[0.7rem] leading-snug text-zinc-600">
-                      <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-red-600/80">Agent</span>
                       <br />
                       &ldquo;I caught conflicting signals and stopped. Tell me how to read this next time.&rdquo;
                     </p>
@@ -220,7 +217,6 @@ export function EtradeAgentDiagram() {
                     {low ? (
                       <>
                         <p className="text-[0.7rem] leading-snug text-zinc-600">
-                          <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-sky-600/80">Reasoning</span>
                           <br />
                           Only 32% sure. The volatility model and your win/loss history disagree here.
                         </p>
@@ -234,7 +230,6 @@ export function EtradeAgentDiagram() {
                     ) : (
                       <>
                         <p className="text-[0.7rem] leading-snug text-zinc-600">
-                          <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-sky-600/80">Reasoning</span>
                           <br />
                           RSI is 74, well into overbought. You&rsquo;ve added to AAPL twice today.
                         </p>

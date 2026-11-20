@@ -245,9 +245,6 @@ export function TetonicUserFlows() {
           className="scroll-mt-24 flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/70 bg-white/80 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.14)] backdrop-blur-sm"
         >
           <header className="border-b border-zinc-100 px-6 pt-5 pb-4">
-            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8b7355]">
-              {flow.index}
-            </p>
             <p className="mt-1.5 text-[0.8rem] leading-relaxed text-zinc-500">{flow.blurb}</p>
           </header>
 

@@ -1,0 +1,43 @@
+{
+ "fps": 12,
+ "w": 120,
+ "h": 220,
+ "clips": {
+  "arms": {
+   "frames": 7
+  },
+  "bye": {
+   "frames": 25
+  },
+  "crouch": {
+   "frames": 13
+  },
+  "haul": {
+   "frames": 10
+  },
+  "hello": {
+   "frames": 16
+  },
+  "idle": {
+   "frames": 23
+  },
+  "lean": {
+   "frames": 21
+  },
+  "present": {
+   "frames": 16
+  },
+  "throw": {
+   "frames": 10
+  },
+  "thumbs": {
+   "frames": 10
+  },
+  "walk": {
+   "frames": 15
+  },
+  "wave": {
+   "frames": 13
+  }
+ }
+}

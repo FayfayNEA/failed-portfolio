@@ -70,7 +70,6 @@ export default async function EidolonPage() {
 
               <EidolonComparisonDiagram />
 
-              <p className="mt-19 mb-3 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Why it matters</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { n: "01", stat: "25%",  problem: "Search Engine Decline",       bibRef: "#bib-gartner", cite: "(Gartner, 2024)",        hi: false },
@@ -90,7 +89,6 @@ export default async function EidolonPage() {
                 ))}
               </div>
 
-              <p className="mt-19 mb-3 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Impact</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { n: "01", stat: "78%", goal: "said the agent felt legible in motion", hi: true },
@@ -107,62 +105,6 @@ export default async function EidolonPage() {
                     <p className={`text-[0.88rem] font-medium leading-snug ${hi ? "text-lime-950" : "text-zinc-800"}`}>{goal}</p>
                   </div>
                 ))}
-              </div>
-            </>
-          ),
-        },
-        {
-          id: "research",
-          label: "THE RESEARCH",
-          content: (
-            <>
-              <h2 className="mb-6 text-[clamp(1.1rem,2.2vw,1.45rem)] font-medium leading-[1.25] tracking-[-0.03em] text-zinc-950 md:mb-8">
-                <span className="tabular-nums text-lime-600">80%</span>
-                {" of U.S. adults are concerned about the future of AI."}
-              </h2>
-
-
-              <PersonaCards
-                accent="lime"
-                rightColumnHeading="Frustrations"
-                layout="grid-2"
-                personas={JSON.stringify([
-                  {
-                    name: "Cindy",
-                    photo: "/eidolon/ediolon cindy.jpg",
-                    age: "75",
-                    role: "Retiree",
-                    photoCaption: "Portrait generated with Gemini",
-                    bullets: [
-                      "Can't keep up with AI, the landscape changes too fast.",
-                      "Craves stability; won't hand control to automated systems.",
-                    ],
-                  },
-                  {
-                    name: "Ashleigh",
-                    photo: "/eidolon/eidolon ashleigh.png",
-                    age: "22",
-                    role: "Tech Enthusiast",
-                    photoCaption: "Portrait generated with Gemini",
-                    bullets: [
-                      "Fears hallucination on high-stakes tasks, the black box kills trust.",
-                      "Loves AI speed but exhausted by double-checking everything it does.",
-                    ],
-                  },
-                ])}
-              />
-
-
-              <div id="how-might-we" className="mt-19 scroll-mt-24 rounded-2xl border border-white/55 bg-white/[0.12] p-8 shadow-[0_0_28px_-10px_rgba(132,204,22,0.22),0_8px_32px_-8px_rgba(0,0,0,0.06),inset_0_1px_0_0_rgba(255,255,255,0.55)] ring-[0.5px] ring-lime-300/30 backdrop-blur-xl backdrop-saturate-125 transition-shadow duration-300 hover:shadow-[0_0_72px_-6px_rgba(132,204,22,0.55),0_8px_32px_-8px_rgba(0,0,0,0.08),inset_0_1px_0_0_rgba(255,255,255,0.55)] hover:ring-lime-300/60">
-                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-lime-600/60">
-                  How Might We
-                </p>
-                <p className="text-[clamp(1.2rem,2.6vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.03em] text-lime-700/80">
-                  Improve trust in AI and decrease cognitive load?
-                </p>
-                <p className="mt-4 text-[0.85rem] leading-relaxed text-lime-800/50">
-                  By developing agents that showcase their interactions visually and clean up interfaces to make the web simpler.
-                </p>
               </div>
             </>
           ),
@@ -283,68 +225,13 @@ export default async function EidolonPage() {
                   },
                 ].map(({ n, area, detail }) => (
                   <div key={n} className="rounded-2xl border border-zinc-300/60 bg-transparent p-5 shadow-[0_2px_16px_-8px_rgba(0,0,0,0.08)]">
-                    <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{n}</p>
                     <p className="mb-2 text-[0.88rem] font-medium leading-snug text-zinc-800">{area}</p>
                     <p className="text-[0.75rem] leading-relaxed text-zinc-500">{detail}</p>
                   </div>
                 ))}
               </div>
 
-              <h2 className="mb-2 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
-                Low-Fi Wireframes
-              </h2>
-              <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-                Early Drawings
-              </p>
-
-              <div className="mx-auto w-full max-w-[min(920px,calc(100vw-1.5rem))]">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-                  {/* Iteration 1 */}
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-lime-600/70">Iteration 1</p>
-                      <span className="rounded-full bg-lime-500/10 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.15em] text-lime-700 ring-1 ring-lime-300/40">Selected for description</span>
-                    </div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={encodeURI("/eidolon/Book 26 Jan 2026.pdf - Page 3 of 8.png")}
-                      alt="Iteration 1 - overhead feedback"
-                      className="mx-auto h-[min(56dvh,560px)] w-full rounded-2xl border-[0.5px] border-zinc-200/70 bg-white object-contain shadow-[0_8px_32px_-18px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.05]"
-                      loading="lazy"
-                    />
-                    <p className="text-center text-[0.72rem] leading-snug text-zinc-500">Overhead feedback so user constantly understands the scenario.</p>
-                  </div>
-                  {/* Iteration 2 */}
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">Iteration 2</p>
-                      <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.15em] text-zinc-500 ring-1 ring-zinc-200/60">Half selected for opening text</span>
-                    </div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={encodeURI("/eidolon/Book 26 Jan 2026.pdf - Page 4 of 8.png")}
-                      alt="Iteration 2 - no overhead, visual actions"
-                      className="mx-auto h-[min(56dvh,560px)] w-full rounded-2xl border-[0.5px] border-zinc-200/70 bg-white object-contain shadow-[0_8px_32px_-18px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.05]"
-                      loading="lazy"
-                    />
-                    <p className="text-center text-[0.72rem] leading-snug text-zinc-500">No overhead, visual actions only. Condensed sign-in page with 2 buttons.</p>
-                  </div>
-                  {/* Iteration 3 */}
-                  <div className="flex flex-col gap-2">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">Iteration 3</p>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={encodeURI("/eidolon/Book 26 Jan 2026.pdf - Page 5 of 8.png")}
-                      alt="Iteration 3 - multiple sign-in entries, character first"
-                      className="mx-auto h-[min(56dvh,560px)] w-full rounded-2xl border-[0.5px] border-zinc-200/70 bg-white object-contain shadow-[0_8px_32px_-18px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.05]"
-                      loading="lazy"
-                    />
-                    <p className="text-center text-[0.72rem] leading-snug text-zinc-500">Multiple sign-in entries. Character selection appears first before setup.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-19">
+              <div data-keep-colour className="mt-19">
                 <h2 className="mb-2 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
                   Design Decisions
                 </h2>
@@ -354,179 +241,6 @@ export default async function EidolonPage() {
                 <EidolonIterationCards />
               </div>
 
-              <div className="mt-19">
-                <h2 className="mb-2 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
-                  Mid-Fi Wireframes
-                </h2>
-                <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-                  Figma Mockups
-                </p>
-
-                <div className="mx-auto w-full max-w-[min(400px,calc(100vw-1.5rem))]">
-                  <ProjectGalleryRow
-                    images={[
-                      encodeURI("/eidolon/screen 1 of intro.png"),
-                      encodeURI("/eidolon/screen 2 of intro.png"),
-                      encodeURI("/eidolon/screen 3 of intro.png"),
-                      encodeURI("/eidolon/screen 4 of intro.png"),
-                      encodeURI("/eidolon/screen 5 of intro.png"),
-                    ]}
-                    theme="lime"
-                    glassVariant="liquid"
-                    frameSize="phone"
-                    slideImageFit="contain"
-                    slidePadding="default"
-                    className="my-0 w-full"
-                  />
-                </div>
-
-                <div className="mx-auto mt-19 grid w-full max-w-[min(1100px,calc(100vw-1.5rem))] grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
-                  <div className="relative isolate overflow-hidden rounded-2xl border-[0.5px] border-white/55 bg-white/[0.26] shadow-[0_18px_60px_-26px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-                    <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/30 via-white/[0.06] to-white/[0.02]" aria-hidden />
-                    <div className="liquid-glass-nav-shimmer pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-r from-transparent via-white/12 to-transparent" aria-hidden />
-                    <div className="relative p-3 sm:p-4 md:p-5">
-                      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-lime-700/80">Cindy flow</p>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={encodeURI("/eidolon/cindys flow.png")} alt="Cindy flow" width={568} height={165} className="block h-auto w-full rounded-xl bg-white object-contain ring-1 ring-black/[0.06]" decoding="async" />
-                    </div>
-                  </div>
-                  <div className="relative isolate overflow-hidden rounded-2xl border-[0.5px] border-white/55 bg-white/[0.26] shadow-[0_18px_60px_-26px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-                    <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/30 via-white/[0.06] to-white/[0.02]" aria-hidden />
-                    <div className="liquid-glass-nav-shimmer pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-r from-transparent via-white/12 to-transparent" aria-hidden />
-                    <div className="relative p-3 sm:p-4 md:p-5">
-                      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-lime-700/80">Ashleigh flow</p>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={encodeURI("/eidolon/ashleighs flow.png")} alt="Ashleigh flow" width={864} height={256} className="block h-auto w-full rounded-xl bg-white object-contain ring-1 ring-black/[0.06]" decoding="async" />
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-4 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">Gemini diagrams</p>
-
-                <div className="mx-auto mt-4 grid w-full max-w-[min(800px,calc(100vw-1.5rem))] grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
-                  <ProjectGalleryRow
-                    images={[encodeURI("/eidolon/screen 1 of manual.png"),encodeURI("/eidolon/screen 2 of manual.png"),encodeURI("/eidolon/screen 3 of manual.png"),encodeURI("/eidolon/screen 4 of manual.png")]}
-                    theme="lime" glassVariant="liquid" frameSize="phone" slideImageFit="contain" slidePadding="default" className="my-0 w-full"
-                  />
-                  <ProjectGalleryRow
-                    images={[encodeURI("/eidolon/screen 1 of automatic.png"),encodeURI("/eidolon/screen 2 of automatic.png"),encodeURI("/eidolon/screen 3 of automatic.png"),encodeURI("/eidolon/screen 4 of automatic.png"),encodeURI("/eidolon/screen 5 of automatic.png"),encodeURI("/eidolon/screen 6 of automatic.png")]}
-                    theme="lime" glassVariant="liquid" frameSize="phone" slideImageFit="contain" slidePadding="default" className="my-0 w-full"
-                  />
-                </div>
-                <p className="mt-2 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">Figma mockups</p>
-                <div className="mx-auto mt-3 grid w-full max-w-[min(800px,calc(100vw-1.5rem))] grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
-                  <div>
-                    <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-red-500/[0.07] px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-red-700 ring-1 ring-red-300/50">
-                      <span aria-hidden className="text-red-400">✕</span>
-                      <span className="text-red-500/50">·</span>
-                      <span>Harsher edges. Left-side toggle to pick AI agent mode.</span>
-                    </div>
-                    <div className="mt-1 flex flex-wrap gap-2">
-                      <a href="#solution" className="inline-flex items-center gap-1.5 rounded-full bg-lime-500/[0.08] px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-lime-800 ring-1 ring-lime-300/40 transition-colors hover:bg-lime-500/[0.14]">
-                        <span>46% want manual control</span>
-                        <span className="text-lime-500/60">·</span>
-                        <span className="text-lime-600/70">Human Authority &amp; Safety</span>
-                        <span aria-hidden className="text-lime-500/50">↓</span>
-                      </a>
-                      <a href="#solution" className="inline-flex items-center gap-1.5 rounded-full bg-lime-500/[0.08] px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-lime-800 ring-1 ring-lime-300/40 transition-colors hover:bg-lime-500/[0.14]">
-                        <span>32px rounded edges reduce cortisol</span>
-                        <span className="text-lime-500/60">·</span>
-                        <span className="text-lime-600/70">Cognitive Load Reduction</span>
-                        <span aria-hidden className="text-lime-500/50">↓</span>
-                      </a>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-red-500/[0.07] px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-red-700 ring-1 ring-red-300/50">
-                      <span aria-hidden className="text-red-400">✕</span>
-                      <span className="text-red-500/50">·</span>
-                      <span>Bottom-left money bar with square edges on each image.</span>
-                    </div>
-                    <a
-                      href="#solution"
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-lime-500/[0.08] px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-lime-800 ring-1 ring-lime-300/40 transition-colors hover:bg-lime-500/[0.14]"
-                    >
-                      <span>Palace Layout leads to cognitive load reduction</span>
-                      <span className="text-lime-500/60">·</span>
-                      <span className="text-lime-600/70">Cognitive Load Reduction</span>
-                      <span aria-hidden className="text-lime-500/50">↓</span>
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            </>
-          ),
-        },
-        {
-          id: "user-testing",
-          label: "USER TESTING",
-          content: (
-            <>
-              <h2 className="mb-8 text-[clamp(1.1rem,2.2vw,1.45rem)] font-medium leading-[1.25] tracking-[-0.03em] text-zinc-950">
-                Tested the solution with a handful of old/young people
-              </h2>
-
-              {/* Testing cards */}
-              <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-stretch sm:gap-6">
-                {[
-                  {
-                    n: "01",
-                    stat: "78%",
-                    insight: "Seeing the agent move made it feel understandable, but some wanted to steer it, not just prompt it.",
-                    action: <>Give the possibility of controls to the user.</>,
-                  },
-                  {
-                    n: "02",
-                    stat: "16%",
-                    insight: "Felt less intense than a regular chatbot, but handing over control still felt strange.",
-                    action: <>Give users the option for a more in-depth walk-through of the agent as it moves throughout the web.</>,
-                  },
-                  {
-                    n: "03",
-                    stat: "60%",
-                    insight: "Wanted permanent manual mode. 80% of those users didn't understand why they needed an agent at all.",
-                    action: <>Use artifact to show what the web would look like during onboarding.</>,
-                  },
-                  {
-                    n: "04",
-                    stat: "58%",
-                    insight: "Haptic touch felt more in-control, but micro transactions raised real concern.",
-                    action: <>Give users the option to accept or deny micro-transactions.</>,
-                  },
-                ].map(({ n, stat, insight, action }) => (
-                  <div key={n} className="flex h-full flex-col overflow-hidden rounded-xl border border-white/50 bg-white/[0.07] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.08),inset_0_1px_0_0_rgba(255,255,255,0.40)] ring-[0.5px] ring-black/[0.04] backdrop-blur-xl backdrop-saturate-110">
-                    <div className="flex flex-1 flex-col bg-lime-500/[0.04] px-5 py-4">
-                      <p className="text-[0.82rem] leading-[1.65] text-zinc-800">
-                        <span className="mb-1.5 block font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] text-lime-600">{stat}</span>
-                        {insight}
-                      </p>
-                    </div>
-                    <div className="mt-auto shrink-0 border-t border-white/40 bg-white/[0.22] px-5 py-4">
-                      <p className="font-mono text-[0.7rem] tracking-[0.04em] text-lime-600/60">Next: {action}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Reactions */}
-              <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Some thinkable quotes</p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-lime-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(132,204,22,0.18)]">
-                  <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                    &ldquo;I feel like I am in the Scott Pilgrim world, the agent should be customizable.&rdquo;
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-lime-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(132,204,22,0.18)]">
-                  <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                    &ldquo;I don&rsquo;t want to buy bitcoin.&rdquo;
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-lime-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(132,204,22,0.18)]">
-                  <p className="text-[0.875rem] italic leading-[1.7] text-zinc-700">
-                    &ldquo;What happens if it gets it wrong? I need to know I can undo it. I&rsquo;m not handing over my accounts to something I can&rsquo;t override.&rdquo;
-                  </p>
-                </div>
-              </div>
             </>
           ),
         },
@@ -654,7 +368,6 @@ export default async function EidolonPage() {
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                   {/* Google Cloud Run */}
                   <div className="rounded-xl border border-lime-400/50 bg-transparent px-4 py-3 text-center shadow-[0_0_20px_-8px_rgba(132,204,22,0.20)]">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-lime-600/70">Deploy</p>
                     <p className="mt-0.5 text-[0.8rem] font-medium text-zinc-800">Google Cloud Run</p>
                     <p className="text-[0.65rem] text-zinc-400">hosts static build</p>
                   </div>
@@ -663,7 +376,6 @@ export default async function EidolonPage() {
 
                   {/* Browser */}
                   <div className="rounded-xl border border-lime-400/55 bg-transparent px-4 py-3 text-center shadow-[0_0_24px_-10px_rgba(132,204,22,0.22)]">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-lime-600/70">Client</p>
                     <p className="mt-0.5 text-[0.8rem] font-medium text-zinc-800">Browser / React 19</p>
                     <p className="font-mono text-[0.65rem] text-zinc-400">Vite <span className="text-lime-600/60">define</span> → API key at build</p>
                   </div>
@@ -675,7 +387,6 @@ export default async function EidolonPage() {
 
                   {/* Gemini */}
                   <div className="rounded-xl border border-lime-400/55 bg-lime-500/[0.06] px-4 py-3 text-center shadow-[0_0_24px_-10px_rgba(132,204,22,0.22)]">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-lime-600/70">AI</p>
                     <p className="mt-0.5 text-[0.8rem] font-medium text-zinc-800">Gemini 3 Flash</p>
                     <p className="text-[0.65rem] text-zinc-400">Google AI Studio</p>
                   </div>
@@ -746,140 +457,6 @@ export default async function EidolonPage() {
           ),
         },
         {
-          id: "what-i-learned",
-          label: "WHAT I LEARNED",
-          content: (
-            <ol className="mt-2 w-full space-y-4">
-              {[
-                {
-                  title: "The ethical frame must come first",
-                  body: "Understanding what pitfalls a user runs into and what they fear and like gives designers a better chance to give people comfort in times of new software.",
-                },
-                {
-                  title: "Transparency is the product",
-                  body: "Users distrusted the invisibility of the agent’s reasoning, not the AI itself. Making logic visible removed that distrust.",
-                },
-                {
-                  title: "One week is enough to validate a reaction",
-                  body: "While I was able to quickly mock up a new idea, real testing to ensure a user feels comfortable in a space requires more time to integrate feedback.",
-                },
-              ].map((card, i) => (
-                <li key={card.title}>
-                  <div className={`flex gap-5 rounded-2xl p-6 ${i === 1 ? "bg-lime-500/[0.08] ring-1 ring-lime-300/35" : "border border-white/55 bg-white/[0.14] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"}`}>
-                    <span className="mt-0.5 flex-shrink-0 font-mono text-[0.75rem] font-medium text-zinc-400">{i + 1}</span>
-                    <div className="min-w-0">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-lime-700/70">{card.title}</p>
-                      <p className={`text-[0.9rem] font-medium leading-[1.65] ${i === 1 ? "text-lime-950/80" : "text-zinc-700"}`}>{card.body}</p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ),
-        },
-        {
-          id: "impact",
-          label: "IMPACT",
-          content: (
-            <>
-              {/* Header row */}
-              <div className="mb-1 hidden grid-cols-[1fr_1.2fr_1.4fr] gap-px md:grid">
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Goal Pillar</p>
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Design Intervention</p>
-                <p className="px-4 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">Impact</p>
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border-[0.5px] border-white/60 bg-white/40 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.12),inset_0_1px_0_0_rgba(255,255,255,0.55)] backdrop-blur-xl backdrop-saturate-110">
-                {[
-                  {
-                    n: "01",
-                    pillar: "Trust Through Transparency",
-                    interventions: ["2D Negotiation Canvas", "Data Provenance HUD", "Pre-Action Verification"],
-                    stat: "78%",
-                    impact: "said seeing the agent move made them understand AI intent. Visible reasoning builds trust faster than any copy.",
-                  },
-                  {
-                    n: "02",
-                    pillar: "Cognitive Load Reduction",
-                    interventions: ["Palace Layout", "Recursive Sanitizer", "Noise Filtration"],
-                    stat: "16%",
-                    impact: "found it less intense than a regular chatbot. Palace layout and noise filtration reduce fatigue for all user types.",
-                  },
-                  {
-                    n: "03",
-                    pillar: "Environment Sanitation",
-                    interventions: ["Safety Guardrails", "Node PRUNE-ing", "Deep Clean Protocols"],
-                    stat: "60%",
-                    impact: "wanted permanent manual mode, signaling the need for clear environment control. Guardrails and deep clean protocols reduce digital anxiety.",
-                  },
-                  {
-                    n: "04",
-                    pillar: "Human Authority & Safety",
-                    interventions: ["Cost Shielding", "Manual Override", "Haptic Authorization"],
-                    stat: "58%",
-                    impact: "said haptic touch gave them more perceived control. Multi-sensory confirmation keeps users connected, not automated out.",
-                  },
-                ].map(({ n, pillar, interventions, stat, impact }, i, arr) => (
-                  <div
-                    key={pillar}
-                    className={`grid grid-cols-1 gap-0 md:grid-cols-[1fr_1.2fr_1.4fr] ${i < arr.length - 1 ? "border-b border-white/40" : ""}`}
-                  >
-                    {/* Pillar */}
-                    <div className="flex items-start gap-3 bg-white/[0.18] px-5 py-5 md:border-r md:border-white/40">
-                      <span className="mt-0.5 font-mono text-[0.65rem] text-lime-500/60">{n}</span>
-                      <p className="text-[0.85rem] font-medium leading-snug text-zinc-700">{pillar}</p>
-                    </div>
-                    {/* Interventions */}
-                    <div className="flex flex-wrap content-start gap-1.5 px-5 py-5 md:border-r md:border-white/40">
-                      {interventions.map((tag) => (
-                        <span key={tag} className="rounded-full bg-lime-500/10 px-2.5 py-1 font-mono text-[0.65rem] tracking-wide text-lime-800 ring-1 ring-lime-300/40">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {/* Impact */}
-                    <div className="px-5 py-5">
-                      <p className="mb-1.5 font-mono text-[1.25rem] font-medium leading-none tracking-[-0.03em] text-lime-600">{stat}</p>
-                      <p className="text-[0.8rem] leading-relaxed text-zinc-600">{impact}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 rounded-2xl border border-lime-400/45 bg-transparent p-5 shadow-[0_0_24px_-10px_rgba(132,204,22,0.18)]">
-                <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.22em] text-lime-700/70">Next Steps</p>
-                <ol className="mt-3 space-y-2.5 text-[0.82rem] leading-relaxed text-zinc-600">
-                  {[
-                    { n: "01", lead: "Hand controls to the user.", body: "Give the possibility of direct controls so users can steer the agent, not just prompt it." },
-                    { n: "02", lead: "In-depth agent walk-through.", body: "Give users the option for a more in-depth walk-through of the agent as it moves throughout the web." },
-                    { n: "03", lead: "Show the web during onboarding.", body: "Use an artifact to show what the web would look like, so people understand why the agent matters." },
-                    { n: "04", lead: "Approve micro-transactions.", body: "Give users the option to accept or deny micro-transactions before they go through." },
-                  ].map(({ n, lead, body }) => (
-                    <li key={n} className="flex gap-3">
-                      <span className="mt-0.5 shrink-0 font-mono text-[0.65rem] text-lime-600">{n}</span>
-                      <p><span className="font-medium text-zinc-800">{lead}</span> {body}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <p className="mb-3 mt-19 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-                Ethical considerations
-              </p>
-              <p className="w-full text-left text-[0.95rem] leading-[1.75] text-zinc-600">
-                AI raises real concerns around surveillance capitalism, algorithmic manipulation, and concentrated data power. Rather than treating AI as neutral, this project introduces a dual-agent framework where a personal AI advocates for the user by making algorithmic influence visible and limiting unnecessary data exchange. Trust must be constructed through transparency and user autonomy, not convenience alone.
-              </p>
-
-              <div className="mt-19 rounded-2xl border-[0.5px] border-white/70 bg-white/[0.26] p-5 shadow-[0_18px_60px_-26px_rgba(0,0,0,0.18),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-                <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">Tradeoff made</p>
-                <p className="text-[0.88rem] leading-relaxed text-zinc-600">
-                  Gemini Flash was chosen for sub-2-second responses and zero infrastructure overhead within a 1-week sprint. The cost: every agent interaction routes through Google&apos;s servers, a real tension for a trust-focused product. A production version would proxy through a serverless edge function or run an on-device quantized model.
-                </p>
-              </div>
-            </>
-          ),
-        },
-        {
           id: "spritesheet",
           label: "SPRITESHEET",
           hideFromNav: true,
@@ -914,9 +491,6 @@ export default async function EidolonPage() {
           content: (
             <>
               <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
-                <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-                  Links
-                </p>
                 <ul className="space-y-5">
                   <li className="text-[0.8rem] leading-relaxed text-zinc-500">
                     Brennan-Marquez, Kiel, and Stephen Maher. &quot;Micro-Costs.&quot; Georgetown Law

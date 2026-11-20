@@ -222,9 +222,6 @@ export function EidolonComparisonDiagram() {
       <div className="relative z-[1] flex flex-col gap-0">
         {/* Human request */}
         <div className="border-b border-zinc-200/50 px-3 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-            A human visits the agent web
-          </p>
           <p className="mt-1 text-[0.82rem] italic text-zinc-600">
             &ldquo;Show me running shoes under $150.&rdquo;
           </p>
@@ -236,9 +233,6 @@ export function EidolonComparisonDiagram() {
           {/* The 98% AI web — raw machine output */}
           <div className="border-b border-zinc-200/40 p-5 md:border-b-0 md:border-r">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#e05252]/80">
-                The web at 98% AI
-              </p>
               <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
                 machine-only
               </span>
@@ -255,9 +249,6 @@ export function EidolonComparisonDiagram() {
           {/* Eidolon */}
           <div className="p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-lime-600/80">
-                Eidolon
-              </p>
               <div className="flex gap-1 rounded-full bg-zinc-100/80 p-0.5 ring-1 ring-zinc-200/60">
                 {([
                   { id: "page", label: "Readable web" },

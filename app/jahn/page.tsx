@@ -172,7 +172,6 @@ export default function JahnPage() {
                   <div className="flex gap-5 rounded-2xl bg-sky-50/80 p-6 ring-1 ring-sky-200/60">
                     <span className="mt-0.5 flex-shrink-0 font-mono text-[0.75rem] font-medium text-sky-600/90">{i + 1}</span>
                     <div className="min-w-0">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-800/70">{card.title}</p>
                       <p className="text-[0.9rem] font-medium leading-[1.65] text-sky-950/80">{card.body}</p>
                     </div>
                   </div>
@@ -207,9 +206,6 @@ export default function JahnPage() {
                         {i + 1}
                       </span>
                       <div className="min-w-0">
-                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-800/70">
-                          {card.title}
-                        </p>
                         <p className="text-[0.9rem] font-medium leading-[1.65] text-sky-950/80">{card.body}</p>
                       </div>
                     </div>

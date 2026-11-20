@@ -16,6 +16,9 @@ import { AutoPlayVideo } from "@/components/autoplay-video";
 import { cn } from "@/lib/cn";
 import { CategoryProjectsFooter } from "@/components/category-projects-footer";
 
+/** The challenge panel is retired across the case studies; pages may still pass its copy. */
+const SHOW_CHALLENGE = false as boolean;
+
 /** Same display face Buddy uses on the case rail title. */
 const rosario = Rosario({
   subsets: ["latin"],
@@ -437,22 +440,14 @@ function HeroVideoCarousel({
   );
 }
 
+/** Section eyebrows are retired: sections open straight on their content. */
 function SectionLabel({ children }: { children: ReactNode }) {
-  return (
-    <motion.p
-      initial={{ opacity: 0, x: -8 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className="mb-6 font-sans text-[10px] font-normal uppercase tracking-[0.18em] text-[#A0A0A0]"
-    >
-      {children}
-    </motion.p>
-  );
+  void children;
+  return null;
 }
 
 function Divider() {
-  return <div className="mt-19 mb-0 h-px w-full bg-zinc-200/50" />;
+  return <div aria-hidden className="mt-19" />;
 }
 
 export function ManualProjectPage({
@@ -487,7 +482,7 @@ export function ManualProjectPage({
   const isEtrade = slug === "etrade";
   const sidebarSections: SidebarSection[] = [
     ...sections.slice(0, 1).filter(s => !s.hideFromNav).map(({ id, label }) => ({ id, label })),
-    ...(challengeSummary ? [{ id: "the-challenge", label: "THE CHALLENGE" }] : []),
+    ...(SHOW_CHALLENGE && challengeSummary ? [{ id: "the-challenge", label: "THE CHALLENGE" }] : []),
     ...sections.slice(1).filter(s => !s.hideFromNav).map(({ id, label }) => ({ id, label })),
   ];
   const breadcrumb = buildProjectBreadcrumb(slug, category);
@@ -518,10 +513,9 @@ export function ManualProjectPage({
           "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0",
           "max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3",
           "max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
-          "min-[1001px]:ml-[calc(30px+max(22rem,12.5vw))] min-[1001px]:min-w-0 min-[1001px]:max-w-none",
-          "min-[1001px]:pt-[50px]",
-          "min-[1001px]:pl-[max(0.75rem,calc((100vw-min(900px,96vw))/2-30px-max(22rem,12.5vw)))]",
-          "min-[1001px]:pr-12"
+          "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)]",
+          "min-[1001px]:pt-[calc(2rem+50px)]",
+          "min-[1001px]:px-6",
         )}
       >
         <div className="min-[1001px]:hidden">
@@ -542,7 +536,7 @@ export function ManualProjectPage({
           </p>
         ) : (
           description && (
-            <p className="mb-8 mt-0 block font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
+            <p className="mb-8 mt-0 block text-center font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
               {description}
             </p>
           )
@@ -575,7 +569,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "mb-6 w-full text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-center mb-6 w-full font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -627,7 +621,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -674,7 +668,7 @@ export function ManualProjectPage({
                   {description && descriptionPlacement === "above" && (
                     <p
                       className={cn(
-                        "mb-6 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -685,7 +679,7 @@ export function ManualProjectPage({
                     {description && descriptionPlacement === "overlay" && (
                       <p
                         className={cn(
-                          "absolute left-0 top-0 z-10 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -752,7 +746,7 @@ export function ManualProjectPage({
                     >
                       <p
                         className={cn(
-                          "mb-6 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -794,7 +788,7 @@ export function ManualProjectPage({
                     {description && (
                       <p
                         className={cn(
-                          "absolute left-0 top-0 z-10 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -889,9 +883,6 @@ export function ManualProjectPage({
             >
               {metaCells.map(({ label, value }) => (
                 <div key={label}>
-                  <p className="mb-2 font-sans text-[10px] font-normal uppercase tracking-[0.16em] text-[#A0A0A0]">
-                    {label}
-                  </p>
                   <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
                     {value}
                   </p>
@@ -926,11 +917,11 @@ export function ManualProjectPage({
               <SectionLabel>{s.label}</SectionLabel>
               {s.content}
             </motion.section>
-            {(challengeSummary || sections.slice(1).some((n) => !n.navOnly)) && <Divider />}
+            {((SHOW_CHALLENGE && challengeSummary) || sections.slice(1).some((n) => !n.navOnly)) && <Divider />}
           </Fragment>
         ))}
 
-        {challengeSummary && (
+        {SHOW_CHALLENGE && challengeSummary && (
           <>
             <section id="the-challenge" className="scroll-mt-24">
               <CaseChallengeDisclosure summary={challengeSummary} subtext={challengeSubtext} variant={challengeVariant} />

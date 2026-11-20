@@ -8,6 +8,9 @@ import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import FluidSlab from "@/components/fluid-slab";
 import { cn } from "@/lib/cn";
+import { BigIdeasFolder } from "@/components/big-ideas-folder";
+import { InkFilters, SizedTag } from "@/components/graffiti-tag";
+import { tagFont } from "@/lib/fonts";
 
 function useIsBelowMd() {
   const [v, setV] = useState(() =>
@@ -721,7 +724,7 @@ export default function ContactClient() {
                 </div>
               </div>
 
-              <div className="mb-5 h-px w-full bg-zinc-200/80" />
+              <div aria-hidden className="mb-5" />
 
               <p className="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-zinc-400">Primary</p>
               <a
@@ -805,8 +808,10 @@ export default function ContactClient() {
         {/* ── Contact section ── */}
         <div className="relative z-10 flex w-full flex-col items-center justify-center max-md:min-h-[calc(100dvh-4rem)] md:min-h-[calc(100dvh-5rem)]">
 
+          <InkFilters />
           {/* Mobile contact layout */}
           <div className="w-full max-w-[980px] md:hidden">
+            <SizedTag fontClass={tagFont.className} className="pointer-events-none relative mx-auto mb-10 mt-6 h-[22vw] w-[92%]" />
             <div className="grid grid-cols-1 gap-5">
               <div className="relative isolate overflow-hidden rounded-[2.25rem] border border-white/55 bg-transparent p-5 shadow-none ring-1 ring-black/[0.04] backdrop-blur-none sm:p-8">
                 <div className="pointer-events-none absolute inset-0 rounded-[2.25rem] bg-gradient-to-b from-white/22 via-white/[0.08] to-white/[0.04]" aria-hidden />
@@ -897,7 +902,7 @@ export default function ContactClient() {
             {/* Computer + stack label */}
             <div
               className="relative min-w-0"
-              style={{ flex: "0 1 min(98vw, calc((100dvh - 8rem) * 1.321))" }}
+              style={{ flex: "0 0 min(150vw, calc((100dvh - 3rem) * 1.321 * 1.45))" }}
             >
               <div className="relative w-full" style={{ aspectRatio: "1670 / 1264" }}>
                 <Image
@@ -907,6 +912,13 @@ export default function ContactClient() {
                   className="object-contain"
                   priority
                   draggable={false}
+                />
+
+                {/* Name tagged across the monitor's bottom bezel, like it was hit on the street */}
+                <SizedTag
+                  fontClass={tagFont.className}
+                  className="pointer-events-none absolute z-30"
+                  style={{ left: "22%", width: "56%", top: "63%", height: "12%" }}
                 />
 
                 {/* Screen overlay — vertical panels: contact → about → photos */}
@@ -1173,7 +1185,7 @@ export default function ContactClient() {
                 </div>
               </div>
               <div className="mt-4">
-                <div className="mb-2 h-px w-full bg-black/[0.07]" />
+                <div aria-hidden className="mb-2" />
                 <p className="mb-2 font-mono text-[8px] uppercase tracking-[0.22em] text-zinc-400">
                   What I liked to do!
                 </p>
@@ -1185,6 +1197,8 @@ export default function ContactClient() {
 
         </section>{/* end about section */}
 
+        {/* Every iteration of the site, kept in one folder */}
+        <BigIdeasFolder className="mx-auto mb-16 mt-24 md:fixed md:bottom-8 md:right-8 md:z-[60] md:m-0" />
       </main>
     </div>
   );

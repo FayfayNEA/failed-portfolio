@@ -70,7 +70,6 @@ function NetPoint() {
       </div>
       <div className="flex items-end justify-between gap-2 px-3 py-3">
         <div>
-          <p className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#8a95a3]">Trip rate</p>
           <p className="mt-0.5 font-mono text-[1.35rem] font-bold leading-none text-[#8b7355]">$2,140</p>
         </div>
         <div className="text-right">
@@ -89,7 +88,6 @@ function NetRangeWide() {
   return (
     <div className="w-[210px] overflow-hidden rounded border-2 border-red-600 bg-red-50 shadow-[0_1px_3px_rgba(220,38,38,0.25)]">
       <div className="flex items-center justify-between border-b-2 border-red-600 bg-red-600 px-2 py-1">
-        <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-white">⚠ Est. net</span>
         <span className="font-mono text-[7px] font-bold uppercase text-white">danger</span>
       </div>
       <div className="px-3 py-3 text-center">
@@ -108,7 +106,6 @@ function NetRangeHealthy() {
   return (
     <div className="w-[210px] overflow-hidden rounded border border-[#ddd2b8] bg-[#fffcf6] shadow-[0_1px_2px_rgba(43,39,31,0.06)]">
       <div className="flex items-center justify-between border-b border-[#e8dfc9] bg-[#efe7d6]/50 px-2 py-1">
-        <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#6b6354]">Est. net</span>
         <span className="font-mono text-[7px] text-[#6b6354]">profitable</span>
       </div>
       <div className="px-3 py-3 text-center">
@@ -184,7 +181,6 @@ function ComplianceSignal() {
 function CashEmpty() {
   return (
     <div className="flex h-[120px] w-[200px] flex-col items-center justify-center rounded border border-dashed border-[#c5cdd6] bg-[#f7f9f4]">
-      <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#8a95a3]">Settlements</p>
       <p className="mt-2 font-mono text-[9px] text-[#6b7785]">No bank feed connected</p>
       <p className="mt-1 font-mono text-[7px] text-[#a0a8b0]">empty runway</p>
     </div>
@@ -221,9 +217,6 @@ function CashHealthy() {
   return (
     <div className="w-[210px] overflow-hidden rounded border border-[#ddd2b8] bg-[#fffcf6] shadow-[0_1px_2px_rgba(43,39,31,0.06)]">
       <div className="flex items-center justify-between border-b border-[#e8dfc9] bg-[#efe7d6]/50 px-2 py-1">
-        <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#6b6354]">
-          30-day runway
-        </span>
         <span className="font-mono text-[7px] font-semibold text-[#6b6354]">clear</span>
       </div>
       <div className="space-y-1.5 px-2.5 py-2.5">

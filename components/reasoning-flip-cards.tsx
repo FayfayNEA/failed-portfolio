@@ -109,8 +109,6 @@ function FlipCard({
         {/* FRONT */}
         <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border-[0.5px] border-white/60 bg-white/40 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.12),inset_0_1px_0_0_rgba(255,255,255,0.55)] backdrop-blur-xl backdrop-saturate-110 [backface-visibility:hidden]">
           <div className="flex items-center justify-between px-4 pt-3">
-            <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${t.accent}`}>{panel.label}</span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">reasoning</span>
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center px-3 py-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,8 +127,6 @@ function FlipCard({
         {/* BACK */}
         <div className={`absolute inset-0 flex flex-col overflow-hidden rounded-2xl border-[0.5px] ${t.backBorder} bg-white/60 p-5 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.14),inset_0_1px_0_0_rgba(255,255,255,0.55)] backdrop-blur-xl backdrop-saturate-110 [backface-visibility:hidden] [transform:rotateY(180deg)]`}>
           <div className="flex items-center justify-between">
-            <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${t.accent}`}>{panel.label}</span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">research</span>
           </div>
           <div className={`my-3 h-px w-8 rounded-full ${t.rule}`} />
           {panel.heading && (

@@ -192,13 +192,7 @@ export function createMdxComponents(theme: MdxTheme) {
         : undefined;
       return (
         <div className="mt-14 mb-1">
-          <div className="mb-8 h-px w-full bg-zinc-200/50" />
-          {/* Section label, buddy-style small uppercase marker */}
-          {isPaper && raw && (
-            <p className="mb-3 font-sans text-[10px] font-normal uppercase tracking-[0.18em] text-[#A0A0A0]">
-              {raw}
-            </p>
-          )}
+          <div aria-hidden className="mb-8" />
           <h2
             id={id}
             {...props}
@@ -269,14 +263,8 @@ export function createMdxComponents(theme: MdxTheme) {
         )}
       />
     ),
-    hr: () => (
-      <hr
-        className={cn(
-          "my-12 border-0 h-px",
-          isPaper ? "bg-zinc-200" : "bg-white/10"
-        )}
-      />
-    ),
+    // no rules between sections
+    hr: () => null,
     code: (props: ComponentPropsWithoutRef<"code">) => (
       <code
         {...props}

@@ -16,9 +16,6 @@ function FragmentedTools() {
       {/* Generic load board — DAT/Truckstop denseness */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded border border-[#c5cdd6] bg-white shadow-sm">
         <div className="flex items-center gap-1.5 bg-[#1a3a6b] px-2 py-1">
-          <span className="font-mono text-[7px] font-semibold uppercase tracking-[0.12em] text-white/90">
-            Load board
-          </span>
           <span className="ml-auto font-mono text-[6px] text-white/50">spot · dry van</span>
         </div>
         <div className="grid grid-cols-[36px_1fr_44px_36px] gap-0 border-b border-[#d8dee6] bg-[#f0f3f7] px-1.5 py-0.5 font-mono text-[6px] uppercase tracking-wide text-[#6b7785]">
@@ -46,9 +43,6 @@ function FragmentedTools() {
 
       {/* Insurance portal — badge only */}
       <div className="flex items-center gap-2 rounded border border-[#c5cdd6] bg-white px-2 py-1.5 shadow-sm">
-        <span className="font-mono text-[6px] uppercase tracking-[0.12em] text-[#8a95a3]">
-          COI portal
-        </span>
         <span className="ml-auto rounded bg-[#efe7d6] px-1.5 py-0.5 font-mono text-[7px] font-semibold text-[#8b7355] ring-1 ring-[#ddd2b8]">
           Verified
         </span>
@@ -57,9 +51,6 @@ function FragmentedTools() {
       {/* Cash sheet — spreadsheet residue */}
       <div className="rounded border border-[#c5cdd6] bg-[#f7f9f4] px-2 py-1.5 shadow-sm">
         <div className="mb-1 flex items-center justify-between">
-          <span className="font-mono text-[6px] uppercase tracking-[0.12em] text-[#8a95a3]">
-            Cash sheet.xls
-          </span>
           <span className="font-mono text-[7px] text-[#c1552f]">???</span>
         </div>
         <div className="grid grid-cols-3 gap-px overflow-hidden rounded border border-[#ddd2b8] bg-[#ddd2b8] font-mono text-[6px]">
@@ -295,9 +286,6 @@ export function TetonicComparisonDiagram() {
 
       <div className="relative z-[1] flex flex-col gap-0">
         <div className="border-b border-zinc-200/50 px-3 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-            A hauler opens the day&apos;s board
-          </p>
           <p className="mt-1 text-[0.82rem] italic text-zinc-600">
             &ldquo;Is this haul still insurable, still legal, still worth taking?&rdquo;
           </p>
@@ -306,9 +294,6 @@ export function TetonicComparisonDiagram() {
         <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
           <div className="border-b border-zinc-200/50 p-5 md:border-b-0 md:border-r">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#e05252]/80">
-                Fragmented tools
-              </p>
               <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
                 DAT · COI · sheet
               </span>
@@ -324,9 +309,6 @@ export function TetonicComparisonDiagram() {
 
           <div className="p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8b7355]">
-                Tetonic
-              </p>
               <div className="flex gap-1 rounded-full bg-zinc-100 p-0.5 ring-1 ring-zinc-200/70">
                 {(
                   [

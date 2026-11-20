@@ -206,7 +206,6 @@ function CalmPanel({ variant }: { variant: "sharp" | "round" | "mix" }) {
         ))}
       </motion.div>
       <div className="flex items-center gap-1.5">
-        <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-zinc-400">stress</span>
         <span className="relative h-1.5 w-20 overflow-hidden rounded-full bg-zinc-200">
           <motion.span
             className="absolute inset-y-0 left-0 rounded-full"
@@ -313,7 +312,6 @@ function DataBlocks({ variant }: { variant: "wall" | "icons" | "cards" }) {
           transition={{ delay: i * 0.08, duration: 0.25, ease: "easeOut" }}
           className="flex flex-col gap-1 rounded-lg bg-white p-2 ring-1 ring-zinc-200"
         >
-          <p className="font-mono text-[6px] uppercase tracking-[0.12em] text-zinc-400">{g.title}</p>
           {g.rows.map(([l, v]) => (
             <div key={l} className="flex items-center justify-between">
               <span className="font-mono text-[7px] text-zinc-500">{l}</span>

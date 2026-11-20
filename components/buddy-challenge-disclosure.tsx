@@ -17,9 +17,6 @@ export function BuddyChallengeDisclosure({ summary }: Props) {
         aria-expanded={open}
       >
         <div>
-          <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400">
-            The Challenge
-          </p>
           <p className="text-[1rem] font-medium leading-snug tracking-[-0.01em] text-zinc-900">
             {summary}
           </p>
@@ -41,7 +38,7 @@ export function BuddyChallengeDisclosure({ summary }: Props) {
       </button>
 
       {open && (
-        <div className="border-t border-zinc-100 px-6 pb-6 pt-4">
+        <div className="px-6 pb-6 pt-4">
           <p className="text-[0.875rem] leading-[1.75] text-zinc-500">
             Buddy was born from a simple observation: groups lose the thread. Whether it&rsquo;s a
             brainstorm, a lecture, or a team standup, the conversation moves faster than anyone can

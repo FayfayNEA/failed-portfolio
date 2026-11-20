@@ -133,7 +133,7 @@ export function HomeIntro() {
           zIndex: 9999,
           pointerEvents: "none",
           transformOrigin: "center center",
-          fontFamily: "var(--font-geist-mono, ui-monospace, monospace)",
+          fontFamily: "var(--font-geist, ui-sans-serif, sans-serif)",
           fontSize: "11px",
           lineHeight: "1.7",
           color: "#3f3f46",
