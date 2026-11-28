@@ -294,7 +294,7 @@ export function TetonicComparisonDiagram() {
         <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
           <div className="border-b border-zinc-200/50 p-5 md:border-b-0 md:border-r">
             <div className="mb-3 flex items-center justify-between">
-              <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
+              <span className="rounded-full px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
                 DAT · COI · sheet
               </span>
             </div>

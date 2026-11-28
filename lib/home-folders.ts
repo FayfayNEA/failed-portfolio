@@ -34,7 +34,7 @@ const pick = (...slugs: string[]): FolderProject[] =>
 /** Reading order on the board: top-left, top-right, bottom-left, bottom-right. Top three per folder. */
 export const HOME_FOLDERS: HomeFolder[] = [
   { label: "creative tools", tone: "black", projects: pick("teatimer", "orb", "fither", "iris-house") },
-  { label: "product design", href: "/product-design", tone: "blue", projects: pick("buddy", "tetonic", "eidolon") },
+  { label: "product design", href: "/product-design", tone: "blue", projects: pick("buddy", "tetonic", "eidolon", "etrade") },
   {
     label: "branding",
     href: "/branding",
@@ -74,15 +74,19 @@ export const HOME_CARDS: { product: FolderProject[]; branding: FolderProject } =
   },
 };
 
-/** The home page's folders, after the product design work: every project in each. */
+/** The home page's folders, after the intro: product design, creative tech, branding, architecture. */
 export const HOME_SECTIONS: { label: string; href?: string; projects: FolderProject[] }[] = [
-  { label: "product design", href: "/product-design", projects: HOME_CARDS.product },
-  ...[
-    ["creative tools", "creative tech"],
-    ["branding", "branding"],
-    ["architecture", "architecture"],
-  ].map(([key, label]) => {
-    const f = HOME_FOLDERS.find((x) => x.label === key)!;
-    return { label, href: f.href, projects: f.projects };
-  }),
-];
+  ["product design", "product design"],
+  ["creative tools", "creative tech"],
+  ["branding", "branding"],
+  ["architecture", "architecture"],
+].map(([key, label]) => {
+  const f = HOME_FOLDERS.find((x) => x.label === key)!;
+  return { label, href: f.href, projects: f.projects };
+});
+
+/** Things I've made that don't fit a folder: writing first. */
+HOME_SECTIONS.push({
+  label: "misc",
+  projects: [{ title: "The Morality of Pain", href: "/writing/the-morality-of-pain", cover: "" }],
+});

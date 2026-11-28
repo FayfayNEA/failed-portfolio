@@ -3,7 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import type { FolderProject } from "@/components/screen-print-home";
-import { WorkFolders } from "@/components/work-folders";
+import { WorkGrid } from "@/components/work-grid";
 import { PresencePill } from "@/components/presence-pill";
 import { TagIntro } from "@/components/tag-intro";
 import { ContactFigure } from "@/components/contact-figure";
@@ -66,7 +66,13 @@ export function HomeScroller({ cards, sections }: { cards: { product: FolderProj
         </div>
         {/* everything else: creative tech, branding, architecture, as folders on one page */}
         <section aria-label="more work" inert={!done} className="h-full w-screen shrink-0 snap-start">
-          <WorkFolders sections={sections} />
+          {/* trying the grid in place of the folders: WorkFolders is still here to switch back to */}
+          <WorkGrid
+            sections={sections}
+            onContact={() =>
+              ref.current?.querySelector('[aria-label="about and contact"]')?.scrollIntoView({ behavior: "smooth", inline: "start" })
+            }
+          />
         </section>
 
         {/* the end of the scroll: a little more about her, and where to find her */}

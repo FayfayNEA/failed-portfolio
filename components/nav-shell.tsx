@@ -53,7 +53,7 @@ export function NavShell({ children }: { children: React.ReactNode }) {
     if (!tetonicProtoBg) return;
     const root = document.documentElement;
     root.style.setProperty("--canvas", "#f5f0e6");
-    root.style.setProperty("--canvas-dot", "rgba(43, 39, 31, 0.07)");
+    root.style.setProperty("--canvas-dot", "transparent");
     return () => {
       root.style.removeProperty("--canvas");
       root.style.removeProperty("--canvas-dot");

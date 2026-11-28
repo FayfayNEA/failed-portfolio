@@ -117,21 +117,19 @@ export default function TetonicPage() {
                   <div
                     key={n}
                     className={
-                      hi
-                        ? "rounded-2xl bg-[#bd8535]/[0.10] p-5 ring-1 ring-[#ddd2b8]/80"
-                        : "rounded-2xl border border-zinc-300/60 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.05]"
+                      "rounded-2xl border border-zinc-300/60 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.05]"
                     }
                   >
                     <p
                       className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
-                        hi ? "text-[#8b7355]/70" : "text-zinc-400"
+                        "text-zinc-400"
                       }`}
                     >
                       {n}
                     </p>
                     <p
                       className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${
-                        hi ? "text-[#8b7355]" : "text-zinc-600"
+                        "text-zinc-600"
                       }`}
                     >
                       {stat}
@@ -142,7 +140,7 @@ export default function TetonicPage() {
                     <a
                       href={bibRef}
                       className={`font-mono text-[0.65rem] underline underline-offset-2 ${
-                        hi ? "text-[#8b7355]/70" : "text-zinc-400"
+                        "text-zinc-400"
                       }`}
                     >
                       {cite}
@@ -189,28 +187,26 @@ export default function TetonicPage() {
                   <div
                     key={n}
                     className={
-                      hi
-                        ? "flex flex-col rounded-xl bg-[#bd8535]/[0.10] p-5 ring-1 ring-[#ddd2b8]/80"
-                        : "flex flex-col rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
+                      "flex flex-col rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
                     }
                   >
                     <p
                       className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
-                        hi ? "text-[#8b7355]/70" : "text-zinc-400"
+                        "text-zinc-400"
                       }`}
                     >
                       {n}
                     </p>
                     <p
                       className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${
-                        hi ? "text-[#8b7355]" : "text-zinc-700"
+                        "text-zinc-700"
                       }`}
                     >
                       {stat}
                     </p>
                     <p
                       className={`mb-3 text-[0.88rem] font-medium leading-snug ${
-                        hi ? "text-[#6b6354]" : "text-zinc-800"
+                        "text-zinc-800"
                       }`}
                     >
                       {goal}
@@ -218,7 +214,7 @@ export default function TetonicPage() {
                     <a
                       href={bibRef}
                       className={`font-mono text-[0.65rem] underline underline-offset-2 ${
-                        hi ? "text-[#8b7355]/70" : "text-zinc-400"
+                        "text-zinc-400"
                       }`}
                     >
                       {cite}
@@ -448,7 +444,7 @@ export default function TetonicPage() {
           label: "BIBLIOGRAPHY",
           content: (
             <>
-              <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
+              <div className="rounded-2xl p-6 ring-1 ring-black/[0.05]">
                 <ul className="space-y-5">
                   <li id="bib-28hour" className="scroll-mt-24 text-[0.8rem] leading-relaxed text-zinc-500">
                     49 U.S.C. § 80502. Transportation of animals (Twenty-Eight Hour Law). Animals may

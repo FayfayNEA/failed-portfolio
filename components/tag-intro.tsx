@@ -1053,7 +1053,7 @@ const CARD_GAP = 56;
 /** Width of the lane left of the cards where she stands, px. */
 const LANE = 220;
 
-function cardGrid(W: number, H: number, ground: number, charH: number, s: number, row: boolean) {
+function cardGrid(W: number, H: number, ground: number, charH: number, s: number, row: boolean, rows = 2) {
   const gap = CARD_GAP;
   // a lane down the left for her, with room for what she says above her head
   const x0 = row ? LANE * s : 0;
@@ -1063,11 +1063,11 @@ function cardGrid(W: number, H: number, ground: number, charH: number, s: number
   // A little stagger so it reads as cards laid down by hand, not a spreadsheet:
   // the right column sits lower, and each card is nudged a touch off the line.
   const drop = row ? 28 : 10;
-  const cw = Math.max(90, Math.min((x1 - x0 - gap * (row ? 1 : 3)) / 2, ((y1 - y0 - gap - drop) / 2) * (16 / 9)));
+  const cw = Math.max(90, Math.min((x1 - x0 - gap * (row ? 1 : 3)) / 2, ((y1 - y0 - gap * (rows - 1) - drop) / rows) * (16 / 9)));
   const ch = (cw * 9) / 16;
   // centred on the page itself, as long as that keeps clear of her lane
   const left = Math.max(x0, (W - (cw * 2 + gap)) / 2);
-  const top = y0 + (y1 - y0 - (ch * 2 + gap + drop)) / 2;
+  const top = y0 + (y1 - y0 - (ch * rows + gap * (rows - 1) + drop)) / 2;
   const nudge = [
     [0, 0],
     [6, drop],
@@ -1329,7 +1329,7 @@ function stage(W: number, H: number) {
 /* ── The scene ──────────────────────────────────────────────────────────── */
 type Cards = { product: FolderProject[] };
 
-function Scene({ cards, onReplay, onDone }: { cards: Cards; onReplay: () => void; onDone?: (done: boolean) => void }) {
+function Scene({ onReplay, onDone }: { cards: Cards; onReplay: () => void; onDone?: (done: boolean) => void }) {
   const reduce = useReducedMotion() ?? false;
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -1840,13 +1840,17 @@ function Scene({ cards, onReplay, onDone }: { cards: Cards; onReplay: () => void
     ? Math.min(W - 10 - bubbleW - rigLeft, Math.max(10 - rigLeft, (RIG_W * g.s) / 2 - bubbleW / 2))
     : 0;
 
-  // Per the sketch: the two Very projects up top, Buddy and Tetonic below.
-  const byTitle = (t: string) => cards.product.find((p) => p.title === t);
+  // The Very work, four case studies: the app (with the mobile SDK and the liveness app),
+  // the design system and agent set-ups, the web SDK, and the branding.
+  const very = (title: string, video: string, bg?: string): DeckItem => ({
+    title,
+    project: { title, href: "", cover: "", video: `/very/${video}.mp4?v=2`, bg },
+  });
   const deck: DeckItem[] = [
-    // Very: the app's own walkthrough, the product in use, and the rebrand's release film.
-    { title: "Very product suite", project: { title: "Very product suite", href: "", cover: "", video: "/very/very-product.mp4?v=2", bg: "#1e1e20" } },
-    { title: "Very branding", project: { title: "Very branding", href: "", cover: "", video: "/very/very-branding.mp4?v=2" } },
-    ...(["Buddy", "Tetonic"] as const).map((t) => ({ title: t, project: byTitle(t) })),
+    very("Very app, SDK and liveness", "very-product", "#1e1e20"),
+    very("Very design system and agents", "very-agents", "#ecede8"),
+    very("Very web SDK", "very-web-sdk", "#ecede8"),
+    very("Very branding", "very-branding"),
   ];
 
   const piecePaint = (p: Piece, haze: boolean) => ({
@@ -2016,8 +2020,10 @@ function Scene({ cards, onReplay, onDone }: { cards: Cards; onReplay: () => void
           )}
 
           {/* the figure */}
+          {/* she stays in colour while the rest of the site is black and white */}
           <motion.div
             aria-hidden
+            data-keep-colour
             className={`absolute left-0 top-0 z-30 ${step >= FINAL ? "pointer-events-auto" : "pointer-events-none"}`}
             style={{ x: figLeft }}
             initial={reduce ? false : { y: ground - g.charH, opacity: 0 }}

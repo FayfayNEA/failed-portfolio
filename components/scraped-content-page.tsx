@@ -66,14 +66,14 @@ export async function ScrapedContentPage({
 
       <main
         className={cn(
-          "pb-40 font-sans antialiased",
+          "pb-40 text-left font-sans antialiased",
           // narrow / mobile
           "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0",
           "max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3",
-          "max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
+          "max-[1000px]:pt-0",
           // wide / desktop, identical offsets to /buddy
           "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)]",
-          "min-[1001px]:pt-[calc(2rem+50px)]",
+          "min-[1001px]:pt-0",
           "min-[1001px]:px-6",
         )}
       >
@@ -123,7 +123,7 @@ export async function ScrapedContentPage({
         {/* Metadata grid, Timeline / Role / Team / Tools (buddy style) */}
         {metaCells.length > 0 && (
           <>
-            <div className="mb-12 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4 md:gap-x-10">
+            <div className="mb-12 flex flex-wrap justify-center gap-x-16 gap-y-8 lg:gap-x-24">
               {metaCells.map(({ label, value }) => (
                 <div key={label}>
                   <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
@@ -154,7 +154,7 @@ export async function ScrapedContentPage({
         {/* Bibliography card, buddy style */}
         {bibliography && (
           <div className="mt-14 max-w-[min(52rem,100%)]">
-            <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
+            <div className="rounded-2xl p-6 ring-1 ring-black/[0.05]">
               <div className="[&_p]:mb-3 [&_p]:text-[0.8rem] [&_p]:leading-relaxed [&_p]:text-zinc-500 [&_a]:text-violet-700 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-violet-900">
                 <ContentMdx source={bibliography} variant="paper" />
               </div>

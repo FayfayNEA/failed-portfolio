@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 /** A small seeded random, so each card's scribble comes out the same every time. */
 function rng(seed: number) {
@@ -76,7 +77,8 @@ export function sketchLoop(w: number, h: number, seed: number, rad = 0, o = 6, w
 }
 
 export function SketchFrame({ w, h, r, seed, at, on, reduce }: { w: number; h: number; r: number; seed: number; at: number; on: boolean; reduce: boolean }) {
-  const d = sketchLoop(w, h, seed, r);
+  // hugs the card's own edge, wandering only a little either side of it
+  const d = sketchLoop(w, h, seed, r, 0.5, 0.35);
   const shown = on || reduce;
   return (
     <svg aria-hidden className="pointer-events-none absolute left-0 top-0 overflow-visible" width={w} height={h}>
@@ -123,4 +125,52 @@ export function sketchPath(pts: [number, number][], seed: number, jitter = 1.2, 
     d += `Q${q(dense[i][0])} ${q(dense[i][1])} ${q(mx)} ${q(my)}`;
   }
   return d;
+}
+
+/**
+ * Draws a pen loop round whatever it wraps, sized to it as it changes. `pill` rounds the
+ * loop's ends fully, for pill-shaped controls.
+ */
+export function SketchAround({
+  children,
+  seed,
+  pill = false,
+  wild = 0.35,
+  radius = 12,
+  className = "",
+}: {
+  children: React.ReactNode;
+  seed: number;
+  pill?: boolean;
+  wild?: number;
+  /** Corner radius the loop follows, px (ignored for a pill). */
+  radius?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBox({ w: el.offsetWidth, h: el.offsetHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <span ref={ref} className={`relative inline-flex ${className}`}>
+      {children}
+      {box && (
+        <svg aria-hidden className="pointer-events-none absolute left-0 top-0 overflow-visible" width={box.w} height={box.h}>
+          <path
+            d={sketchLoop(box.w, box.h, seed, pill ? box.h / 2 : radius, 0.5, wild)}
+            fill="none"
+            stroke="#1c1b1a"
+            strokeWidth={1.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </span>
+  );
 }

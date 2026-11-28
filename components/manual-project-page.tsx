@@ -440,6 +440,19 @@ function HeroVideoCarousel({
   );
 }
 
+/** A section folded away under one label: open it to read it. */
+function Collapsed({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="flex w-fit cursor-pointer select-none list-none items-center gap-2 [-webkit-tap-highlight-color:transparent] text-[1rem] text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a] [&::-webkit-details-marker]:hidden">
+        {label}
+        <span aria-hidden className="text-zinc-400 transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <div className="mt-6">{children}</div>
+    </details>
+  );
+}
+
 /** Section eyebrows are retired: sections open straight on their content. */
 function SectionLabel({ children }: { children: ReactNode }) {
   void children;
@@ -509,12 +522,12 @@ export function ManualProjectPage({
 
       <main
         className={cn(
-          "pb-40 font-sans antialiased",
+          "pb-40 text-left font-sans antialiased",
           "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0",
           "max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3",
-          "max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
+          "max-[1000px]:pt-0",
           "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)]",
-          "min-[1001px]:pt-[calc(2rem+50px)]",
+          "min-[1001px]:pt-0",
           "min-[1001px]:px-6",
         )}
       >
@@ -536,7 +549,7 @@ export function ManualProjectPage({
           </p>
         ) : (
           description && (
-            <p className="mb-8 mt-0 block text-center font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
+            <p className="mb-8 mt-0 block text-left font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
               {description}
             </p>
           )
@@ -569,7 +582,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "text-center mb-6 w-full font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 w-full font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -621,7 +634,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -668,7 +681,7 @@ export function ManualProjectPage({
                   {description && descriptionPlacement === "above" && (
                     <p
                       className={cn(
-                        "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -679,7 +692,7 @@ export function ManualProjectPage({
                     {description && descriptionPlacement === "overlay" && (
                       <p
                         className={cn(
-                          "absolute inset-x-0 top-0 z-10 text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -746,7 +759,7 @@ export function ManualProjectPage({
                     >
                       <p
                         className={cn(
-                          "text-center mb-6 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -788,7 +801,7 @@ export function ManualProjectPage({
                     {description && (
                       <p
                         className={cn(
-                          "absolute inset-x-0 top-0 z-10 text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -878,7 +891,7 @@ export function ManualProjectPage({
               className={cn(
                 heroSize === "wide" &&
                   "mx-auto w-full max-w-[min(1216px,calc(100vw-1.5rem))]",
-                "mb-12 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4 md:gap-x-10"
+                "mb-12 flex flex-wrap justify-center gap-x-16 gap-y-8 lg:gap-x-24"
               )}
             >
               {metaCells.map(({ label, value }) => (
@@ -944,7 +957,7 @@ export function ManualProjectPage({
                 transition={{ type: "spring", stiffness: 320, damping: 32, mass: 1 }}
               >
                 <SectionLabel>{s.label}</SectionLabel>
-                {s.content}
+                {s.id === "bibliography" ? <Collapsed label="bibliography">{s.content}</Collapsed> : s.content}
               </motion.section>
               {hasMoreVisible && <Divider />}
             </Fragment>

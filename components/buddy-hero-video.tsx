@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SketchAround } from "@/components/sketch-frame";
 import { cn } from "@/lib/cn";
 
 interface BuddyHeroVideoProps {
@@ -59,7 +60,7 @@ export function BuddyHeroVideo({ uiMockupSrc, imageMockupSrc, hardwareSrc, poste
 
   return (
     <div className="mb-14 flex w-full flex-col items-center gap-3">
-      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-zinc-50 shadow-[0_4px_32px_-8px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]">
+      <div className="aspect-video w-full overflow-hidden rounded-2xl shadow-[0_4px_32px_-8px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]">
         {/* key forces a fresh <video> per source so poster/preload reset cleanly */}
         <video
           key={tab}
@@ -78,14 +79,16 @@ export function BuddyHeroVideo({ uiMockupSrc, imageMockupSrc, hardwareSrc, poste
       </div>
 
       {/* Toggle between the UI mockup walkthrough, the image mockup demo, and the hardware clip */}
+      {/* drawn by hand like the rest: a pen loop round the switch, another round the one that's on */}
+      <SketchAround seed={41} pill>
       <div
         role="tablist"
         aria-label="Buddy demo videos"
-        className="inline-flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/70 p-1 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.15)] ring-1 ring-black/[0.04] backdrop-blur-md"
+        className="inline-flex items-center gap-1 rounded-full p-1.5"
       >
         {TAB_ORDER.map((key) => {
           const active = tab === key;
-          return (
+          const button = (
             <button
               key={key}
               type="button"
@@ -93,17 +96,23 @@ export function BuddyHeroVideo({ uiMockupSrc, imageMockupSrc, hardwareSrc, poste
               aria-selected={active}
               onClick={() => handleTabClick(key)}
               className={cn(
-                "rounded-full px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors",
-                active
-                  ? "bg-violet-400 text-white shadow-[0_2px_10px_-3px_rgba(167,139,250,0.5)]"
-                  : "text-zinc-500 hover:text-zinc-800"
+                "rounded-full px-4 py-1.5 font-mono text-[0.72rem] lowercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a]",
+                active ? "text-[#1c1b1a]" : "text-zinc-500 hover:text-zinc-800"
               )}
             >
               {TAB_LABELS[key]}
             </button>
           );
+          return active ? (
+            <SketchAround key={key} seed={key.length * 13} pill wild={0.6}>
+              {button}
+            </SketchAround>
+          ) : (
+            button
+          );
         })}
       </div>
+      </SketchAround>
     </div>
   );
 }

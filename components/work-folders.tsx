@@ -18,15 +18,17 @@ const folderBack = (seed: number) =>
   sketchPath([[2, 84], [2, 12], [7, 12], [10, 2], [49, 2], [53, 12], [110, 12], [110, 84]], seed, 1.1);
 /** The front flap, sketched. */
 const folderFront = (seed: number) => sketchPath([[0, 24], [112, 24], [112, 84], [0, 84]], seed + 5, 1.1);
+/** The folder cards' corner radius, matched by their scribbled outline, px. */
+const FOLDER_CARD_R = 24;
 /** How big the cards come out of a folder, as a share of the most the space allows. */
-const CARD_SCALE = 0.88;
+const CARD_SCALE = 1;
 
 /** Lay the open folder's projects out loosely over the page, a little off the grid. */
 function spread(n: number, W: number, H: number, top: number): Spot[] {
   const cols = n <= 4 ? 2 : 3;
   const rows = Math.ceil(n / cols);
   // well spread out, so each piece has room of its own
-  const gap = 64;
+  const gap = 44;
   // The work comes out of a folder smaller than the space allows, with room round it.
   const w = Math.max(120, Math.min((W - gap * (cols + 1)) / cols, ((H - top - gap * (rows + 1)) / rows) * (16 / 9)) * CARD_SCALE);
   const h = (w * 9) / 16;
@@ -96,23 +98,6 @@ export function WorkFolders({ sections }: { sections: Section[] }) {
   };
 
 
-  const resize = (i: number, e: React.PointerEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const startX = e.clientX;
-    const startW = spots[i].w;
-    const max = (box?.w ?? 1200) * 0.8;
-    const move = (ev: PointerEvent) => {
-      const w = Math.max(140, Math.min(max, startW + (ev.clientX - startX)));
-      setSpots((all) => all.map((s, k) => (k === i ? { ...s, w } : s)));
-    };
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-  };
 
   return (
     <div ref={ref} className="relative h-full w-full overflow-hidden lowercase">
@@ -191,21 +176,15 @@ export function WorkFolders({ sections }: { sections: Section[] }) {
                 exit={reduce ? { opacity: 0 } : { x: origin.x - spot.x - spot.w / 2, y: origin.y - spot.y, scale: 0.2, opacity: 0, transition: { duration: 0.3, ease: EASE } }}
                 transition={{ duration: 0.7, delay: reduce ? 0 : i * 0.06, ease: EASE }}
               >
-                <ProjectCard project={p} title={p.title} />
+                <ProjectCard project={p} title={p.title} radius={FOLDER_CARD_R} />
                 <SketchFrame
                   w={spot.w}
                   h={(spot.w * 9) / 16}
-                  r={3}
+                  r={FOLDER_CARD_R}
                   seed={i * 131 + section.label.length * 17}
                   at={reduce ? 0 : 0.55 + i * 0.08}
                   on
                   reduce={reduce}
-                />
-                {/* pull this corner to make the card bigger or smaller */}
-                <span
-                  role="presentation"
-                  onPointerDown={(e) => resize(i, e)}
-                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 cursor-nwse-resize rounded-full border border-[#1c1b1a]/30 bg-white"
                 />
               </motion.div>
             );

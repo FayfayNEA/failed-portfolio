@@ -234,8 +234,8 @@ export function ProjectGalleryRow({
             )
       : isLiquidGlass
           ? cn(
-              // White/dark liquid: chevrons only (no visible circular pill)
-              "rounded-full border-[0.5px] border-transparent bg-transparent",
+              // White/dark liquid: the chevron in a hand-drawn circle
+              "sketch-dot rounded-full border-[0.5px] border-transparent",
               "text-zinc-700",
               "transition-[color,transform] hover:text-zinc-500 active:translate-y-[0.5px]",
               "focus-visible:ring-1 focus-visible:ring-zinc-400/60"
@@ -266,7 +266,7 @@ export function ProjectGalleryRow({
       : isLiquidLime
         ? "block h-2.5 w-2.5 rounded-full bg-lime-500/25 shadow-[0_0_12px_-7px_rgba(132,204,22,0.55)]"
       : isLiquidGlass
-        ? "block h-2.5 w-2.5 rounded-full bg-black/55"
+        ? "block h-2.5 w-2.5 sketch-dot"
       : theme === "lime"
       ? "block h-2.5 w-2.5 rounded-full bg-lime-500/50"
       : theme === "violet"
@@ -289,7 +289,7 @@ export function ProjectGalleryRow({
       : isLiquidLime
         ? "h-[7px] min-h-[7px] w-[30px] min-w-[30px] rounded-full bg-gradient-to-r from-lime-400 via-lime-500 to-lime-600 shadow-[0_0_18px_-3px_rgba(132,204,22,0.42)] will-change-transform"
       : isLiquidGlass
-        ? "h-[7px] min-h-[7px] w-[30px] min-w-[30px] rounded-full bg-black shadow-[0_0_18px_-6px_rgba(0,0,0,0.35)] will-change-transform"
+        ? "h-[11px] min-h-[11px] w-[30px] min-w-[30px] sketch-pill will-change-transform"
       : theme === "lime"
       ? "h-[7px] min-h-[7px] w-[30px] min-w-[30px] rounded-full bg-gradient-to-r from-lime-400 via-lime-500 to-lime-600 shadow-[0_0_18px_-3px_rgba(101,163,13,0.42)] will-change-transform"
       : theme === "violet"
@@ -310,7 +310,7 @@ export function ProjectGalleryRow({
       : isLiquidPink
         ? "block h-2.5 w-2.5 rounded-full bg-pink-600 shadow-[0_0_14px_-5px_rgba(219,39,119,0.8)]"
         : isLiquidGlass
-          ? "block h-2.5 w-2.5 rounded-full bg-black shadow-[0_0_12px_-6px_rgba(0,0,0,0.45)]"
+          ? "block h-2.5 w-2.5 sketch-dot"
           : theme === "lime"
             ? "block h-2.5 w-2.5 rounded-full bg-lime-600 shadow-[0_0_12px_-6px_rgba(101,163,13,0.65)]"
             : theme === "violet"
@@ -529,7 +529,10 @@ export function ProjectGalleryRow({
               className={arrowClass}
               aria-label="Previous slide"
             >
-              ‹
+              <svg aria-hidden viewBox="0 0 12 16" className="h-[14px] w-[11px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                {/* drawn by hand: not quite straight, and the stroke runs on a little past the point */}
+                <path d="M9.2 1.6C7.4 3.6 5 6.1 2.6 8.2C4.9 10.1 7.1 12.3 9.6 14.6" />
+              </svg>
             </button>
 
             {showDots && (
@@ -606,7 +609,9 @@ export function ProjectGalleryRow({
               className={arrowClass}
               aria-label="Next slide"
             >
-              ›
+              <svg aria-hidden viewBox="0 0 12 16" className="h-[14px] w-[11px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2.6 1.4C4.6 3.5 6.9 5.8 9.4 8.1C7.1 10.2 4.8 12.5 2.4 14.7" />
+              </svg>
             </button>
           </div>
         )}

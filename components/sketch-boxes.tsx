@@ -10,8 +10,9 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
  * Every outlined box on the page is redrawn as one quick, messy pen line, the same as
- * the project cards: its own border, ring and shadow go, and a scribbled loop goes round
- * it. Pills, buttons, form fields and the project cards (which draw their own) are left.
+ * the project cards: its own border, ring, shadow and fill go, and a scribbled loop goes round
+ * it. Pills, buttons, form fields and the project cards (which draw their own) are left,
+ * as is anything inside a piece marked `data-no-sketch-inside`.
  */
 export function SketchBoxes() {
   const pathname = usePathname();
@@ -29,13 +30,20 @@ export function SketchBoxes() {
     const scan = () => {
       document.querySelectorAll<HTMLElement>(BOXES).forEach((el, i) => {
         if (done.has(el) || el.closest("[data-no-sketch]")) return;
+        // some pieces keep their own drawn insides: the pen line goes round them only
+        if (el.parentElement?.closest("[data-no-sketch-inside]")) return;
         if (el.matches("button, a, input, select, textarea, img, video, iframe, nav *")) return;
         if (/\brounded-full\b/.test(el.className.toString())) return;
         if (el.offsetWidth < 80 || el.offsetHeight < 40) return;
+        // a frame round a video is the video's own: no pen line on it
+        if (el.querySelector("video, iframe") && !el.innerText.trim()) return;
         const cs = getComputedStyle(el);
         if (cs.position === "static") el.style.position = "relative";
         el.style.borderColor = "transparent";
         el.style.boxShadow = "none";
+        // no fills anywhere: the box is just its pen line on the page
+        el.style.background = "transparent";
+        el.style.backdropFilter = "none";
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("aria-hidden", "true");
         svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1";
@@ -67,6 +75,8 @@ export function SketchBoxes() {
         svg.remove();
         el.style.borderColor = "";
         el.style.boxShadow = "";
+        el.style.background = "";
+        el.style.backdropFilter = "";
       });
     };
   }, [pathname]);

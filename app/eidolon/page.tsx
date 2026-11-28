@@ -77,18 +77,15 @@ export default async function EidolonPage() {
                   { n: "03", stat: "81%",  problem: "claim they don't trust AI",    bibRef: "#bib-pew",     cite: "(Pew Research, 2023)",   hi: true  },
                   { n: "04", stat: "72%",  problem: "Verbal Dissonance",            bibRef: "#bib-bruner",  cite: "(Bruner, 1986)",         hi: false },
                 ].map(({ n, stat, problem, bibRef, cite, hi }) => (
-                  <div key={n} className={hi
-                    ? "rounded-2xl bg-lime-500/[0.08] p-5 ring-1 ring-lime-300/35"
-                    : "rounded-2xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
-                  }>
-                    <p className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${hi ? "text-lime-600/70" : "text-zinc-400"}`}>{n}</p>
-                    <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${hi ? "text-lime-600" : "text-zinc-700"}`}>{stat}</p>
-                    <p className={`mb-3 text-[0.88rem] font-medium leading-snug ${hi ? "text-lime-950" : "text-zinc-800"}`}>{problem}</p>
-                    <a href={bibRef} className={`font-mono text-[8px] tracking-[0.12em] underline underline-offset-2 transition-colors ${hi ? "text-lime-700/60 hover:text-lime-800" : "text-zinc-400/80 hover:text-zinc-600"}`}>{cite}</a>
+                  <div key={n} className={"rounded-2xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"}>
+                    <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${"text-zinc-700"}`}>{stat}</p>
+                    <p className={`mb-3 text-[0.88rem] font-medium leading-snug ${"text-zinc-800"}`}>{problem}</p>
+                    <a href={bibRef} className={`font-mono text-[8px] tracking-[0.12em] underline underline-offset-2 transition-colors ${"text-zinc-400/80 hover:text-zinc-600"}`}>{cite}</a>
                   </div>
                 ))}
               </div>
 
+              <h2 className="mb-4 mt-10 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">Outcome</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { n: "01", stat: "78%", goal: "said the agent felt legible in motion", hi: true },
@@ -96,13 +93,9 @@ export default async function EidolonPage() {
                   { n: "03", stat: "58%", goal: "gained confidence through haptic confirmation", hi: false },
                   { n: "04", stat: "16%", goal: "felt less intense than a regular chatbot", hi: false },
                 ].map(({ n, stat, goal, hi }) => (
-                  <div key={n} className={hi
-                    ? "rounded-2xl bg-lime-500/[0.08] p-5 ring-1 ring-lime-300/35"
-                    : "rounded-2xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
-                  }>
-                    <p className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${hi ? "text-lime-600/70" : "text-zinc-400"}`}>{n}</p>
-                    <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${hi ? "text-lime-600" : "text-zinc-700"}`}>{stat}</p>
-                    <p className={`text-[0.88rem] font-medium leading-snug ${hi ? "text-lime-950" : "text-zinc-800"}`}>{goal}</p>
+                  <div key={n} className={"rounded-2xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"}>
+                    <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${"text-zinc-700"}`}>{stat}</p>
+                    <p className={`text-[0.88rem] font-medium leading-snug ${"text-zinc-800"}`}>{goal}</p>
                   </div>
                 ))}
               </div>
@@ -182,7 +175,7 @@ export default async function EidolonPage() {
                     "https://framerusercontent.com/images/atTM3GDL4qjGuoEd6yXBAoxPiJY.png?width=1206&height=2622",
                     "https://framerusercontent.com/images/9kPeeH9l1MUyIf1wAJJJrou66bU.png?width=1206&height=2622",
                   ]}
-                  theme="lime"
+                  theme="paper"
                   glassVariant="liquid"
                   frameSize="phone"
                   slideImageFit="contain"
@@ -306,7 +299,7 @@ export default async function EidolonPage() {
                     encodeURI("/eidolon/reasoning for design/Screenshot 2026-03-02 130518.png"),
                     encodeURI("/eidolon/reasoning for design/Screenshot 2026-03-02 130530.png"),
                   ]}
-                  theme="lime"
+                  theme="paper"
                   glassVariant="liquid"
                   frameSize="phone"
                   phoneHeight="short"
@@ -490,7 +483,7 @@ export default async function EidolonPage() {
           label: "BIBLIOGRAPHY",
           content: (
             <>
-              <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
+              <div className="rounded-2xl p-6 ring-1 ring-black/[0.05]">
                 <ul className="space-y-5">
                   <li className="text-[0.8rem] leading-relaxed text-zinc-500">
                     Brennan-Marquez, Kiel, and Stephen Maher. &quot;Micro-Costs.&quot; Georgetown Law

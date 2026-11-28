@@ -12,21 +12,34 @@ function IterationCard({ stages }: { stages: Stage[] }) {
   return (
     <div className="h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white/60 backdrop-blur-sm">
-        <div className="flex gap-1.5 border-b border-zinc-200/50 px-5 py-3">
+        <div className="flex gap-1.5 px-5 py-3">
           {stages.map((s, i) => (
             <button
               key={s.n}
               onClick={() => setActive(i)}
               className={[
-                "rounded-full px-3 py-1 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
+                "rounded-full px-3 py-1 text-[12px] transition-colors",
                 i === active
-                  ? "bg-zinc-900 text-white"
-                  : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-600",
+                  ? "sketch-pill text-[#1c1b1a]"
+                  : "text-zinc-400 hover:text-zinc-700",
               ].join(" ")}
             >
               {s.n}
             </button>
           ))}
+        </div>
+        <div className="px-5 pb-2">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+            >
+              <p className="text-[0.9rem] leading-snug text-zinc-500">{current.reason}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="relative flex min-h-[140px] w-full flex-1 items-center justify-center overflow-hidden px-4 py-10">
@@ -44,19 +57,6 @@ function IterationCard({ stages }: { stages: Stage[] }) {
           </AnimatePresence>
         </div>
 
-        <div className="border-t border-zinc-200/50 px-5 py-4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-            >
-              <p className="text-[0.78rem] leading-snug text-zinc-400">{current.reason}</p>
-            </motion.div>
-          </AnimatePresence>
-        </div>
       </div>
     </div>
   );

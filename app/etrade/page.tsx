@@ -111,6 +111,7 @@ export default function EtradePage() {
               </div>
 
               <p className={ETRADE.labelSection}>Impact</p>
+              <h2 className="mb-4 mt-10 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">Outcome</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { n: "01", stat: "83%", goal: "said the layout felt faster and less in the way", hi: true },
@@ -195,7 +196,7 @@ export default function EtradePage() {
                   "https://framerusercontent.com/images/kygJN8UmFGCNbPVjHIgpDSoYjy8.png?width=1915&height=864",
                   "https://framerusercontent.com/images/zUnKK4aMyUAeCbDfggjkgLcWwA.png?width=3815&height=2010",
                 ]}
-                theme="sky"
+                theme="paper"
                 glassVariant="liquid"
                 frameSize="medium"
                 slideImageFit="contain"
@@ -302,7 +303,7 @@ export default function EtradePage() {
           label: "BIBLIOGRAPHY",
           content: (
             <>
-              <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
+              <div className="rounded-2xl p-6 ring-1 ring-black/[0.05]">
                 <p className={`${ETRADE.subLabelMb3} mb-5`}>Links</p>
                 <ul className="space-y-5">
                   <li className="text-[0.8rem] leading-relaxed text-zinc-500">

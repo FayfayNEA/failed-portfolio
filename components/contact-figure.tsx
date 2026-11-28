@@ -52,6 +52,7 @@ export function ContactFigure({ root, reduce }: { root: React.RefObject<HTMLElem
     <div
       ref={ref}
       aria-hidden
+      data-keep-colour
       className="h-[418px] w-[304px] bg-no-repeat"
       onPointerEnter={() => {
         if (reduce) return;

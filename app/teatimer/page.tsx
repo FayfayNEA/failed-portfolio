@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const META = [
   { label: "Timeline", value: "2026" },
   { label: "Role",     value: "Creative Technologist" },
-  { label: "Tools",    value: "Vite · React · Framer Motion" },
+  { label: "Tools",    value: "Vite\nReact\nFramer Motion" },
   { label: "Team",     value: "Failenn Aselta" },
 ];
 

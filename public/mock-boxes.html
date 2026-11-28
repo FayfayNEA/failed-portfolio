@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sprayed boxes mock</title>
+<style>
+  :root { --ink: #1c1b1a; --paper: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: lowercase; }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 32px 0; }
+  header h1 { font-size: 13px; font-weight: 400; margin: 0; }
+  button { font: inherit; text-transform: lowercase; font-size: 12px; border: 1px solid rgba(28,27,26,.25); background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  section { padding: 28px 32px 36px; border-bottom: 1px dashed rgba(28,27,26,.15); }
+  section h2 { font-size: 12px; font-weight: 400; margin: 0 0 4px; }
+  section p { font-size: 12px; margin: 0 0 22px; opacity: .55; max-width: 60ch; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 36px; align-items: start; }
+  @media (max-width: 900px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { position: relative; display: block; color: inherit; text-decoration: none; }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  .card svg.line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .card svg.line path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+  .media { position: absolute; overflow: hidden; background: #ecebe7; }
+  .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .name { font-size: 12px; }
+  .soon { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; opacity: .45; }
+</style>
+</head>
+<body>
+<header>
+  <h1>sprayed boxes, three ways · hover to play</h1>
+  <button type="button" id="again">spray again</button>
+</header>
+
+<section>
+  <h2>a · sprayed frame</h2>
+  <p>the work stays 16:9, with a hand-sprayed line around it and a little air between. the corners overshoot, the way four quick strokes would.</p>
+  <div class="row" data-kind="frame"></div>
+</section>
+
+<section>
+  <h2>b · square box</h2>
+  <p>a sprayed square. the work sits inside it with the name under it, like a label on a crate.</p>
+  <div class="row" data-kind="square"></div>
+</section>
+
+<section>
+  <h2>c · one loop</h2>
+  <p>one continuous line, like the door: starts and ends at the top left without quite closing. tight to the work.</p>
+  <div class="row" data-kind="loop"></div>
+</section>
+
+<script>
+const CARDS = [
+  { name: "very product suite" },
+  { name: "very branding" },
+  { name: "buddy", img: "/buddybackground.jpg", video: "/buddy/buddy-ui-mockup.mp4" },
+  { name: "tetonic", img: "/tetonic/tetonic-card-still.jpg", video: "/tetonic/tetonic-card.mp4" },
+];
+
+// small seeded random, so each box wobbles the same way every time
+function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+// a hand-wobbled line through points: a few nudged in-between points per edge
+function wobble(pts, seed, amt) {
+  const r = rng(seed), out = [];
+  pts.forEach(([x, y], i) => {
+    if (i > 0) {
+      const [px, py] = pts[i - 1];
+      for (let k = 1; k < 4; k++) { const t = k / 4; out.push(`${(px + (x - px) * t + (r() - .5) * amt).toFixed(1)} ${(py + (y - py) * t + (r() - .5) * amt).toFixed(1)}`); }
+    }
+    out.push(`${(x + (r() - .5) * amt).toFixed(1)} ${(y + (r() - .5) * amt).toFixed(1)}`);
+  });
+  return "M" + out.join(" L");
+}
+
+function media(c, box) {
+  const m = document.createElement("div");
+  m.className = "media";
+  Object.assign(m.style, box);
+  if (c.img) {
+    const v = document.createElement("video");
+    v.src = c.video + "#t=0.1"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.poster = c.img;
+    v.setAttribute("aria-hidden", "true");
+    m.append(v);
+  } else {
+    const s = document.createElement("div"); s.className = "soon"; s.textContent = "coming soon"; m.append(s);
+  }
+  return m;
+}
+
+function build() {
+  document.querySelectorAll(".row").forEach((row) => {
+    row.innerHTML = "";
+    const kind = row.dataset.kind;
+    CARDS.forEach((c, i) => {
+      const a = document.createElement("a");
+      a.className = "card"; a.href = "#"; a.setAttribute("aria-label", c.name);
+      const W = 400, seed = i * 13 + kind.length * 7;
+      let H, paths, box, ink;
+      if (kind === "frame") {
+        H = 225 + 24; ink = 5;
+        const o = 9, x0 = -o, y0 = -o, x1 = W + o, y1 = H - 24 + o; // line sits 9px off the work
+        const over = 10;
+        paths = [
+          wobble([[x0 - over, y0], [x1 + over * .6, y0]], seed + 1, 2.2),
+          wobble([[x1, y0 - over * .7], [x1, y1 + over]], seed + 2, 2.2),
+          wobble([[x1 + over * .4, y1], [x0 - over * .8, y1]], seed + 3, 2.2),
+          wobble([[x0, y1 + over * .6], [x0, y0 - over]], seed + 4, 2.2),
+        ];
+        box = { left: "0", top: "0", width: "100%", aspectRatio: "16 / 9", height: "auto" };
+      } else if (kind === "square") {
+        H = W; ink = 5.5;
+        paths = [wobble([[0, 0], [W, 0], [W, W], [0, W], [0, 0]], seed, 3)];
+        box = { left: "9%", top: "9%", width: "82%", aspectRatio: "16 / 9", height: "auto" };
+      } else {
+        H = 225; ink = 4.5;
+        const o = 6;
+        paths = [wobble([[-o + 14, -o], [W + o, -o], [W + o, H + o], [-o, H + o], [-o, -o + 10]], seed + 5, 2.6)];
+        box = { left: "0", top: "0", width: "100%", height: "100%" };
+      }
+      a.style.aspectRatio = `${W} / ${H}`;
+      a.append(media(c, box));
+      if (kind === "square") {
+        const n = document.createElement("div"); n.className = "name";
+        Object.assign(n.style, { position: "absolute", left: "9%", bottom: "9%" });
+        n.textContent = c.name; a.append(n);
+      }
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "line"); svg.setAttribute("viewBox", `0 0 ${W} ${kind === "square" ? W : 225}`);
+      paths.forEach((d) => { const p = document.createElementNS(svg.namespaceURI, "path"); p.setAttribute("d", d); p.setAttribute("stroke-width", ink); p.setAttribute("pathLength", "1"); svg.append(p); });
+      a.append(svg);
+      if (kind !== "square") {
+        const n = document.createElement("div"); n.className = "name";
+        n.style.marginTop = kind === "frame" ? "calc(56.25% + 22px)" : "calc(56.25% + 16px)";
+        n.textContent = c.name;
+        a.style.aspectRatio = "auto";
+        const holder = document.createElement("div"); holder.style.position = "relative"; holder.style.aspectRatio = "16 / 9";
+        // keep line + media in a 16:9 holder, name under it
+        [...a.childNodes].forEach((ch) => holder.append(ch));
+        a.append(holder); n.style.marginTop = kind === "frame" ? "20px" : "14px"; a.append(n);
+      }
+      const v = a.querySelector("video");
+      a.addEventListener("pointerenter", () => v && v.play().catch(() => {}));
+      a.addEventListener("pointerleave", () => { if (v) { v.pause(); v.currentTime = 0.1; } });
+      a.addEventListener("focus", () => v && v.play().catch(() => {}));
+      a.addEventListener("blur", () => { if (v) { v.pause(); v.currentTime = 0.1; } });
+      a.addEventListener("click", (e) => e.preventDefault());
+      row.append(a);
+    });
+  });
+  spray();
+}
+
+// spray the lines on, stroke by stroke, a card at a time
+function spray() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".row").forEach((row) => {
+    [...row.children].forEach((card, ci) => {
+      let t = ci * 0.35;
+      card.querySelectorAll("svg.line path").forEach((p) => {
+        p.style.transition = "none";
+        p.style.strokeDasharray = "1 1";
+        p.style.strokeDashoffset = reduce ? "0" : "1";
+        if (reduce) return;
+        const dur = 0.5 / card.querySelectorAll("svg.line path").length + 0.12;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          p.style.transition = `stroke-dashoffset ${dur}s cubic-bezier(.3,.05,.6,1) ${t}s`;
+          p.style.strokeDashoffset = "0";
+        }));
+        t += dur;
+      });
+    });
+  });
+}
+
+document.getElementById("again").addEventListener("click", spray);
+build();
+</script>
+</body>
+</html>

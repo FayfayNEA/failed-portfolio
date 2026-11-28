@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Rosario } from "next/font/google";
 import { BuddyHeroVideo } from "@/components/buddy-hero-video";
+import { BuddyStackChart } from "@/components/buddy-stack-chart";
 import { CaseChallengeDisclosure } from "@/components/case-challenge-disclosure";
 import { buildProjectBreadcrumb } from "@/components/case-breadcrumb";
 import { BUDDY_VIDEO_ZOOM } from "@/lib/buddy-media";
@@ -13,7 +14,6 @@ import { cn } from "@/lib/cn";
 import { CategoryProjectsFooter } from "@/components/category-projects-footer";
 import { BuddyButtonIterations, BuddyResetCard, BuddyAIIndicatorCard, BuddyStartingBgCard } from "@/components/buddy-button-iterations";
 import { BuddyComparisonDiagram } from "@/components/buddy-comparison-diagram";
-import { BuddyDemoInterstitial } from "@/components/buddy-demo-interstitial";
 
 const BUDDY_BREADCRUMB = buildProjectBreadcrumb("buddy", "product-design");
 
@@ -173,7 +173,7 @@ const METADATA_ROWS = [
   { label: "Budget", value: "$300" },
   {
     label: "Tools",
-    value: "Figma · Cursor · Gemini\nRaspberry Pi · React\nFastAPI · Linux",
+    value: "Figma\nCursor\nGemini\nRaspberry Pi\nReact\nFastAPI\nLinux",
   },
 ];
 
@@ -374,13 +374,11 @@ const CASE_INTRO_H2 =
 const CASE_INTRO_BODY =
   "mb-8 max-w-[min(52rem,100%)] text-[0.95rem] leading-[1.75] text-zinc-600";
 
-const OVERVIEW_SUBLABEL =
-  "mt-19 mb-3 font-sans text-[10px] font-normal uppercase tracking-[0.18em] text-[#A0A0A0]";
 
+/** Every result card in the same plain ink: no one highlighted in colour. */
 function buddyStatCard(hi: boolean) {
-  return hi
-    ? "rounded-xl bg-violet-500/[0.08] p-5 ring-1 ring-violet-300/35"
-    : "rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125";
+  void hi;
+  return "rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125";
 }
 
 function Divider() {
@@ -452,7 +450,6 @@ function IterationVideoFrame({ src, caption }: { src: string; caption?: string }
 export default function BuddyPage() {
   return (
     <ProjectSurface>
-      <BuddyDemoInterstitial />
       <div className="min-h-full">
       <CaseStudySidebar
         projectName="Buddy"
@@ -470,9 +467,9 @@ export default function BuddyPage() {
       */}
       <main
         className={cn(
-          "pb-40 font-sans antialiased",
-          "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0 max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3 max-[1000px]:pt-[calc(1.5rem+50px)] max-[1000px]:md:pt-[calc(2rem+50px)]",
-          "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)] min-[1001px]:pt-[calc(2rem+50px)]",
+          "pb-40 text-left font-sans antialiased",
+          "max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:min-w-0 max-[1000px]:max-w-[min(900px,96vw)] max-[1000px]:px-3 max-[1000px]:pt-0",
+          "min-[1001px]:mx-auto min-[1001px]:w-full min-[1001px]:min-w-0 min-[1001px]:max-w-[min(1216px,96vw)] min-[1001px]:pt-0",
           "min-[1001px]:px-6"
         )}
       >
@@ -482,7 +479,7 @@ export default function BuddyPage() {
           <div className="w-full max-w-[min(1216px,calc(100vw-1.5rem))]">
             <p
               className={cn(
-                "mb-8 mt-0 w-full text-center font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600"
+                "mb-3 mt-0 w-full text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600"
               )}
             >
               {BUDDY_DESCRIPTION}
@@ -498,7 +495,7 @@ export default function BuddyPage() {
         </div>
 
         {/* Metadata grid, Timeline, Role, Budget, Team, Tools */}
-        <div className="mb-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+        <div className="mb-10 flex flex-wrap justify-center gap-x-16 gap-y-8 lg:gap-x-24">
           {METADATA_ROWS.map(({ label, value }) => (
             <div key={label}>
               <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
@@ -508,26 +505,6 @@ export default function BuddyPage() {
           ))}
         </div>
 
-        {/* Live demo */}
-        <div className="mb-14 flex flex-col items-start gap-3">
-          <a
-            href="https://www.meetbuddy.xyz/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex w-full items-center justify-between gap-4 rounded-2xl bg-violet-500/[0.08] px-6 py-5 ring-1 ring-violet-300/40 transition-colors hover:bg-violet-500/[0.12]"
-          >
-            <div className="flex flex-col items-start gap-1">
-              <p className="text-[1.05rem] font-semibold text-violet-700">Demo Buddy!</p>
-              <p className="text-[0.72rem] text-violet-500/60">meetbuddy.xyz</p>
-            </div>
-            <span
-              aria-hidden
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-[0.95rem] text-violet-700 ring-1 ring-violet-300/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            >
-              ↗
-            </span>
-          </a>
-        </div>
 
         <Divider />
 
@@ -537,49 +514,16 @@ export default function BuddyPage() {
           <h2 className="mb-4 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
             What if designers didn&apos;t need to spend time creating mockups to understand each other?
           </h2>
-          <p className="w-full text-[0.95rem] leading-[1.75] text-zinc-600">
-            So I designed a handheld device that generates real-time visuals of conversation.
+          <p className="w-full text-left text-[0.95rem] leading-[1.75] text-zinc-600">
+            40% of spoken insights get lost (MIT, 2022), and 65% claim poor visual retention (MIT Media Lab). Teams
+            claim 7.5 hours lost to miscommunication (Huang, 2018), at an annual cost of $6.25M (Grammarly / Harris
+            Poll, 2023). After reading those numbers, I designed a handheld device that generates real-time visuals of
+            conversation.
           </p>
 
           <BuddyComparisonDiagram />
 
-          <p className={OVERVIEW_SUBLABEL}>Why it matters</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { n: "01", stat: "40%",  problem: "Lost Spoken Insights",   bibRef: "#bib-brubaker", cite: "(MIT, 2022)",         hi: false },
-              { n: "02", stat: "65%",  problem: "Claim Poor Visual Retention", bibRef: "#bib-brubaker", cite: "(MIT Media Lab)", hi: false },
-              {
-                n: "03",
-                stat: "7.5 hrs",
-                problem: "Claim Time Lost to Miscommunication",
-                bibRef: "#bib-huang",
-                cite: "(Huang, 2018)",
-                hi: true,
-              },
-              {
-                n: "04",
-                stat: "$6.25M",
-                problem: "Claim Annual Miscommunication Cost",
-                bibRef: "#bib-grammarly",
-                cite: "(Grammarly / Harris Poll, 2023)",
-                hi: false,
-              },
-            ].map(({ n, stat, problem, bibRef, cite, hi }) => (
-              <div key={n} className={`${buddyStatCard(hi)} flex flex-col`}>
-                <p className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${hi ? "text-violet-600/70" : "text-zinc-400"}`}>{n}</p>
-                <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${hi ? "text-violet-600" : "text-zinc-700"}`}>{stat}</p>
-                <p className={`mb-3 text-[0.88rem] font-medium leading-snug ${hi ? "text-violet-950" : "text-zinc-800"}`}>{problem}</p>
-                <a
-                  href={bibRef}
-                  className={`mt-auto shrink-0 font-mono text-[9px] font-medium tracking-[0.12em] underline underline-offset-2 transition-colors ${hi ? "text-violet-700/85 hover:text-violet-900" : "text-zinc-400/80 hover:text-zinc-600"}`}
-                >
-                  {cite}
-                </a>
-              </div>
-            ))}
-          </div>
-
-          <p className={OVERVIEW_SUBLABEL}>Impact</p>
+          <h2 className="mb-4 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">Outcome</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { n: "01", stat: "64%", goal: "found the layout intuitive on first use", hi: true },
@@ -588,9 +532,8 @@ export default function BuddyPage() {
               { n: "04", stat: "73%", goal: "liked the calmer colors and subtle motion for focus", hi: false },
             ].map(({ n, stat, goal, hi }) => (
               <div key={n} className={`${buddyStatCard(hi)} flex flex-col`}>
-                <p className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${hi ? "text-violet-600/70" : "text-zinc-400"}`}>{n}</p>
-                <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${hi ? "text-violet-600" : "text-zinc-700"}`}>{stat}</p>
-                <p className={`text-[0.88rem] font-medium leading-snug ${hi ? "text-violet-950" : "text-zinc-800"}`}>{goal}</p>
+                <p className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] text-zinc-700`}>{stat}</p>
+                <p className={`text-[0.88rem] font-medium leading-snug text-zinc-800`}>{goal}</p>
               </div>
             ))}
           </div>
@@ -625,8 +568,9 @@ export default function BuddyPage() {
         <section id="engineering" className="scroll-mt-24">
           <SectionLabel>Engineering</SectionLabel>
 
-          <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {[
+          {/* The stack decisions: what I chose over what, and, when you open a row, why. */}
+          <BuddyStackChart
+            rows={[
               {
                 decision: "Hardware over app",
                 chose: "Raspberry Pi device",
@@ -651,29 +595,11 @@ export default function BuddyPage() {
                 alt: "Flask / Django",
                 why: "Sub-100ms handoff between Whisper and GPT-4o. Every added framework feature is latency the conversation pays.",
               },
-            ].map(({ decision, chose, alt, why }) => (
-              <div key={decision} className="rounded-xl border border-zinc-200/60 bg-white/60 p-5 backdrop-blur-sm">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[0.7rem] text-violet-800 ring-1 ring-violet-300/40">{chose}</span>
-                  <span className="font-mono text-[0.65rem] text-zinc-300">vs</span>
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[0.7rem] text-zinc-400 line-through ring-1 ring-zinc-200/60">{alt}</span>
-                </div>
-                <p className="text-[0.85rem] leading-relaxed text-zinc-600">{why}</p>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
 
-          <div className="mb-8 rounded-2xl border-[0.5px] border-white/70 bg-white/[0.26] p-5 shadow-[0_18px_60px_-26px_rgba(0,0,0,0.18),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.06] backdrop-blur-2xl backdrop-saturate-125">
-            <p className="text-[0.88rem] font-medium text-zinc-800">How the stack works end to end</p>
-            <p className="mt-3 text-[0.85rem] leading-relaxed text-zinc-600">
-              Audio is captured and sent to the Whisper API for transcription. The transcript is passed to GPT-4 for
-              interpretation, extracting the core idea from the conversation. Depending on the output type, either
-              Mermaid.js renders a structured diagram or fal.ai generates an image. The backend runs on FastAPI, the
-              frontend on Vite.
-            </p>
-          </div>
           <div className="mb-4 flex w-full flex-col items-center justify-center gap-10 md:flex-row md:flex-wrap md:items-start md:justify-center md:gap-x-16 lg:gap-x-20">
-            <div className="flex w-full justify-center md:w-auto md:max-w-[min(280px,42vw)]">
+            <div className="flex w-full justify-center rounded-2xl border border-transparent p-5 md:w-auto md:max-w-[min(320px,42vw)]">
               <div className="w-full max-w-[min(100%,260px)] sm:max-w-[min(100%,300px)]">
                 <ImageLightbox
                   src="/buddy/diagram1.png"
@@ -684,7 +610,7 @@ export default function BuddyPage() {
                 />
               </div>
             </div>
-            <div className="flex w-full justify-center md:w-auto md:max-w-[min(560px,92vw)]">
+            <div className="flex w-full justify-center rounded-2xl border border-transparent p-5 md:w-auto md:max-w-[min(600px,92vw)]">
               <ImageLightbox
                 src="/buddy/diagram2.png"
                 alt="Buddy session and convergence flow diagram"
@@ -694,9 +620,16 @@ export default function BuddyPage() {
               />
             </div>
           </div>
-          <p className="mb-10 text-center font-sans text-[0.72rem] italic leading-snug text-zinc-400">
-            Diagrams made with Mermaid.js (rendered from Python)
-          </p>
+
+          <div data-no-sketch className="mb-8 mt-16">
+            <p className="text-[0.88rem] font-medium text-zinc-800">How the stack works end to end</p>
+            <p className="mt-3 text-[0.85rem] leading-relaxed text-zinc-600">
+              Audio is captured and sent to the Whisper API for transcription. The transcript is passed to GPT-4 for
+              interpretation, extracting the core idea from the conversation. Depending on the output type, either
+              Mermaid.js renders a structured diagram or fal.ai generates an image. The backend runs on FastAPI, the
+              frontend on Vite.
+            </p>
+          </div>
 
         </section>
 
@@ -713,7 +646,7 @@ export default function BuddyPage() {
           <div className="mx-auto w-full max-w-[min(920px,calc(100vw-1.5rem))]">
             <ProjectGalleryRow
               images={HARDWARE_GALLERY}
-              theme="violet"
+              theme="paper"
               glassVariant="liquid"
               frameSize="medium"
               slidePadding="tight"
@@ -728,7 +661,13 @@ export default function BuddyPage() {
         {/* BIBLIOGRAPHY */}
         <section id="bibliography" className="scroll-mt-24">
           <SectionLabel>Bibliography</SectionLabel>
-          <div className="rounded-2xl bg-zinc-100/60 p-6 ring-1 ring-black/[0.05]">
+          <details className="group">
+            <summary className="flex w-fit cursor-pointer select-none list-none items-center gap-2 [-webkit-tap-highlight-color:transparent] text-[1rem] text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a] [&::-webkit-details-marker]:hidden">
+              bibliography
+              <span aria-hidden className="text-zinc-400 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="mt-6">
+          <div className="rounded-2xl p-6 ring-1 ring-black/[0.05]">
             <ul className="space-y-5">
               {BIBLIOGRAPHY.map(({ id, cite, href, linkText }) => (
                 <li
@@ -749,24 +688,12 @@ export default function BuddyPage() {
               ))}
             </ul>
           </div>
+            </div>
+          </details>
         </section>
 
         <Divider />
 
-        <div className="py-6">
-          <a
-            href="https://www.meetbuddy.xyz/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex w-full flex-col items-start gap-1 rounded-2xl bg-violet-500/[0.08] px-6 py-5 ring-1 ring-violet-300/40 transition-colors hover:bg-violet-500/[0.12]"
-          >
-            <p className="flex items-center gap-1.5 text-[1.05rem] font-semibold text-violet-700">
-              Demo Buddy!
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-            </p>
-            <p className="text-[0.72rem] text-violet-500/60">meetbuddy.xyz</p>
-          </a>
-        </div>
 
       </main>
       </div>

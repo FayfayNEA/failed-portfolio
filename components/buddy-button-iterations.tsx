@@ -198,19 +198,34 @@ export function BuddyResetCard() {
       `}</style>
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white/60 backdrop-blur-sm">
         {/* Nav pills */}
-        <div className="flex gap-1.5 border-b border-zinc-200/50 px-5 py-3">
+        <div className="flex gap-1.5 px-5 py-3">
           {RESET_ITERATIONS.map((it, i) => (
             <button
               key={it.n}
               onClick={() => setActive(i)}
               className={[
-                "rounded-full px-3 py-1 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
-                i === active ? "bg-zinc-900 text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-600",
+                "rounded-full px-3 py-1 text-[12px] transition-colors",
+                i === active ? "sketch-pill text-[#1c1b1a]" : "text-zinc-400 hover:text-zinc-700",
               ].join(" ")}
             >
               {it.n}
             </button>
           ))}
+        </div>
+        {/* why, right under the step buttons */}
+        <div className="px-5 pb-2">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={active}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+              className="text-[0.9rem] leading-snug text-zinc-500"
+            >
+              {current.reason}
+            </motion.p>
+          </AnimatePresence>
         </div>
 
         {/* Stage */}
@@ -229,21 +244,6 @@ export function BuddyResetCard() {
           </AnimatePresence>
         </div>
 
-        {/* Reason footer */}
-        <div className="border-t border-zinc-200/50 px-5 py-4">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={active}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-              className="text-[0.78rem] leading-snug text-zinc-400"
-            >
-              {current.reason}
-            </motion.p>
-          </AnimatePresence>
-        </div>
       </div>
     </div>
   );
@@ -454,20 +454,35 @@ export function BuddyAIIndicatorCard() {
     <div className="h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white/60 backdrop-blur-sm">
         {/* Nav pills */}
-        <div className="flex items-center gap-1.5 border-b border-zinc-200/50 px-5 py-3">
+        <div className="flex items-center gap-1.5 px-5 py-3">
           {INDICATOR_ITERATIONS.map((it, i) => (
             <button
               key={it.n}
               onClick={() => setActive(i)}
               className={[
-                "rounded-full px-3 py-1 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
-                i === active ? "bg-zinc-900 text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-600",
+                "rounded-full px-3 py-1 text-[12px] transition-colors",
+                i === active ? "sketch-pill text-[#1c1b1a]" : "text-zinc-400 hover:text-zinc-700",
               ].join(" ")}
             >
               {it.n}
             </button>
           ))}
           <p className="ml-auto font-mono text-[8px] text-zinc-300">{current.hint}</p>
+        </div>
+        {/* why, right under the step buttons */}
+        <div className="px-5 pb-2">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={active}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+              className="text-[0.9rem] leading-snug text-zinc-500"
+            >
+              {current.reason}
+            </motion.p>
+          </AnimatePresence>
         </div>
 
         {/* Stage */}
@@ -486,21 +501,6 @@ export function BuddyAIIndicatorCard() {
           </AnimatePresence>
         </div>
 
-        {/* Reason footer */}
-        <div className="border-t border-zinc-200/50 px-5 py-4">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={active}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-              className="text-[0.78rem] leading-snug text-zinc-400"
-            >
-              {current.reason}
-            </motion.p>
-          </AnimatePresence>
-        </div>
       </div>
     </div>
   );
@@ -643,20 +643,35 @@ export function BuddyStartingBgCard() {
       `}</style>
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white/60 backdrop-blur-sm">
         {/* Nav pills */}
-        <div className="flex gap-1.5 border-b border-zinc-200/50 px-5 py-3">
+        <div className="flex gap-1.5 px-5 py-3">
           {BG_ITERATIONS.map((it, i) => (
             <button
               key={it.n}
               onClick={() => setActive(i)}
               className={[
-                "rounded-full px-3 py-1 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
-                i === active ? "bg-zinc-900 text-white" : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-600",
+                "rounded-full px-3 py-1 text-[12px] transition-colors",
+                i === active ? "sketch-pill text-[#1c1b1a]" : "text-zinc-400 hover:text-zinc-700",
               ].join(" ")}
             >
               {it.n}
             </button>
           ))}
           {active === 3 && <span className="ml-auto font-mono text-[8px] text-zinc-300 self-center">move cursor inside</span>}
+        </div>
+        {/* why, right under the step buttons */}
+        <div className="px-5 pb-2">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={active}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+              className="text-[0.9rem] leading-snug text-zinc-500"
+            >
+              {BG_ITERATIONS[active].reason}
+            </motion.p>
+          </AnimatePresence>
         </div>
 
         {/* Stage preview */}
@@ -689,21 +704,6 @@ export function BuddyStartingBgCard() {
           </AnimatePresence>
         </div>
 
-        {/* Reason footer */}
-        <div className="border-t border-zinc-200/50 px-5 py-4">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={active}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-              className="text-[0.78rem] leading-snug text-zinc-400"
-            >
-              {BG_ITERATIONS[active].reason}
-            </motion.p>
-          </AnimatePresence>
-        </div>
       </div>
     </div>
   );
@@ -717,21 +717,27 @@ export function BuddyButtonIterations() {
     <div className="h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/60 bg-white/60 backdrop-blur-sm">
         {/* Nav pills */}
-        <div className="flex gap-1.5 border-b border-zinc-200/50 px-5 py-3">
+        <div className="flex gap-1.5 px-5 py-3">
           {ITERATIONS.map((it, i) => (
             <button
               key={it.n}
               onClick={() => setActive(i)}
               className={[
-                "rounded-full px-3 py-1 font-mono text-[8px] uppercase tracking-[0.15em] transition-colors",
+                "rounded-full px-3 py-1 text-[12px] transition-colors",
                 i === active
-                  ? "bg-zinc-900 text-white"
-                  : "bg-zinc-100 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-600",
+                  ? "sketch-pill text-[#1c1b1a]"
+                  : "text-zinc-400 hover:text-zinc-700",
               ].join(" ")}
             >
               {it.n}
             </button>
           ))}
+        </div>
+        {/* Reason */}
+        <div className="px-5 pb-2">
+          <p className="text-[0.9rem] leading-snug text-zinc-500">
+            {current.reason}
+          </p>
         </div>
 
         {/* Button preview */}
@@ -750,12 +756,6 @@ export function BuddyButtonIterations() {
           </AnimatePresence>
         </div>
 
-        {/* Reason */}
-        <div className="border-t border-zinc-200/50 px-5 py-4">
-          <p className="text-[0.78rem] leading-snug text-zinc-400">
-            {current.reason}
-          </p>
-        </div>
       </div>
     </div>
   );
