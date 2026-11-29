@@ -500,10 +500,10 @@ export default function BuddyPage() {
         {/* PROJECT OVERVIEW */}
         <section id="project-overview" className="scroll-mt-24">
           <SectionLabel>Project Overview</SectionLabel>
-          <h2 className="max-w-[24ch] text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
+          <h2 className="text-center text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
             What if designers didn&apos;t need to spend time creating mockups to understand each other?
           </h2>
-          <p className="mt-6 max-w-[60ch] text-[1.08rem] leading-[1.8] text-zinc-600">
+          <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-600">
             <span className="text-zinc-950">40%</span> of spoken insights get lost{" "}
             <span className="text-zinc-400">(MIT, 2022)</span>, and <span className="text-zinc-950">65%</span> claim
             poor visual retention <span className="text-zinc-400">(MIT Media Lab)</span>. Teams claim{" "}
@@ -512,7 +512,7 @@ export default function BuddyPage() {
             <span className="text-zinc-950">$6.25M</span>{" "}
             <span className="text-zinc-400">(Grammarly / Harris Poll, 2023)</span>.
           </p>
-          <p className="mt-4 max-w-[60ch] text-[1.08rem] leading-[1.8] text-zinc-950">
+          <p className="mt-4 text-[1.08rem] leading-[1.8] text-zinc-950">
             After reading those numbers, I designed a handheld device that generates real-time visuals of conversation.
           </p>
 
@@ -545,8 +545,7 @@ export default function BuddyPage() {
               Design Decisions
             </h2>
             <p className="mb-8 w-full max-w-none text-[0.95rem] leading-relaxed text-zinc-600">
-              The final interaction came from the realization that slight motion, gentle colors and interactive materiality is the most powerful tool in user focus.{" "}
-              <span className="text-zinc-950">Click through the steps below to play with each one.</span>
+              The final interaction came from the realization that slight motion, gentle colors and interactive materiality is the most powerful tool in user focus. Click through the steps below to play with each one.
             </p>
             <div className="grid grid-cols-1 gap-3 md:auto-rows-fr md:grid-cols-2">
               <BuddyButtonIterations />

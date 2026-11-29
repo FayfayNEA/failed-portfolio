@@ -1,5 +1,5 @@
 /**
- * Writing, mine, as written. The poems come from my poetry book "openly dyslexic"; the
+ * Writing, mine, as written: the poetry book "openly dyslexic", newer poems, and an essay. The
  * spelling is mine and stays. Only letters the PDF export dropped (fi, fl, ff) are put back.
  */
 export type Poem = { title: string; lines: string[] };
@@ -262,6 +262,125 @@ export const WRITING: Writing[] = [
           "Scream to me that this love will never grow old",
           "Passion flickers through the night",
           "Searching for ways to become satisfied"
+        ]
+      }
+    ],
+  },
+  {
+    slug: "newer-poems",
+    title: "newer poems",
+    subtitle: "poems",
+    poems: [
+      {
+        "title": "my drug",
+        "lines": [
+          "My drug was the everlasting pain of the world",
+          "The pure happiness that could never be endured",
+          "My drug was him",
+          "My drug was her",
+          "How could I live without breaking into parts"
+        ]
+      },
+      {
+        "title": "if my blood runs red",
+        "lines": [
+          "If my blood runs red",
+          "Will yours run blue",
+          "Would you drop dead on the floor if I perished before my due",
+          "Do you miss me like I miss you?",
+          "How would you stand before the gods without my hand?",
+          "Should your body rumble and scream you are not a man?"
+        ]
+      },
+      {
+        "title": "the subtle movement",
+        "lines": [
+          "The subtle movement of the aging leaves disrupts the solemn air",
+          "Without praise or disgust the wind greets each delicate extension of life",
+          "Pushing it gently, with each singing to the similar embrace of invisibility",
+          "Beauty in its fleeting youth",
+          "Death in each touch and each ready to settle in a grave of companions",
+          "Laughter and joy in the depths of its darkness"
+        ]
+      },
+      {
+        "title": "the mirror",
+        "lines": [
+          "The worry was that Id never connect to someone.",
+          "Not because I lack the ability to communicate with others,",
+          "But because I can see the world for what it truly is.",
+          "Not many can see the world the way I do.",
+          "This isn’t because I’m special",
+          "But because I’ve worked on cleaning the mirror of existence for eons.",
+          "I’ve spent each life clearing away my ego",
+          "Begging to the laws of probability for my vison to finally become a lotus.",
+          "",
+          "Since I was a child, I’ve understood the laws of cause and effect.",
+          "I’d tell my family of the way of existence",
+          "Because we are born, we must die.",
+          "So, my parents considered me smart",
+          "Puzzled by my inability to achieve the physical proof of my intellect.",
+          "However, the wise know the gift of materials only create attachment",
+          "I never stressed the items of this life",
+          "Money, food and shelter would always be in the palm of my hand",
+          "As long as I held my faith and clarity.",
+          "",
+          "I was constantly asked",
+          "“What are your motives?”",
+          "Beings confused by my lack of desire’s",
+          "Was it happiness?",
+          "Enlightenment?",
+          "Pride?",
+          "No.",
+          "It was to just exist.",
+          "To clean my mirror so well,",
+          "Someone could look in my eyes and see themselves.",
+          "",
+          "So,",
+          "Many hated me,",
+          "As I showed the self they held so dearly too.",
+          "Many adored me,",
+          "As I showed the love they had always curated in their hearts.",
+          "I was a being of neutrality.",
+          "",
+          "I realized I would never truly connect to another,",
+          "For I was far from the conception of human.",
+          "I had stripped myself of this realm.",
+          "I appeared youthful and desirable",
+          "But with each breathe,",
+          "I connected deeper with the eternal bliss of existence",
+          "My connection to others was always a futile chase.",
+          "For my being was constantly pulsating with the beat of life",
+          "A nexus deeper than any concept I could ever fathom."
+        ]
+      },
+      {
+        "title": "pens",
+        "lines": [
+          "I only like certain pens. I only write elegant and fervent works of prose, when these pens are adjust to my hand. A zebra will do or even a .7, but never in blue. Colors distract my eyes from my art and often bleed through. But a pen in black not only speaks the truth, but creates ascetic work without due."
+        ]
+      }
+    ],
+  },
+  {
+    slug: "the-idea-of-falling-in-love",
+    title: "the idea of falling in love",
+    subtitle: "an essay",
+    poems: [
+      {
+        "title": "",
+        "lines": [
+          "Around the age of 22 I started to realize the terrible nature of my situation. I was soon to be an adult and money was about to become real. I was expected to perform and be paid to perform. Suddenly, each minute I existed became associated with a numerical value. I was destined to become another object to buy.",
+          "",
+          "Suddenly, I had to care about where I worked. If I could afford to go to the doctor, if my dog could get the help she needed. We needed to care about my newfound value. I needed to care about it to give my animals and earth a good life. Buying reusable items, or sustainable products, meant I needed to care about my numerical value. If I wanted to visit family, make them happy with my proper performance and presence. I needed to care about the dollar sign hanging above my head. If I didn’t, I would cease to exist in the eyes of the ones who raised me. I would cease to care for my earth, my animals and even myself.",
+          "",
+          "I could jump off the grid, rely on the kindness of others and operate within the guise of solitude. But was I ready? And even then, I would surlily need some money to create a home. An into the wild jump didn’t seem too desirable. Even to become a nun in an abbey, I needed those dollar signs Infront of my very eyes.",
+          "",
+          "I hate caring. I hate that I need to perform in order to fit into the world I exist within. I hate that for people to care I need to take the proper steps to seem human. I hate that we have never loved enough to see every being as our mother, as our child, as ourself..",
+          "",
+          "But what good does’ hatred hold? It just eats at you like an untimely fire. Pulling apart your insides with glee. Action must take place, and those emotions must be exstingued with compassion, dedication and clarity. So, I must care, I must hold that number in my hand and hope I have enough to care for every being I encounter. Pray daily that I build a life where leisure isn’t a luxury, but a right. Not give into the maddess of hatred, of confusion and forge a path where I can truly love others.",
+          "",
+          "The obsession is fervent, and many become consumed with the desire to increase their value. Falsey associating themselves with the number above their head. We are never JUST a number, but we just recognize the number and make sure it reflects respect of our self. Make sure it gives us time to exist, time to give others money and love. Make sure it is earned in the guise of compassion and awareness… A worthy cause."
         ]
       }
     ],

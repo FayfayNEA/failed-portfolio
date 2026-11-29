@@ -58,7 +58,6 @@ export const SOCIAL_LINKS = [
   { label: "linkedin", href: "https://www.linkedin.com/in/fa%C3%ADlenn-aselta/" },
   { label: "github", href: "https://github.com/FayfayNEA" },
   { label: "x", href: "https://x.com/failennaselta" },
-  { label: "resume", href: "/failenn-resume.pdf" },
 ];
 
 /** The row of marks, each a link with its name for screen readers and on hover. */

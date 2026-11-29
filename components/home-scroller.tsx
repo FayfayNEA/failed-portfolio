@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import type { FolderProject } from "@/components/screen-print-home";
 import { WorkGrid } from "@/components/work-grid";
 import { SocialRow } from "@/components/social-icons";
-import { PresencePill } from "@/components/presence-pill";
 import { TagIntro } from "@/components/tag-intro";
 import { ContactFigure } from "@/components/contact-figure";
 
@@ -56,6 +55,8 @@ export function HomeScroller({ cards, sections }: { cards: { product: FolderProj
     return () => el.removeEventListener("scroll", save);
   }, []);
   const reduce = useReducedMotion() ?? false;
+  const wheelSum = useRef(0);
+  const turning = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -66,8 +67,27 @@ export function HomeScroller({ cards, sections }: { cards: { product: FolderProj
         return;
       }
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      // a panel that's taller than the screen (a long grid) scrolls itself first
+      for (let n = e.target as HTMLElement | null; n && n !== el; n = n.parentElement) {
+        const canScroll = n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY);
+        if (!canScroll) continue;
+        const atTop = n.scrollTop <= 0;
+        const atBottom = n.scrollTop + n.clientHeight >= n.scrollHeight - 1;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+      }
       e.preventDefault();
-      el.scrollLeft += e.deltaY;
+      // Scrolling up or down turns one whole panel at a time. Nudging scrollLeft a few
+      // pixels per wheel tick fought the snap points, so a trackpad scroll felt stuck.
+      wheelSum.current += e.deltaY;
+      if (turning.current || Math.abs(wheelSum.current) < 30) return;
+      const dir = Math.sign(wheelSum.current);
+      wheelSum.current = 0;
+      turning.current = true;
+      el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+      window.setTimeout(() => {
+        turning.current = false;
+        wheelSum.current = 0;
+      }, 750);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -75,7 +95,10 @@ export function HomeScroller({ cards, sections }: { cards: { product: FolderProj
 
   return (
     <>
-      <PresencePill />
+      {/* where to find me, always there in the top right */}
+      <div className="fixed right-4 top-4 z-[60] md:right-6 md:top-5">
+        <SocialRow size="h-[22px] w-[22px]" />
+      </div>
       <div
         ref={ref}
         tabIndex={0}

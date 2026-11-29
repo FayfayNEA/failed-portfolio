@@ -67,10 +67,10 @@ export default function TetonicPage() {
           label: "PROJECT OVERVIEW",
           content: (
             <>
-              <h2 className="mb-4 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
+              <h2 className="text-center text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
                 What if livestock transit software treated compliance and cash as the same problem?
               </h2>
-              <p className="w-full text-[0.95rem] leading-[1.75] text-zinc-600">
+              <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-950">
                 So I designed and coded Tetonic: three linked boards. Potential Shipping prices hauls
                 as a range. Current Shipping tracks certificates, compliance, and claims. Bank
                 Calculator maps a 30-day cash runway. Shared hauler COI is the spine. The live

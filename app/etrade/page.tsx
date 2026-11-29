@@ -54,16 +54,15 @@ export default function EtradePage() {
           label: "PROJECT OVERVIEW",
           content: (
             <>
-              <h2 className={CASE_SECTION_H2}>
+              <h2 className="text-center text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
                 What if E*Trade users didn&apos;t get overloaded by data on the site and instead the site helped their trades?
               </h2>
-              <p className="w-full text-[0.95rem] leading-[1.75] text-zinc-600">
+              <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-950">
                 So I designed E*Trade to a modern standard with clean UI, lower cognitive load and an AI to help with behavioral errors.
               </p>
 
               <EtradeComparisonDiagram />
 
-              <p className={ETRADE.labelSection}>Why it matters</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   {
@@ -110,7 +109,6 @@ export default function EtradePage() {
                 ))}
               </div>
 
-              <p className={ETRADE.labelSection}>Impact</p>
               <h2 className="mb-4 mt-10 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">Outcome</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[

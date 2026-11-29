@@ -1,5 +1,6 @@
 "use client";
 
+import { HandChevron } from "@/components/sketch-frame";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
@@ -529,10 +530,7 @@ export function ProjectGalleryRow({
               className={arrowClass}
               aria-label="Previous slide"
             >
-              <svg aria-hidden viewBox="0 0 12 16" className="h-[14px] w-[11px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-                {/* drawn by hand: not quite straight, and the stroke runs on a little past the point */}
-                <path d="M9.2 1.6C7.4 3.6 5 6.1 2.6 8.2C4.9 10.1 7.1 12.3 9.6 14.6" />
-              </svg>
+              <HandChevron dir="left" />
             </button>
 
             {showDots && (
@@ -609,9 +607,7 @@ export function ProjectGalleryRow({
               className={arrowClass}
               aria-label="Next slide"
             >
-              <svg aria-hidden viewBox="0 0 12 16" className="h-[14px] w-[11px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2.6 1.4C4.6 3.5 6.9 5.8 9.4 8.1C7.1 10.2 4.8 12.5 2.4 14.7" />
-              </svg>
+              <HandChevron dir="right" />
             </button>
           </div>
         )}

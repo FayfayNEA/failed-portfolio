@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { PathCrumb } from "@/components/path-crumb";
+import { markVisited } from "@/lib/visit";
 import { SketchBoxes } from "@/components/sketch-boxes";
 import { cn } from "@/lib/cn";
 import {
@@ -41,6 +42,11 @@ export function NavShell({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.add("no-scroll-gutter");
     return () => document.documentElement.classList.remove("no-scroll-gutter");
   }, [liveTool]);
+
+  // Been anywhere past the home page: going home won't replay the intro.
+  useEffect(() => {
+    if (pathname !== "/") markVisited();
+  }, [pathname]);
 
   // Visiting a hidden gallery project (Night Terrors, Iris, etc.) so home
   // opens "show all" when they navigate back — even on a first home visit.

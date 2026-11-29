@@ -11,6 +11,7 @@ import { CaseStudySidebar } from "@/components/case-study-sidebar";
 import type { SidebarSection } from "@/components/case-study-sidebar";
 import { buildProjectBreadcrumb, CaseBreadcrumb } from "@/components/case-breadcrumb";
 import { HandChevron } from "@/components/sketch-frame";
+import { MoreInfo } from "@/components/more-info";
 import { CaseChallengeDisclosure } from "@/components/case-challenge-disclosure";
 import { CoolPageCursor } from "@/components/cool-page-cursor";
 import { AutoPlayVideo } from "@/components/autoplay-video";
@@ -502,10 +503,10 @@ export function ManualProjectPage({
   const breadcrumb = buildProjectBreadcrumb(slug, category);
 
   const metaCells: Array<{ label: string; value: string }> = [];
-  if (meta?.timeline) metaCells.push({ label: "Timeline", value: meta.timeline });
-  if (meta?.roles?.length) metaCells.push({ label: "Role", value: meta.roles.join("\n") });
-  if (meta?.team?.length) metaCells.push({ label: "Team", value: meta.team.join("\n") });
-  if (meta?.tools?.length) metaCells.push({ label: "Tools", value: meta.tools.join("\n") });
+  if (meta?.timeline) metaCells.push({ label: "how long it took", value: meta.timeline });
+  if (meta?.roles?.length) metaCells.push({ label: "what i did", value: meta.roles.join("\n") });
+  if (meta?.team?.length) metaCells.push({ label: "who it was with", value: meta.team.join("\n") });
+  if (meta?.tools?.length) metaCells.push({ label: "what was used", value: meta.tools.join("\n") });
 
   const body = (
     <div className="contents">
@@ -550,7 +551,7 @@ export function ManualProjectPage({
           </p>
         ) : (
           description && (
-            <p className="mb-8 mt-0 block text-left font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
+            <p className="mb-8 mt-0 hidden text-left font-mono text-[clamp(1.05rem,2.2vw,1.4rem)] font-light leading-[1.25] tracking-[-0.02em] text-zinc-700 min-[1001px]:hidden">
               {description}
             </p>
           )
@@ -583,7 +584,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "text-left mb-3 w-full font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 w-full hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -635,7 +636,7 @@ export function ManualProjectPage({
                   {description && (
                     <p
                       className={cn(
-                        "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -682,7 +683,7 @@ export function ManualProjectPage({
                   {description && descriptionPlacement === "above" && (
                     <p
                       className={cn(
-                        "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                        "text-left mb-3 hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                         descriptionClassName
                       )}
                     >
@@ -693,7 +694,7 @@ export function ManualProjectPage({
                     {description && descriptionPlacement === "overlay" && (
                       <p
                         className={cn(
-                          "absolute inset-x-0 top-0 z-10 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-left hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -760,7 +761,7 @@ export function ManualProjectPage({
                     >
                       <p
                         className={cn(
-                          "text-left mb-3 font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "text-left mb-3 hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -802,7 +803,7 @@ export function ManualProjectPage({
                     {description && (
                       <p
                         className={cn(
-                          "absolute inset-x-0 top-0 z-10 text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
+                          "absolute inset-x-0 top-0 z-10 text-left hidden font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600",
                           descriptionClassName
                         )}
                       >
@@ -886,23 +887,15 @@ export function ManualProjectPage({
           </div>
         )}
 
+        {/* what it is, in one line, under the video */}
+        {description && (
+          <p className="mx-auto mb-10 mt-6 max-w-[48ch] text-center text-[1.05rem] leading-snug text-zinc-700">{description}</p>
+        )}
+
         {metaCells.length > 0 && (
           <>
-            <div
-              className={cn(
-                heroSize === "wide" &&
-                  "mx-auto w-full max-w-[min(1216px,calc(100vw-1.5rem))]",
-                "mb-12 flex flex-wrap justify-center gap-x-16 gap-y-8 lg:gap-x-24"
-              )}
-            >
-              {metaCells.map(({ label, value }) => (
-                <div key={label}>
-                  <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
-                    {value}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* the details, folded into one button */}
+            <MoreInfo rows={metaCells} />
             {metaBelow && (
               <div
                 className={cn(

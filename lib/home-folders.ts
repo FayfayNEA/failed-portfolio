@@ -15,7 +15,7 @@ const PROJECTS: GalleryProject[] = [
 ];
 
 /** Videos that open on a better moment than their first frame, seconds in. */
-const START: Record<string, number> = { nightterrors: 2.1 };
+const START: Record<string, number> = { nightterrors: 2.1, tetonic: 4.5 };
 
 const pick = (...slugs: string[]): FolderProject[] =>
   slugs.map((slug) => {
@@ -88,5 +88,9 @@ export const HOME_SECTIONS: { label: string; href?: string; projects: FolderProj
 /** Things I've made that don't fit a folder: writing first. (The Morality of Pain waits until I decide how much of the draft goes up.) */
 HOME_SECTIONS.push({
   label: "misc",
-  projects: [{ title: "openly dyslexic", href: "/writing/openly-dyslexic", cover: "" }],
+  projects: [
+    { title: "newer poems", href: "/writing/newer-poems", cover: "" },
+    { title: "the idea of falling in love", href: "/writing/the-idea-of-falling-in-love", cover: "" },
+    { title: "openly dyslexic", href: "/writing/openly-dyslexic", cover: "" },
+  ],
 });

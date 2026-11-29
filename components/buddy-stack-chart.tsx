@@ -5,8 +5,8 @@ import { useState } from "react";
 type Decision = { decision: string; chose: string; alt: string; why: string };
 
 /**
- * The stack decisions as a row of buttons, one per choice. Pick one and it says what it
- * beat and why, in a line or two.
+ * The stack decisions as a row of buttons, one per choice. Pick one and it says, in a
+ * sentence or two, what I picked it over and why.
  */
 export function BuddyStackChart({ rows }: { rows: Decision[] }) {
   const [open, setOpen] = useState(0);
@@ -29,11 +29,10 @@ export function BuddyStackChart({ rows }: { rows: Decision[] }) {
           </button>
         ))}
       </div>
-      <div role="tabpanel" className="mt-5 min-h-[5.5rem] text-center">
-        <p className="text-[0.9rem] text-zinc-400">
-          over <span className="line-through">{r.alt}</span>
+      <div role="tabpanel" className="mt-3 min-h-[4.5rem] text-center">
+        <p className="mx-auto max-w-[56ch] text-[1rem] leading-relaxed text-zinc-700">
+          I picked <span className="text-zinc-950">{r.chose}</span> over {r.alt.toLowerCase()}. {r.why}
         </p>
-        <p className="mx-auto mt-2 max-w-[52ch] text-[1rem] leading-relaxed text-zinc-700">{r.why}</p>
       </div>
     </div>
   );

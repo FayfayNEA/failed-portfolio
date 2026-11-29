@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { INK_DARK } from "@/components/graffiti-tag";
 import type { FolderProject } from "@/components/screen-print-home";
 import { ProjectCard } from "@/components/project-card";
+import { markVisited, visitedRecently } from "@/lib/visit";
 import { SketchFrame } from "@/components/sketch-frame";
 
 const EASE = [0.22, 0.8, 0.24, 1] as const;
@@ -1331,15 +1332,6 @@ function stage(W: number, H: number) {
 /* ── The scene ──────────────────────────────────────────────────────────── */
 type Cards = { product: FolderProject[] };
 
-/** Set once the intro has played (or been skipped) in this visit: coming back, you go straight to the end. */
-const SEEN_KEY = "intro-seen";
-const seenThisVisit = () => {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-};
 
 function Scene({
   onReplay,
@@ -1365,6 +1357,7 @@ function Scene({
   const [lens, setLens] = useState<number[]>([]);
   const [pieces, setPieces] = useState<Piece[]>([]);
   const [step, setStep] = useState(reduce ? FINAL : 0);
+  void onReplay; // the replay button is gone; the prop stays for the wrapper
   const [seg, setSeg] = useState<Seg | null>(null);
   const [canArt, setCanArt] = useState(true);
   /** The piece the visitor is holding, so its spot on the wall can show. */
@@ -1747,18 +1740,13 @@ function Scene({
   // Seen it already this visit (you came back from a project): no intro, straight to the end.
   const resumed = useRef(false);
   useEffect(() => {
-    if (resumed.current || !resume || !seenThisVisit()) return;
+    if (resumed.current || !resume || !visitedRecently()) return;
     resumed.current = true;
     skip();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resume]);
   useEffect(() => {
-    if (step < FINAL) return;
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      /* private mode: it just plays again next time */
-    }
+    if (step >= FINAL) markVisited();
   }, [step]);
 
   const sigTransform = sig ? `translate(${sig.ox} ${sig.oy}) scale(${sig.k})` : undefined;
@@ -2124,13 +2112,15 @@ function Scene({
                 scroll →
               </motion.span>
             )}
+            {step < FINAL && (
             <button
               type="button"
-              onClick={step < FINAL ? skip : onReplay}
+              onClick={skip}
               className="rounded-full border border-[#1c1b1a]/15 bg-white/80 px-4 py-1.5 font-mono text-xs lowercase text-[#1c1b1a] backdrop-blur hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a]"
             >
-              {step < FINAL ? "skip intro" : "replay"}
+              skip intro
             </button>
+            )}
           </div>
         </>
       )}

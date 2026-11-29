@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { CLIP_REV } from "@/components/tag-intro";
+import { CLIP_REV, ClipFigure } from "@/components/tag-intro";
 
 const BYE = { src: `/intro/me/clips/bye@4x.webp?v=${CLIP_REV}-25`, frames: 25, fps: 12 };
-const STAND = `/intro/me/clips/idle@4x.webp?v=${CLIP_REV}-1`;
 
 /**
  * Failenn on the contact panel, at full resolution. She leans in and waves once
- * each time the panel comes into view, then stands. While you hover over her
- * she keeps waving; move away and she stands again.
+ * each time the panel comes into view, then sways on her feet. While you hover over
+ * her she keeps waving; move away and she goes back to swaying.
  */
 export function ContactFigure({ root, reduce }: { root: React.RefObject<HTMLElement | null>; reduce: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,18 +52,29 @@ export function ContactFigure({ root, reduce }: { root: React.RefObject<HTMLElem
       ref={ref}
       aria-hidden
       data-keep-colour
-      className="h-[418px] w-[304px] bg-no-repeat"
+      className="relative h-[418px] w-[304px] bg-no-repeat"
       onPointerEnter={() => {
         if (reduce) return;
         setF(0);
         setMode("loop");
       }}
       onPointerLeave={() => setMode("stand")}
-      style={{
-        backgroundImage: `url(${waving ? BYE.src : STAND})`,
-        backgroundSize: waving ? `${BYE.frames * 100}% 100%` : "100% 100%",
-        backgroundPosition: waving ? `${(f / (BYE.frames - 1)) * 100}% 0` : "0 0",
-      }}
-    />
+      style={
+        waving
+          ? {
+              backgroundImage: `url(${BYE.src})`,
+              backgroundSize: `${BYE.frames * 100}% 100%`,
+              backgroundPosition: `${(f / (BYE.frames - 1)) * 100}% 0`,
+            }
+          : undefined
+      }
+    >
+      {/* not waving: swaying on her feet, the same loop she talks in during the intro */}
+      {!waving && (
+        <div className="absolute bottom-[14px] left-1/2 origin-bottom" style={{ transform: "translateX(-50%) scale(2.55)" }}>
+          <ClipFigure pose="talk" poseKey={0} face="front" reduce={reduce} />
+        </div>
+      )}
+    </div>
   );
 }

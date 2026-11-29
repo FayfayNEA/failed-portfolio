@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { ProjectCard } from "@/components/project-card";
 import { SketchAround } from "@/components/sketch-frame";
 import { HOME_SECTIONS } from "@/lib/home-folders";
-import { SocialRow } from "@/components/social-icons";
 
 type Section = (typeof HOME_SECTIONS)[number];
 
@@ -71,21 +70,42 @@ export function WorkGrid({ sections = HOME_SECTIONS, onContact }: { sections?: S
           </li>
         ))}
       </ul>
-
-      <footer className="mt-24 flex justify-center">
-        <SocialRow />
-      </footer>
     </div>
   );
 }
 
 /** One piece of work with the hand-drawn line round it. */
 function Tile({ project, seed }: { project: Section["projects"][number]; seed: number }) {
+  // A photo that shows whole (architecture) gets a tile its own shape, fitted inside the
+  // same box as the others, so a wide one like Mindful Path is narrower, not letterboxed.
+  if (project.bg && !project.video && project.cover) return <FitTile project={project} seed={seed} />;
   return (
     <SketchAround seed={seed} radius={18} wild={0.5} className="block w-full">
       <span className="block w-full">
         <ProjectCard project={project} title={project.title} radius={18} nameOnHover={false} />
       </span>
     </SketchAround>
+  );
+}
+
+function FitTile({ project, seed }: { project: Section["projects"][number]; seed: number }) {
+  return (
+    <div className="flex aspect-video w-full items-center justify-center [container-type:inline-size]">
+      <SketchAround seed={seed} radius={14} wild={0.5} className="max-h-full max-w-full">
+        <a
+          href={project.href}
+          aria-label={project.title}
+          className="block overflow-hidden rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a] focus-visible:ring-offset-2"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.cover}
+            alt=""
+            draggable={false}
+            className="block h-auto max-h-[calc(100cqw*9/16)] w-auto max-w-[100cqw] object-contain"
+          />
+        </a>
+      </SketchAround>
+    </div>
   );
 }

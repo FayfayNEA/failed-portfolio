@@ -175,11 +175,19 @@ export function SketchAround({
   );
 }
 
-/** A hand-drawn chevron for carousels: not quite straight, the stroke running on a little past the point. */
-export function HandChevron({ dir, className = "h-[14px] w-[11px]" }: { dir: "left" | "right"; className?: string }) {
+/**
+ * A hand-drawn chevron for carousels, drawn the way a pen does it: two strokes that don't
+ * quite meet at the point, a little wobble, and a second lighter pass slightly off the first.
+ */
+export function HandChevron({ dir, className = "h-[18px] w-[14px]" }: { dir: "left" | "right"; className?: string }) {
+  const flip = dir === "left" ? "translate(16 0) scale(-1 1)" : undefined;
   return (
-    <svg aria-hidden viewBox="0 0 12 16" className={className} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-      <path d={dir === "left" ? "M9.2 1.6C7.4 3.6 5 6.1 2.6 8.2C4.9 10.1 7.1 12.3 9.6 14.6" : "M2.6 1.4C4.6 3.5 6.9 5.8 9.4 8.1C7.1 10.2 4.8 12.5 2.4 14.7"} />
+    <svg aria-hidden viewBox="0 0 16 20" className={className} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+      <g transform={flip}>
+        <path strokeWidth={1.9} d="M4.1 2.2C5.6 4.1 7.9 6.6 11.6 9.9" />
+        <path strokeWidth={1.9} d="M12.1 9.4C9.4 12.1 7.1 14.6 4.3 17.9" />
+        <path strokeWidth={0.9} strokeOpacity={0.45} d="M4.8 2.9C6.6 5.2 8.8 7.6 11.2 10.4C8.9 12.7 6.6 15.2 4.9 17.2" />
+      </g>
     </svg>
   );
 }

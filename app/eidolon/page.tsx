@@ -61,10 +61,10 @@ export default async function EidolonPage() {
           label: "PROJECT OVERVIEW",
           content: (
             <>
-              <h2 className="mb-4 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
+              <h2 className="text-center text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
                 What will the internet look like when it is 98% AI agents and 2% humans?
               </h2>
-              <p className="w-full text-[0.95rem] leading-[1.75] text-zinc-600">
+              <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-950">
                 So I designed an app which creates an easily digestible AI internet for everyone.
               </p>
 
