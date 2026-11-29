@@ -232,7 +232,7 @@ EDGES.push(['dg_think','dg_conc','in'],['dg_emo','dg_conc','up'],['dg_conc','dg_
 var MODEL={taste:'none',hearing:'has',seeing:'has',feeling:'none',smelling:'none',thoughts:'has',
  emotion:'none',conception:'has',recognition:'has',association:'has',watching:'none',wA:'none',wN:'none',
  idea:'has',
- k1:'none',k2:'has',k3:'has',k4:'has',k5:'none',k6:'has',k7:'has',
+ k1:'none',k2:'has',k3:'has',k4:'has',k5:'has',k6:'has',k7:'has',
  dg_rec:'has',dg_conc:'has',dg_emo:'none',dg_taste:'none',dg_hear:'has',dg_see:'has',dg_feel:'none',dg_smell:'none',dg_think:'has',
  dog1:'none',dog2:'has',dog3:'none',dog4:'has',dog5:'has'};   /* barking: hearing; film: seeing; described: thinking */
 
@@ -328,6 +328,7 @@ function makeField(){
     P.push(q);
   }
 }
+var FLICK={idea:0.0,conception:1.9,recognition:3.7,association:5.2,dg_conc:2.6,dg_rec:4.4};
 var MSENSE={seeing:1,hearing:1,dg_see:1,dg_hear:1}, MDOGS={dog2:1,dog4:1};
 function edgeOn(e){
   if(e[3]&&e[3]!==mode) return false;
@@ -335,13 +336,17 @@ function edgeOn(e){
   if(mode==='model'&&!e[3]&&(MSENSE[e[0]]||MSENSE[e[1]])&&!MDOGS[e[0]]&&!MDOGS[e[1]]) return false;
   return true;
 }
-function dim(id){
+function dim(id,line){
   if(REMOVED[id]) return 0.05;
   var nd=node(id);
   if(nd&&nd.only&&nd.only!==mode) return 0;
   if(mode!=='model') return 1;
   var m=MODEL[id];
-  return m==='has'?1:0;   /* a model has it or it does not */
+  if(m!=='has') return 0;
+  /* in a model these exist only while being thought: the dot and its name come on, then fade,
+     never established. Lines into them stay whole, so nothing reads as broken. */
+  if(FLICK[id]&&!line){ var ph=FLICK[id], v=Math.sin(NOW*0.0021+ph); return 0.22+0.78*Math.pow(Math.max(0,v),2.2); }
+  return 1;   /* a model has it or it does not */
 }
 /* every connection is a fibre: an S-curve with two bends, never a ruled line */
 var WEIGHT={up:0.62, side:0.5, in:0.42, back:0.38, loop:0.38, perc:0.26, tie:0.3, feed:0.26};
@@ -410,12 +415,12 @@ function lit(){
   var hop={}, E=new Set(), i, e;
   if(selN!==null){
     hop[selN]=0;
-    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0],1),dim(e[1],1))<=0.02) continue;
       if(e[0]===selN||e[1]===selN){ E.add(e); hop[e[0]]=hop[e[0]]||1; hop[e[1]]=hop[e[1]]||1; hop[selN]=0; } }
   } else {
     var s0=EDGES[selE]; E.add(s0); hop[s0[0]]=0; hop[s0[1]]=0;
     /* and everything else that meets either end of it */
-    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(i===selE||!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(i===selE||!edgeOn(e)||Math.min(dim(e[0],1),dim(e[1],1))<=0.02) continue;
       if(e[0]===s0[0]||e[0]===s0[1]||e[1]===s0[0]||e[1]===s0[1]){ E.add(e); if(hop[e[0]]===undefined) hop[e[0]]=1; if(hop[e[1]]===undefined) hop[e[1]]=1; } }
   }
   LITK=key; LIT={c:selN,set:hop,hop:hop,E:E,sel:selE!==null?EDGES[selE]:null};
@@ -481,7 +486,7 @@ function draw(ts){
   /* every connection is one unbroken thread on its own layer, narrowing toward where it arrives */
   for(i=0;i<EDGES.length;i++){
     e=EDGES[i]; if(!edgeOn(e)) continue;
-    a=Math.min(dim(e[0]),dim(e[1])); if(a<=0.02) continue;
+    a=Math.min(dim(e[0],1),dim(e[1],1)); if(a<=0.02) continue;
     var el=HL?edgeLit(HL,e):1; if(el<=0) continue;
     lay=LAY[i]||0; c=CT[lay]; sig=Math.max(0.45,MELT[lay]*zs);
     A=node(e[0]); B=node(e[1]); cc=ctrl(i); tier=TIER[e[2]]||0.8;
@@ -500,7 +505,7 @@ function draw(ts){
   /* each node is a hub sized to hold every line that reaches it: the more lines and the heavier
      they are, the bigger the drop, so the lines visibly plug into it instead of bunching up */
   var deg={}, wmax={};
-  for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+  for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0],1),dim(e[1],1))<=0.02) continue;
     var m0=nw(e[0]), m1=nw(e[1]); m0=Math.min(m0,m1*1.35); m1=Math.min(m1,m0*1.35);
     deg[e[0]]=(deg[e[0]]||0)+1; deg[e[1]]=(deg[e[1]]||0)+1;
     wmax[e[0]]=Math.max(wmax[e[0]]||0,m0*0.62); wmax[e[1]]=Math.max(wmax[e[1]]||0,m1*0.62); }
@@ -515,7 +520,7 @@ function draw(ts){
   /* drops flow along each thread on the same layer; cell bodies and spurs sit on the ladder layer */
   for(i=0;i<P.length;i++){
     p=P[i];
-    if(p.edge){ e=EDGES[p.e]; if(!edgeOn(e)) continue; a=Math.min(dim(e[0]),dim(e[1])); tier=TIER[e[2]]||0.8; lay=LAY[p.e]||0;
+    if(p.edge){ e=EDGES[p.e]; if(!edgeOn(e)) continue; a=Math.min(dim(e[0],1),dim(e[1],1)); tier=TIER[e[2]]||0.8; lay=LAY[p.e]||0;
       if(HL){ a*=edgeLit(HL,e); } }   /* unrelated lines go fully quiet while you hover */
     else { a=dim(NODES[p.n].id); tier=0.9; lay=0; if(HL&&HL.hop[NODES[p.n].id]===undefined) a=0; }
     if(a<=0.02) continue;
@@ -597,7 +602,8 @@ function labels(){
     var appear=Math.min(1,(zoom-0.6)/0.2);
     var fs=(big?16:14.5)*grow*Math.sqrt(q.d)*(on?1.12:1);
     octx.font=(on||big?'500 ':'400 ')+fs.toFixed(1)+'px '+TXT;
-    octx.fillStyle=white((on?1:0.88)*near*appear);
+    var fl=(mode==='model'&&FLICK[nd.id])?dim(nd.id):1;   /* flickering names in a model */
+    octx.fillStyle=white((on?1:0.88)*near*appear*fl);
     var lbl=((mode==='model'&&nd.lm)?nd.lm:nd.l).toLowerCase();
     var lw=octx.measureText(lbl).width, gap=Math.max(9,11*zoom*q.d), bh=fs*1.4;
     var pos=POS[nd.id]||'right';
@@ -674,7 +680,7 @@ window.addEventListener('keydown',function(e){if(e.key==='Escape'){out();}});
 
 function hitEdge(mx,my){
   var best=null,bd=9*9;
-  for(var i=0;i<EDGES.length;i++){ var e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+  for(var i=0;i<EDGES.length;i++){ var e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0],1),dim(e[1],1))<=0.02) continue;
     var A=node(e[0]),B=node(e[1]),cc=ctrl(i),prev=null;
     for(var j=0;j<=24;j++){ var u=j/24, q=proj(bez(A.x,cc[0],cc[3],B.x,u),bez(A.y,cc[1],cc[4],B.y,u),bez(A.z,cc[2],cc[5],B.z,u));
       if(!q){prev=null;continue;}
