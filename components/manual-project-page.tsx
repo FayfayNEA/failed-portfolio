@@ -889,7 +889,7 @@ export function ManualProjectPage({
 
         {/* what it is, in one line, under the video */}
         {description && (
-          <p className="mx-auto mb-10 mt-6 max-w-[48ch] text-center text-[1.05rem] leading-snug text-zinc-700">{description}</p>
+          <p className="mx-auto mb-10 mt-6 text-center text-[1.05rem] leading-snug text-zinc-700 md:whitespace-nowrap">{description}</p>
         )}
 
         {metaCells.length > 0 && (

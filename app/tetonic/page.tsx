@@ -70,7 +70,14 @@ export default function TetonicPage() {
               <h2 className="text-center text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
                 What if livestock transit software treated compliance and cash as the same problem?
               </h2>
-              <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-950">
+              <p className="mt-6 text-[1.08rem] leading-[1.8] text-zinc-600">
+                Carriers without modern tooling sit at a baseline NPS of <span className="text-zinc-950">25 to 35</span>.{" "}
+                <span className="text-zinc-950">29%</span> of insurance portal users cite poor UX as a barrier{" "}
+                <span className="text-zinc-400">(MeasuringU)</span>, <span className="text-zinc-950">75%</span> of carriers
+                want the range, not one number <span className="text-zinc-400">(Overdrive)</span>, and{" "}
+                <span className="text-zinc-950">0 of 3</span> boards I audited show a COI countdown.
+              </p>
+              <p className="mt-4 text-[1.08rem] leading-[1.8] text-zinc-950">
                 So I designed and coded Tetonic: three linked boards. Potential Shipping prices hauls
                 as a range. Current Shipping tracks certificates, compliance, and claims. Bank
                 Calculator maps a 30-day cash runway. Shared hauler COI is the spine. The live
@@ -79,76 +86,7 @@ export default function TetonicPage() {
 
               <TetonicComparisonDiagram />
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    n: "01",
-                    stat: "25-35",
-                    problem: "Baseline NPS, No Modern Tooling",
-                    bibRef: "#bib-insurance-ux",
-                    cite: "(carriers w/o modern UX, industry avg)",
-                    hi: true,
-                  },
-                  {
-                    n: "02",
-                    stat: "29%",
-                    problem: "Cite Poor UX as a Barrier",
-                    bibRef: "#bib-insurance-ux",
-                    cite: "(insurance portal users, MeasuringU)",
-                    hi: false,
-                  },
-                  {
-                    n: "03",
-                    stat: "75%",
-                    problem: "Want the Range, Not One Number",
-                    bibRef: "#bib-overdrive",
-                    cite: "(carriers on posted-rate UI, Overdrive)",
-                    hi: false,
-                  },
-                  {
-                    n: "04",
-                    stat: "0 of 3",
-                    problem: "Boards Show a COI Countdown",
-                    bibRef: "#bib-fmcsa-coi",
-                    cite: "(portals audited, none shows the clock)",
-                    hi: false,
-                  },
-                ].map(({ n, stat, problem, bibRef, cite, hi }) => (
-                  <div
-                    key={n}
-                    className={
-                      "rounded-2xl border border-zinc-300/60 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-1 ring-black/[0.05]"
-                    }
-                  >
-                    <p
-                      className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
-                        "text-zinc-400"
-                      }`}
-                    >
-                      {n}
-                    </p>
-                    <p
-                      className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${
-                        "text-zinc-600"
-                      }`}
-                    >
-                      {stat}
-                    </p>
-                    <p className="mb-3 text-[0.88rem] font-medium leading-snug text-zinc-950">
-                      {problem}
-                    </p>
-                    <a
-                      href={bibRef}
-                      className={`font-mono text-[0.65rem] underline underline-offset-2 ${
-                        "text-zinc-400"
-                      }`}
-                    >
-                      {cite}
-                    </a>
-                  </div>
-                ))}
-              </div>
-
+              <h2 className="mb-4 mt-10 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">Why it works</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   {
@@ -190,13 +128,6 @@ export default function TetonicPage() {
                       "flex flex-col rounded-xl border border-white/55 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)] ring-[0.5px] ring-black/[0.05] backdrop-blur-xl backdrop-saturate-125"
                     }
                   >
-                    <p
-                      className={`mb-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
-                        "text-zinc-400"
-                      }`}
-                    >
-                      {n}
-                    </p>
                     <p
                       className={`mb-1 font-mono text-[1.4rem] font-medium leading-none tracking-[-0.03em] ${
                         "text-zinc-700"
@@ -323,51 +254,9 @@ export default function TetonicPage() {
                 <p className="mb-8 w-full max-w-none text-[0.95rem] leading-[1.75] text-zinc-600">
                   Iterating on the elements that make risk visible instead of decorative. Polished
                   live in Cursor across Potential Shipping, Current Shipping, and Bank Calculator.
+                  Click through the steps below to play with each one.
                 </p>
                 <TetonicIterationCards />
-              </div>
-
-              <div className="mt-19 mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    rule: "49 USC §80502",
-                    signal: "28-hr rest window",
-                    ui: "Column + hover diagram on Current Shipping",
-                    bib: "#bib-28hour",
-                  },
-                  {
-                    rule: "BQA density",
-                    signal: "1.3 ft² / 100 lb",
-                    ui: "Overload flag with horned +5% adj.",
-                    bib: "#bib-bqa",
-                  },
-                  {
-                    rule: "MTC parties",
-                    signal: "Insured ≠ carrier",
-                    ui: "Separate columns + shared hauler COI",
-                    bib: "#bib-structure",
-                  },
-                  {
-                    rule: "Shrink economics",
-                    signal: "Weight loss = $",
-                    ui: "Feeds best-to-worst net range",
-                    bib: "#bib-shrink",
-                  },
-                ].map(({ rule, signal, ui, bib }) => (
-                  <div
-                    key={rule}
-                    className="rounded-2xl border border-zinc-300/60 bg-white/[0.14] p-5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.10),inset_0_1px_0_0_rgba(255,255,255,0.45)]"
-                  >
-                    <a
-                      href={bib}
-                      className="mb-2 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#8b7355]/70 underline underline-offset-2"
-                    >
-                      {rule}
-                    </a>
-                    <p className="mb-1 text-[0.9rem] font-medium text-zinc-950">{signal}</p>
-                    <p className="text-[0.75rem] leading-relaxed text-zinc-400">{ui}</p>
-                  </div>
-                ))}
               </div>
 
               <p className="mb-6 w-full text-[clamp(1.1rem,2.2vw,1.45rem)] font-medium leading-[1.25] tracking-[-0.03em] text-zinc-950">

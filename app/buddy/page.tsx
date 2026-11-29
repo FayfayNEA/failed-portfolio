@@ -485,7 +485,7 @@ export default function BuddyPage() {
               poster="/buddy/buddy-ui-mockup-poster.jpg"
             />
             {/* what it is, in one line, under the video */}
-            <p className="mx-auto mt-6 max-w-[48ch] text-center text-[1.05rem] leading-snug text-zinc-700">
+            <p className="mx-auto mt-6 text-center text-[1.05rem] leading-snug text-zinc-700 md:whitespace-nowrap">
               {BUDDY_DESCRIPTION}
             </p>
           </div>
@@ -688,6 +688,7 @@ export default function BuddyPage() {
         <Divider />
 
 
+        <CategoryProjectsFooter category="product-design" currentSlug="buddy" />
       </main>
       </div>
     </ProjectSurface>

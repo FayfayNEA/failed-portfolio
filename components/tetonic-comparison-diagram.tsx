@@ -256,10 +256,13 @@ export function TetonicComparisonDiagram() {
   const [rendered, setRendered] = useState(false);
   const [rendering, setRendering] = useState(false);
   const [mode, setMode] = useState<Mode>("milepost");
+  // A walk-through, like Buddy's: first the old tools, then Tetonic.
+  const [checked, setChecked] = useState(false);
 
   function handleRender() {
     if (rendered) {
       setRendered(false);
+      setChecked(false);
       return;
     }
     setRendering(true);
@@ -281,35 +284,40 @@ export function TetonicComparisonDiagram() {
   }
 
   return (
-    <div className="relative mb-10 mt-10 w-full overflow-hidden rounded-2xl border border-zinc-200/60 font-sans shadow-[0_2px_28px_-14px_rgba(0,0,0,0.06)]">
+    <div data-no-sketch-inside className="relative mb-10 mt-10 w-full overflow-hidden rounded-2xl border border-zinc-200/60 font-sans shadow-[0_2px_28px_-14px_rgba(0,0,0,0.06)]">
       <div className="pointer-events-none absolute inset-0 bg-white/60 backdrop-blur-sm" aria-hidden />
 
       <div className="relative z-[1] flex flex-col gap-0">
-        <div className="border-b border-zinc-200/50 px-3 py-3">
-          <p className="mt-1 text-[0.82rem] italic text-zinc-600">
-            &ldquo;Is this haul still insurable, still legal, still worth taking?&rdquo;
-          </p>
-        </div>
+        <p className="px-5 pt-6 text-center text-[1rem] text-zinc-700">
+          Is this haul still insurable, still legal, still worth taking?
+        </p>
 
         <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
-          <div className="border-b border-zinc-200/50 p-5 md:border-b-0 md:border-r">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="rounded-full px-2.5 py-0.5 font-mono text-[8px] text-red-400 ring-1 ring-red-200/50">
-                DAT · COI · sheet
-              </span>
+          <div className="p-5">
+            <div className="relative h-[230px]">
+              <div className={`h-full transition-[opacity,filter] duration-500 ${checked ? "" : "pointer-events-none opacity-30 blur-[2px]"}`} aria-hidden={!checked}>
+                <FragmentedTools />
+              </div>
+              {!checked && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setChecked(true)}
+                    className="rounded-full bg-white px-5 py-2 text-[13px] lowercase text-[#1c1b1a] ring-1 ring-[#1c1b1a]/70 transition-colors hover:bg-[#1c1b1a] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a]"
+                  >
+                    1. check it the old way
+                  </button>
+                </div>
+              )}
             </div>
-
-            <div className="h-[230px]">
-              <FragmentedTools />
-            </div>
-            <p className="mt-4 text-center font-mono text-[9px] leading-snug text-zinc-400">
+            <p className="mt-4 text-center text-[13px] leading-snug text-zinc-500">
               Spot rates. Badge COI. Cash in a spreadsheet.
             </p>
           </div>
 
-          <div className="p-5">
+          <div className={`p-5 transition-opacity duration-500 ${checked ? "" : "pointer-events-none opacity-40"}`} aria-disabled={!checked}>
             <div className="mb-3 flex items-center justify-between">
-              <div className="flex gap-1 rounded-full bg-zinc-100 p-0.5 ring-1 ring-zinc-200/70">
+              <div className="flex gap-1">
                 {(
                   [
                     { id: "milepost", label: "Potential" },
@@ -320,10 +328,8 @@ export function TetonicComparisonDiagram() {
                     key={id}
                     onClick={() => handleMode(id)}
                     className={[
-                      "rounded-full px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] transition-colors duration-200",
-                      mode === id
-                        ? "bg-[#8b7355] text-white"
-                        : "text-zinc-400 hover:text-zinc-800",
+                      "rounded-full px-3 py-1 text-[12px] lowercase transition-colors duration-200",
+                      mode === id ? "sketch-pill text-[#1c1b1a]" : "text-zinc-400 hover:text-zinc-800",
                     ].join(" ")}
                   >
                     {label}
@@ -332,24 +338,33 @@ export function TetonicComparisonDiagram() {
               </div>
             </div>
 
-            <div className="h-[230px]">
+            <div className="relative h-[230px]">
               <TetonicOutput visible={rendered} mode={mode} />
+              {/* step two sits over Tetonic's board, like step one over the old tools */}
+              {!rendered && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={handleRender}
+                    disabled={rendering || !checked}
+                    className={`rounded-full px-5 py-2 text-[13px] lowercase ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a] ${
+                      rendering ? "cursor-wait bg-white text-zinc-400 ring-zinc-300" : "bg-white text-[#1c1b1a] ring-[#1c1b1a]/70 hover:bg-[#1c1b1a] hover:text-white"
+                    }`}
+                  >
+                    {rendering ? "tetonic is checking..." : "2. check it with tetonic"}
+                  </button>
+                </div>
+              )}
             </div>
-
-            <button
-              onClick={handleRender}
-              disabled={rendering}
-              className={[
-                "mt-4 w-full rounded-xl py-2.5 font-mono text-[10px] uppercase tracking-[0.15em] transition-all duration-200",
-                rendering
-                  ? "cursor-wait bg-[#bd8535]/[0.10] text-[#c4a574]"
-                  : rendered
-                    ? "bg-zinc-100 text-zinc-400 hover:bg-zinc-200/80"
-                    : "bg-[#bd8535]/[0.10] text-[#8b7355] ring-1 ring-[#ddd2b8]/80 hover:bg-[#bd8535]/[0.16]",
-              ].join(" ")}
-            >
-              {rendering ? "rendering..." : rendered ? "reset" : "Render"}
-            </button>
+            {rendered && (
+              <button
+                type="button"
+                onClick={handleRender}
+                className="mx-auto mt-3 block text-[12px] lowercase text-zinc-500 underline-offset-2 hover:text-[#1c1b1a] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a]"
+              >
+                start over
+              </button>
+            )}
           </div>
         </div>
       </div>
