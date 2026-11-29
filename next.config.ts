@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  // The or-so-fast map lives as a standalone page in public/buddha-mind-map.
+  async rewrites() {
+    return [{ source: "/buddha-mind-map", destination: "/buddha-mind-map/index.html" }];
+  },
   async redirects() {
     return [
       { source: "/product-design", destination: "/#product-design", permanent: false },
