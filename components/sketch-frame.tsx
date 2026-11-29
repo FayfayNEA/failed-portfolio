@@ -174,3 +174,12 @@ export function SketchAround({
     </span>
   );
 }
+
+/** A hand-drawn chevron for carousels: not quite straight, the stroke running on a little past the point. */
+export function HandChevron({ dir, className = "h-[14px] w-[11px]" }: { dir: "left" | "right"; className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 12 16" className={className} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d={dir === "left" ? "M9.2 1.6C7.4 3.6 5 6.1 2.6 8.2C4.9 10.1 7.1 12.3 9.6 14.6" : "M2.6 1.4C4.6 3.5 6.9 5.8 9.4 8.1C7.1 10.2 4.8 12.5 2.4 14.7"} />
+    </svg>
+  );
+}

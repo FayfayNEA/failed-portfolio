@@ -85,8 +85,8 @@ export const HOME_SECTIONS: { label: string; href?: string; projects: FolderProj
   return { label, href: f.href, projects: f.projects };
 });
 
-/** Things I've made that don't fit a folder: writing first. */
+/** Things I've made that don't fit a folder: writing first. (The Morality of Pain waits until I decide how much of the draft goes up.) */
 HOME_SECTIONS.push({
   label: "misc",
-  projects: [{ title: "The Morality of Pain", href: "/writing/the-morality-of-pain", cover: "" }],
+  projects: [{ title: "openly dyslexic", href: "/writing/openly-dyslexic", cover: "" }],
 });

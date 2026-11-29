@@ -204,12 +204,10 @@ export function BuddyComparisonDiagram() {
       <div className="pointer-events-none absolute inset-0 bg-white/60 backdrop-blur-sm" aria-hidden />
 
       <div className="relative z-[1] flex flex-col gap-0">
-        {/* Spoken in meeting prompt */}
-        <div className="px-3 py-3">
-          <p className="mt-1 text-[0.82rem] italic text-zinc-600">
-            &ldquo;Can you set up a product brief page? Nav at the top, big hero with a headline and a short subhead, two feature cards side by side below that, and a CTA button centered underneath. Keep it clean.&rdquo;
-          </p>
-        </div>
+        {/* one line to set it up */}
+        <p className="px-5 pt-6 text-center text-[1rem] text-zinc-700">
+          This is what collaboration with your team could look like.
+        </p>
 
         {/* Panels */}
         <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
@@ -242,9 +240,8 @@ export function BuddyComparisonDiagram() {
                   onClick={() => setSketched(true)}
                   className="rounded-full px-5 py-2 text-[13px] lowercase text-[#1c1b1a] ring-1 ring-[#1c1b1a]/70 transition-colors hover:bg-[#1c1b1a] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b1a]"
                 >
-                  1. sketch it the old way
+                  1. collaborate the old way
                 </button>
-                <p className="mt-2 text-center text-[13px] font-light text-zinc-500">takes ~15 min by hand</p>
               </div>
             )}
             </div>
@@ -269,9 +266,8 @@ export function BuddyComparisonDiagram() {
                         : "bg-white text-[#1c1b1a] ring-[#1c1b1a]/70 hover:bg-[#1c1b1a] hover:text-white",
                     ].join(" ")}
                   >
-                    {generating ? "listening..." : "2. now let buddy listen"}
+                    {generating ? "buddy is listening..." : "2. collaborate with buddy"}
                   </button>
-                  <p className="mt-2 text-center text-[13px] font-light text-zinc-500">takes ~4s</p>
                 </div>
               )}
             </div>

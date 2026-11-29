@@ -238,21 +238,21 @@ function CashHealthy() {
 }
 
 const NET: Stage[] = [
-  { n: "01", reason: "One posted net number hides the real cost.", render: () => <NetPoint /> },
-  { n: "02", reason: "First pass went bright red and loud to scare a decision.", render: () => <NetRangeWide /> },
-  { n: "03", reason: "Softer signal instead — the call stays the user's.", render: () => <NetRangeHealthy /> },
+  { n: "1", reason: "One posted net number hides the real cost.", render: () => <NetPoint /> },
+  { n: "2", reason: "First pass went bright red and loud to scare a decision.", render: () => <NetRangeWide /> },
+  { n: "3", reason: "Softer signal instead — the call stays the user's.", render: () => <NetRangeHealthy /> },
 ];
 
 const COMPLIANCE: Stage[] = [
-  { n: "01", reason: "OK chips hide claim risk underneath.", render: () => <ComplianceBadge /> },
-  { n: "02", reason: "Too implicit — the risk should say itself.", render: () => <ComplianceWarn /> },
-  { n: "03", reason: "28-hr status now feeds claim validity.", render: () => <ComplianceSignal /> },
+  { n: "1", reason: "OK chips hide claim risk underneath.", render: () => <ComplianceBadge /> },
+  { n: "2", reason: "Too implicit — the risk should say itself.", render: () => <ComplianceWarn /> },
+  { n: "3", reason: "28-hr status now feeds claim validity.", render: () => <ComplianceSignal /> },
 ];
 
 const CASH: Stage[] = [
-  { n: "01", reason: "Spreadsheet exports hide timing risk.", render: () => <CashEmpty /> },
-  { n: "02", reason: "Crunch windows make settlement lag first-class.", render: () => <CashCrunch /> },
-  { n: "03", reason: "Clear runway still shows obligations vs inflows.", render: () => <CashHealthy /> },
+  { n: "1", reason: "Spreadsheet exports hide timing risk.", render: () => <CashEmpty /> },
+  { n: "2", reason: "Crunch windows make settlement lag first-class.", render: () => <CashCrunch /> },
+  { n: "3", reason: "Clear runway still shows obligations vs inflows.", render: () => <CashHealthy /> },
 ];
 
 function OutdoorLowContrast() {
@@ -290,8 +290,8 @@ function OutdoorHighContrast() {
 }
 
 const COLOR: Stage[] = [
-  { n: "01", reason: "Gray-on-white themes wash out in sunlight.", render: () => <OutdoorLowContrast /> },
-  { n: "02", reason: "High-contrast fields stay legible outdoors.", render: () => <OutdoorHighContrast /> },
+  { n: "1", reason: "Gray-on-white themes wash out in sunlight.", render: () => <OutdoorLowContrast /> },
+  { n: "2", reason: "High-contrast fields stay legible outdoors.", render: () => <OutdoorHighContrast /> },
 ];
 
 export function TetonicIterationCards() {

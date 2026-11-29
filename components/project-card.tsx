@@ -13,7 +13,7 @@ export function ProjectCard({
   project,
   title,
   radius = 3,
-  nameOnHover = true,
+  nameOnHover = false,
 }: {
   project?: FolderProject;
   title: string;

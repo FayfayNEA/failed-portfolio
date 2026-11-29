@@ -1246,6 +1246,8 @@ function HauledCard({
         <motion.div style={{ x }} className="relative">
           <ProjectCard project={item.project} title={item.title} radius={CARD_R} />
           <SketchFrame w={cw} h={ch} r={CARD_R} seed={seed} at={index * 0.15} on={landed} reduce={reduce} />
+          {/* the name sits under the work, so hovering only plays the video */}
+          <p className="mt-3 text-center text-[15px] lowercase text-[#1c1b1a]">{item.title}</p>
         </motion.div>
       </div>
     </>
@@ -1329,7 +1331,27 @@ function stage(W: number, H: number) {
 /* ── The scene ──────────────────────────────────────────────────────────── */
 type Cards = { product: FolderProject[] };
 
-function Scene({ onReplay, onDone }: { cards: Cards; onReplay: () => void; onDone?: (done: boolean) => void }) {
+/** Set once the intro has played (or been skipped) in this visit: coming back, you go straight to the end. */
+const SEEN_KEY = "intro-seen";
+const seenThisVisit = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+function Scene({
+  onReplay,
+  onDone,
+  resume = false,
+}: {
+  cards: Cards;
+  onReplay: () => void;
+  onDone?: (done: boolean) => void;
+  /** Start on the finished scene when this visit has already seen the intro. */
+  resume?: boolean;
+}) {
   const reduce = useReducedMotion() ?? false;
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -1722,6 +1744,22 @@ function Scene({ onReplay, onDone }: { cards: Cards; onReplay: () => void; onDon
     bodies.current.forEach((b) => (b.mode = "gone"));
     setStep(FINAL);
   };
+  // Seen it already this visit (you came back from a project): no intro, straight to the end.
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (resumed.current || !resume || !seenThisVisit()) return;
+    resumed.current = true;
+    skip();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resume]);
+  useEffect(() => {
+    if (step < FINAL) return;
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      /* private mode: it just plays again next time */
+    }
+  }, [step]);
 
   const sigTransform = sig ? `translate(${sig.ox} ${sig.oy}) scale(${sig.k})` : undefined;
 
@@ -2107,5 +2145,6 @@ function Scene({ onReplay, onDone }: { cards: Cards; onReplay: () => void; onDon
  */
 export function TagIntro({ cards, onDone }: { cards: Cards; onDone?: (done: boolean) => void }) {
   const [run, setRun] = useState(0);
-  return <Scene key={run} cards={cards} onDone={onDone} onReplay={() => setRun((r) => r + 1)} />;
+  // only the first showing resumes; "replay" always plays it through
+  return <Scene key={run} cards={cards} onDone={onDone} resume={run === 0} onReplay={() => setRun((r) => r + 1)} />;
 }

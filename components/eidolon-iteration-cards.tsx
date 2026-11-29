@@ -416,27 +416,27 @@ function ErrorState({ variant }: { variant: "screenRed" | "concernedRed" | "onTh
 
 /* ── Card data ── */
 const HAPTIC: Stage[] = [
-  { n: "01", reason: "Tapping gesture too simple and could be accidental.", render: () => <HapticTap /> },
-  { n: "02", reason: "Haptic + visual = faster decisions and recall, but still can be done by AI. (Neuroscience, 2022)", render: () => <HapticHold /> },
-  { n: "03", reason: "Using a gesture only humans can make encourages trust. (APA, 2023)", render: () => <HapticPad /> },
+  { n: "1", reason: "Tapping gesture too simple and could be accidental.", render: () => <HapticTap /> },
+  { n: "2", reason: "Haptic + visual = faster decisions and recall, but still can be done by AI. (Neuroscience, 2022)", render: () => <HapticHold /> },
+  { n: "3", reason: "Using a gesture only humans can make encourages trust. (APA, 2023)", render: () => <HapticPad /> },
 ];
 
 const AVATAR: Stage[] = [
-  { n: "01", label: "Non-gendered", reason: "Non gendered allows agent to engage in non-biased action.", render: () => <AvatarShot src="/eidolon/b&w 1.png" alt="Avatar, non-gendered black and white base" /> },
-  { n: "02", label: "Illustration", reason: "Uncanny valley is avoided when stylization is between 10 to 30%.", render: () => <AvatarShot src="/eidolon/color (2).png" alt="Avatar, illustration style" /> },
-  { n: "03", label: "Gold Skin", reason: "Gold skin leads to feelings of trust and wisdom.", render: () => <AvatarShot src="/eidolon/color (3).png" alt="Avatar, gold skin pass" /> },
+  { n: "1", label: "Non-gendered", reason: "Non gendered allows agent to engage in non-biased action.", render: () => <AvatarShot src="/eidolon/b&w 1.png" alt="Avatar, non-gendered black and white base" /> },
+  { n: "2", label: "Illustration", reason: "Uncanny valley is avoided when stylization is between 10 to 30%.", render: () => <AvatarShot src="/eidolon/color (2).png" alt="Avatar, illustration style" /> },
+  { n: "3", label: "Gold Skin", reason: "Gold skin leads to feelings of trust and wisdom.", render: () => <AvatarShot src="/eidolon/color (3).png" alt="Avatar, gold skin pass" /> },
 ];
 
 const MONEY: Stage[] = [
-  { n: "01", reason: "Number is too intense and causes stress.", render: () => <MoneyScreen variant="squareTotal" /> },
-  { n: "02", reason: "Rounded edges leads to 14% higher feelings of optimism.", render: () => <MoneyScreen variant="ogGray" /> },
-  { n: "03", reason: "Bar on the top-left follows F-pattern protocol, and green is shown to reduce cortisol. (APA, 2023)", render: () => <MoneyScreen variant="topLeftGreen" /> },
+  { n: "1", reason: "Number is too intense and causes stress.", render: () => <MoneyScreen variant="squareTotal" /> },
+  { n: "2", reason: "Rounded edges leads to 14% higher feelings of optimism.", render: () => <MoneyScreen variant="ogGray" /> },
+  { n: "3", reason: "Bar on the top-left follows F-pattern protocol, and green is shown to reduce cortisol. (APA, 2023)", render: () => <MoneyScreen variant="topLeftGreen" /> },
 ];
 
 const ERRORS: Stage[] = [
-  { n: "01", reason: "Large error state just raises fear.", render: () => <ErrorState variant="screenRed" /> },
-  { n: "02", reason: "Active participation reduces bias but seen as too fearful. (ABX Lab, MIT)", render: () => <ErrorState variant="concernedRed" /> },
-  { n: "03", reason: "AI shows confusion, user forgives more. (Robot Transparency, 2017)", render: () => <ErrorState variant="onTheme" /> },
+  { n: "1", reason: "Large error state just raises fear.", render: () => <ErrorState variant="screenRed" /> },
+  { n: "2", reason: "Active participation reduces bias but seen as too fearful. (ABX Lab, MIT)", render: () => <ErrorState variant="concernedRed" /> },
+  { n: "3", reason: "AI shows confusion, user forgives more. (Robot Transparency, 2017)", render: () => <ErrorState variant="onTheme" /> },
 ];
 
 export function EidolonIterationCards() {

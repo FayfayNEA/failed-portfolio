@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Rosario } from "next/font/google";
 import { BuddyHeroVideo } from "@/components/buddy-hero-video";
 import { BuddyStackChart } from "@/components/buddy-stack-chart";
+import { MoreInfo } from "@/components/more-info";
 import { CaseChallengeDisclosure } from "@/components/case-challenge-disclosure";
 import { buildProjectBreadcrumb } from "@/components/case-breadcrumb";
 import { BUDDY_VIDEO_ZOOM } from "@/lib/buddy-media";
@@ -165,14 +166,14 @@ const CODE_PDF_EXPORT = [
 ].join("\n");
 
 const METADATA_ROWS = [
-  { label: "Timeline", value: "2 weeks" },
+  { label: "how long it took", value: "2 weeks" },
   {
-    label: "Role",
+    label: "what i did",
     value: "Full Stack Engineer\nProduct Designer\nHardware Engineer\nIndustrial Designer",
   },
-  { label: "Budget", value: "$300" },
+  { label: "what it cost", value: "$300" },
   {
-    label: "Tools",
+    label: "what was used",
     value: "Figma\nCursor\nGemini\nRaspberry Pi\nReact\nFastAPI\nLinux",
   },
 ];
@@ -477,33 +478,21 @@ export default function BuddyPage() {
         {/* Description + hero share one column so the intro line meets the video edge. */}
         <div className="flex w-full justify-center">
           <div className="w-full max-w-[min(1216px,calc(100vw-1.5rem))]">
-            <p
-              className={cn(
-                "mb-3 mt-0 w-full text-left font-mono text-[clamp(0.8rem,1.4vw,0.95rem)] font-light leading-snug tracking-[-0.01em] text-zinc-600"
-              )}
-            >
-              {BUDDY_DESCRIPTION}
-            </p>
-
             <BuddyHeroVideo
               uiMockupSrc="/buddy/buddy-ui-mockup.mp4"
               imageMockupSrc="/buddy/buddydemo-full.mp4"
               hardwareSrc="/buddy/sequence-04.mp4"
               poster="/buddy/buddy-ui-mockup-poster.jpg"
             />
+            {/* what it is, in one line, under the video */}
+            <p className="mx-auto mt-6 max-w-[48ch] text-center text-[1.05rem] leading-snug text-zinc-700">
+              {BUDDY_DESCRIPTION}
+            </p>
           </div>
         </div>
 
-        {/* Metadata grid, Timeline, Role, Budget, Team, Tools */}
-        <div className="mb-10 flex flex-wrap justify-center gap-x-16 gap-y-8 lg:gap-x-24">
-          {METADATA_ROWS.map(({ label, value }) => (
-            <div key={label}>
-              <p className="whitespace-pre-line text-[0.8125rem] font-normal leading-snug text-zinc-950">
-                {value}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* the details, folded into one button */}
+        <MoreInfo rows={METADATA_ROWS} />
 
 
         <Divider />
@@ -511,14 +500,20 @@ export default function BuddyPage() {
         {/* PROJECT OVERVIEW */}
         <section id="project-overview" className="scroll-mt-24">
           <SectionLabel>Project Overview</SectionLabel>
-          <h2 className="mb-4 text-[1.35rem] font-medium tracking-[-0.02em] text-zinc-950">
+          <h2 className="max-w-[24ch] text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-zinc-950">
             What if designers didn&apos;t need to spend time creating mockups to understand each other?
           </h2>
-          <p className="w-full text-left text-[0.95rem] leading-[1.75] text-zinc-600">
-            40% of spoken insights get lost (MIT, 2022), and 65% claim poor visual retention (MIT Media Lab). Teams
-            claim 7.5 hours lost to miscommunication (Huang, 2018), at an annual cost of $6.25M (Grammarly / Harris
-            Poll, 2023). After reading those numbers, I designed a handheld device that generates real-time visuals of
-            conversation.
+          <p className="mt-6 max-w-[60ch] text-[1.08rem] leading-[1.8] text-zinc-600">
+            <span className="text-zinc-950">40%</span> of spoken insights get lost{" "}
+            <span className="text-zinc-400">(MIT, 2022)</span>, and <span className="text-zinc-950">65%</span> claim
+            poor visual retention <span className="text-zinc-400">(MIT Media Lab)</span>. Teams claim{" "}
+            <span className="text-zinc-950">7.5 hours</span> lost to miscommunication{" "}
+            <span className="text-zinc-400">(Huang, 2018)</span>, at an annual cost of{" "}
+            <span className="text-zinc-950">$6.25M</span>{" "}
+            <span className="text-zinc-400">(Grammarly / Harris Poll, 2023)</span>.
+          </p>
+          <p className="mt-4 max-w-[60ch] text-[1.08rem] leading-[1.8] text-zinc-950">
+            After reading those numbers, I designed a handheld device that generates real-time visuals of conversation.
           </p>
 
           <BuddyComparisonDiagram />
@@ -550,7 +545,8 @@ export default function BuddyPage() {
               Design Decisions
             </h2>
             <p className="mb-8 w-full max-w-none text-[0.95rem] leading-relaxed text-zinc-600">
-              The final interaction came from the realization that slight motion, gentle colors and interactive materiality is the most powerful tool in user focus.
+              The final interaction came from the realization that slight motion, gentle colors and interactive materiality is the most powerful tool in user focus.{" "}
+              <span className="text-zinc-950">Click through the steps below to play with each one.</span>
             </p>
             <div className="grid grid-cols-1 gap-3 md:auto-rows-fr md:grid-cols-2">
               <BuddyButtonIterations />
@@ -598,7 +594,7 @@ export default function BuddyPage() {
             ]}
           />
 
-          <div className="mb-4 flex w-full flex-col items-center justify-center gap-10 md:flex-row md:flex-wrap md:items-start md:justify-center md:gap-x-16 lg:gap-x-20">
+          <div className="mb-4 flex w-full flex-col items-center justify-center gap-10 md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-x-16 lg:gap-x-20">
             <div className="flex w-full justify-center rounded-2xl border border-transparent p-5 md:w-auto md:max-w-[min(320px,42vw)]">
               <div className="w-full max-w-[min(100%,260px)] sm:max-w-[min(100%,300px)]">
                 <ImageLightbox
@@ -610,7 +606,7 @@ export default function BuddyPage() {
                 />
               </div>
             </div>
-            <div className="flex w-full justify-center rounded-2xl border border-transparent p-5 md:w-auto md:max-w-[min(600px,92vw)]">
+            <div className="flex w-full flex-col items-center rounded-2xl border border-transparent p-5 md:w-auto md:max-w-[min(600px,92vw)]">
               <ImageLightbox
                 src="/buddy/diagram2.png"
                 alt="Buddy session and convergence flow diagram"
@@ -618,18 +614,13 @@ export default function BuddyPage() {
                 wrapperClassName={BUDDY_SYSTEM_DIAGRAM_LIGHTBOX_WRAP}
                 lightBg
               />
+              <p className="mt-4 text-center text-[0.9rem] leading-relaxed text-zinc-600">
+                Audio is captured and transcribed by Whisper, GPT-4 pulls out the core idea, and Mermaid.js or fal.ai
+                turns it into a diagram or an image.
+              </p>
             </div>
           </div>
 
-          <div data-no-sketch className="mb-8 mt-16">
-            <p className="text-[0.88rem] font-medium text-zinc-800">How the stack works end to end</p>
-            <p className="mt-3 text-[0.85rem] leading-relaxed text-zinc-600">
-              Audio is captured and sent to the Whisper API for transcription. The transcript is passed to GPT-4 for
-              interpretation, extracting the core idea from the conversation. Depending on the output type, either
-              Mermaid.js renders a structured diagram or fal.ai generates an image. The backend runs on FastAPI, the
-              frontend on Vite.
-            </p>
-          </div>
 
         </section>
 
@@ -640,7 +631,7 @@ export default function BuddyPage() {
           <SectionLabel>Final Product</SectionLabel>
 
           <h2 className="font-mono font-medium text-[1.4rem] leading-[1.2] tracking-[-0.02em] text-zinc-950 mb-8">
-            The Finished Build
+            The finished hardware build
           </h2>
 
           <div className="mx-auto w-full max-w-[min(920px,calc(100vw-1.5rem))]">
@@ -654,6 +645,9 @@ export default function BuddyPage() {
               className="my-0"
             />
           </div>
+          <p className="mx-auto mt-4 max-w-[60ch] text-center text-[0.95rem] leading-relaxed text-zinc-600">
+            On top of making the software, I also built a hardware device, seen above.
+          </p>
         </section>
 
         <Divider />

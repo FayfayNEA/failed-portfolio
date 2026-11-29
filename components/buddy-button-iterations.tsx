@@ -6,7 +6,7 @@ import type { TargetAndTransition, Transition } from "framer-motion";
 
 const ITERATIONS = [
   {
-    n: "00",
+    n: "1",
     label: "Earliest",
     reason: "No life and distracting.",
     renderButton: () => (
@@ -30,7 +30,7 @@ const ITERATIONS = [
     ),
   },
   {
-    n: "01",
+    n: "2",
     label: "Original Figma",
     reason: "Felt like we were in the Y2K and heavy on eyes.",
     renderButton: () => (
@@ -63,7 +63,7 @@ const ITERATIONS = [
     ),
   },
   {
-    n: "02",
+    n: "3",
     label: "localhost:3000",
     reason: "Too small and heavy font",
     renderButton: () => (
@@ -97,7 +97,7 @@ const ITERATIONS = [
     ),
   },
   {
-    n: "03",
+    n: "4",
     label: "Demo Build",
     reason: "Chosen. Materiality and motion close to life.",
     renderButton: () => (
@@ -136,12 +136,12 @@ const ResetIcon = () => (
 
 const RESET_ITERATIONS: { n: string; reason: string; renderStage: () => React.ReactNode }[] = [
   {
-    n: "00",
+    n: "1",
     reason: "Didn't even think of the reset button at first. :/",
     renderStage: () => null,
   },
   {
-    n: "01",
+    n: "2",
     reason: "Too bright and distracting.",
     renderStage: () => (
       <button
@@ -163,7 +163,7 @@ const RESET_ITERATIONS: { n: string; reason: string; renderStage: () => React.Re
     ),
   },
   {
-    n: "02",
+    n: "3",
     reason: "Right shape, no motion. Read as dead, not alive.",
     renderStage: () => (
       <button className="buddy-rst buddy-rst--static" type="button" aria-label="Restart session">
@@ -172,7 +172,7 @@ const RESET_ITERATIONS: { n: string; reason: string; renderStage: () => React.Re
     ),
   },
   {
-    n: "03",
+    n: "4",
     reason: "Full CCW spin on hover, gave life to the stale page.",
     renderStage: () => (
       <button className="buddy-rst" type="button" aria-label="Restart session">
@@ -427,19 +427,19 @@ function SparkleIndicator() {
 
 const INDICATOR_ITERATIONS: { n: string; hint: string; reason: string; render: () => React.ReactNode }[] = [
   {
-    n: "00",
+    n: "1",
     hint: "drag · click to cycle",
     reason: "Basic loading states. Stale and not intermingled with the software.",
     render: () => <DotIndicator states={STATES_FIVE} />,
   },
   {
-    n: "01",
+    n: "2",
     hint: "click to cycle",
     reason: "Sparkle state to play off current AI research, but too basic and not memorable.",
     render: () => <SparkleIndicator />,
   },
   {
-    n: "02",
+    n: "3",
     hint: "drag · click to cycle",
     reason: "Rebranded to give Buddy a real brand presence and added a hearing state so the user knows it's on but not actively transcribing.",
     render: () => <LogoIndicator />,
@@ -508,10 +508,10 @@ export function BuddyAIIndicatorCard() {
 
 /* ── Starting Background card — iteration viewer ── */
 const BG_ITERATIONS = [
-  { n: "00", reason: "Green background too heavy." },
-  { n: "01", reason: "Cut-off images and felt childlike." },
-  { n: "02", reason: "Purple to induce creativity, too bold." },
-  { n: "03", reason: "Interactive loading state with softer cognitive load and removed text for open mindsets" },
+  { n: "1", reason: "Green background too heavy." },
+  { n: "2", reason: "Cut-off images and felt childlike." },
+  { n: "3", reason: "Purple to induce creativity, too bold." },
+  { n: "4", reason: "Interactive loading state with softer cognitive load and removed text for open mindsets" },
 ];
 
 /* shared wrapper: neutral bg + inset margin */

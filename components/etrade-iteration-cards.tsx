@@ -326,27 +326,27 @@ function DataBlocks({ variant }: { variant: "wall" | "icons" | "cards" }) {
 
 /* ── Card data ── */
 const NAV: Stage[] = [
-  { n: "01", reason: "Ten text-only menu items cram the top bar; every label competes for attention.", render: () => <NavBar variant="text" /> },
-  { n: "02", reason: "Icon beside the label stays compact and scannable in a single row but overwhelming for the user.", render: () => <NavBar variant="inline" /> },
-  { n: "03", reason: "Stacking the icon over its label is clear and allows for two levels of hierarchy for the user to not engage in display disorder.", render: () => <NavBar variant="stack" /> },
+  { n: "1", reason: "Ten text-only menu items cram the top bar; every label competes for attention.", render: () => <NavBar variant="text" /> },
+  { n: "2", reason: "Icon beside the label stays compact and scannable in a single row but overwhelming for the user.", render: () => <NavBar variant="inline" /> },
+  { n: "3", reason: "Stacking the icon over its label is clear and allows for two levels of hierarchy for the user to not engage in display disorder.", render: () => <NavBar variant="stack" /> },
 ];
 
 const BUY: Stage[] = [
-  { n: "01", reason: "Small, low-radius and off-brand purple, the primary action reads as secondary.", render: () => <BuyEvolution variant="small" /> },
-  { n: "02", reason: "Bigger, green and softly rounded, it finally looks like the main action.", render: () => <BuyEvolution variant="bigger" /> },
-  { n: "03", reason: "Rounded with clear tap feedback and large button so fat fingering never occurs.", render: () => <BuyEvolution variant="final" /> },
+  { n: "1", reason: "Small, low-radius and off-brand purple, the primary action reads as secondary.", render: () => <BuyEvolution variant="small" /> },
+  { n: "2", reason: "Bigger, green and softly rounded, it finally looks like the main action.", render: () => <BuyEvolution variant="bigger" /> },
+  { n: "3", reason: "Rounded with clear tap feedback and large button so fat fingering never occurs.", render: () => <BuyEvolution variant="final" /> },
 ];
 
 const CALM: Stage[] = [
-  { n: "01", reason: "Sharp corners raise the physiological stress response under pressure.", render: () => <CalmPanel variant="sharp" /> },
-  { n: "02", reason: "Fully rounded feels soft but loses the precision a trading tool needs to project.", render: () => <CalmPanel variant="round" /> },
-  { n: "03", reason: "8 to 12px corners balance calm and precision, lowering cortisol without going soft. (NIH)", render: () => <CalmPanel variant="mix" /> },
+  { n: "1", reason: "Sharp corners raise the physiological stress response under pressure.", render: () => <CalmPanel variant="sharp" /> },
+  { n: "2", reason: "Fully rounded feels soft but loses the precision a trading tool needs to project.", render: () => <CalmPanel variant="round" /> },
+  { n: "3", reason: "8 to 12px corners balance calm and precision, lowering cortisol without going soft. (NIH)", render: () => <CalmPanel variant="mix" /> },
 ];
 
 const DATA: Stage[] = [
-  { n: "01", reason: "All the data dumped as text at once, you have to scroll to find anything. Display disorder.", render: () => <DataBlocks variant="wall" /> },
-  { n: "02", reason: "Icons and a clear font hierarchy let the eye sort data without reading every word.", render: () => <DataBlocks variant="icons" /> },
-  { n: "03", reason: "Broken into small digestible divs, each chunk is easy to scan and act on. (Tufte / NIH)", render: () => <DataBlocks variant="cards" /> },
+  { n: "1", reason: "All the data dumped as text at once, you have to scroll to find anything. Display disorder.", render: () => <DataBlocks variant="wall" /> },
+  { n: "2", reason: "Icons and a clear font hierarchy let the eye sort data without reading every word.", render: () => <DataBlocks variant="icons" /> },
+  { n: "3", reason: "Broken into small digestible divs, each chunk is easy to scan and act on. (Tufte / NIH)", render: () => <DataBlocks variant="cards" /> },
 ];
 
 export function EtradeIterationCards() {

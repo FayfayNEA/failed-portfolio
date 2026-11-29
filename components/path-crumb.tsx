@@ -13,7 +13,8 @@ const LINK = "rounded-sm hover:underline focus-visible:outline-none focus-visibl
 
 /**
  * The only navigation off the home page: where you are, written as a path on an old
- * computer, top left. A project page shows the folder it lives in, and each part of the
+ * computer, tucked in the top left corner. It sits at the top of the page and scrolls away
+ * with it, so it never floats over the text. A project page shows the folder it lives in, and each part of the
  * path takes you back up to that level.
  */
 export function PathCrumb() {
@@ -32,7 +33,7 @@ export function PathCrumb() {
     <nav
       aria-label="You are here"
       data-keep-colour
-      className="fixed left-8 top-4 z-[90] font-mono text-[15px] lowercase text-[#1c1b1a] md:left-12 md:top-5"
+      className="absolute left-4 top-4 z-[90] font-mono text-[15px] lowercase text-[#1c1b1a] md:left-6 md:top-5"
     >
       <ol className="flex flex-wrap items-center">
         <li>

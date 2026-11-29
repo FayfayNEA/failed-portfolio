@@ -10,6 +10,7 @@ import { ProjectSurface } from "@/components/project-surface";
 import { CaseStudySidebar } from "@/components/case-study-sidebar";
 import type { SidebarSection } from "@/components/case-study-sidebar";
 import { buildProjectBreadcrumb, CaseBreadcrumb } from "@/components/case-breadcrumb";
+import { HandChevron } from "@/components/sketch-frame";
 import { CaseChallengeDisclosure } from "@/components/case-challenge-disclosure";
 import { CoolPageCursor } from "@/components/cool-page-cursor";
 import { AutoPlayVideo } from "@/components/autoplay-video";
@@ -264,7 +265,7 @@ function HeroCarousel({
             className="flex h-9 w-9 items-center justify-center rounded-full text-[1.2rem] leading-none shadow-sm backdrop-blur-md transition-colors touch-manipulation"
             style={{ background: `color-mix(in srgb, ${accentColor} 9%, white 91%)`, color: accentColor, outline: `1px solid color-mix(in srgb, ${accentColor} 18%, transparent)` }}
           >
-            ‹
+            <HandChevron dir="left" />
           </button>
           <div className="flex items-center">
             {images.map((_, i) => (
@@ -291,7 +292,7 @@ function HeroCarousel({
             className="flex h-9 w-9 items-center justify-center rounded-full text-[1.2rem] leading-none shadow-sm backdrop-blur-md transition-colors touch-manipulation"
             style={{ background: `color-mix(in srgb, ${accentColor} 9%, white 91%)`, color: accentColor, outline: `1px solid color-mix(in srgb, ${accentColor} 18%, transparent)` }}
           >
-            ›
+            <HandChevron dir="right" />
           </button>
         </div>
       )}
@@ -411,7 +412,7 @@ function HeroVideoCarousel({
               aria-label="Previous video"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-[1.2rem] leading-none text-zinc-600 shadow-sm ring-1 ring-black/[0.08] backdrop-blur-md transition-colors hover:bg-white active:bg-zinc-100 touch-manipulation"
             >
-              ‹
+              <HandChevron dir="left" />
             </button>
             <div className="flex items-center">
               {videos.map((_, i) => (
@@ -431,7 +432,7 @@ function HeroVideoCarousel({
               aria-label="Next video"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-[1.2rem] leading-none text-zinc-600 shadow-sm ring-1 ring-black/[0.08] backdrop-blur-md transition-colors hover:bg-white active:bg-zinc-100 touch-manipulation"
             >
-              ›
+              <HandChevron dir="right" />
             </button>
           </div>
         )}
