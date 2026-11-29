@@ -35,6 +35,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);fo
 #hud .on{color:var(--bone)} #hud .off{color:var(--bone-4)}
 
 #bar{position:fixed;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:620px){ #hud{display:none} #bar{left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));gap:6px;justify-content:center} #bar button{padding:6px 11px;font-size:13px} }
 button{appearance:none;text-transform:lowercase;border-radius:12px;background:rgba(246,247,249,.85);border:1px solid var(--hair);color:var(--bone-3);
   font-family:var(--body);font-size:13px;padding:7px 15px;cursor:pointer}
 button:hover{color:var(--bone);border-color:var(--bone-4)}
@@ -592,14 +593,14 @@ function labels(){
     nd=NODES[i]; q=proj(nd.x,nd.y,nd.z); if(!q){nd.sx=undefined;continue;}
     nd.sx=q.x; nd.sy=q.y;
     nd.tx0=undefined;
-    if(zoom<0.6) continue;
+    if(zoom<0.42) continue;
     if(q.x<-200||q.x>W+40||q.y<-50||q.y>H+50) continue;
     if(!nd.l) continue;
     if(nd.only&&nd.only!==mode) continue;
     if(mode==='model'&&MODEL[nd.id]==='none'&&focus!==nd.id) continue;   /* Model shows only what a model has */
     var big=(nd.k==='rung'||nd.k==='hub'), on=(selN===nd.id);
     var hh=HL?HL.hop[nd.id]:0, near=HL?(hh===undefined?0.18:(hh<=1?1:(hh===2?0.75:0.55))):1;
-    var appear=Math.min(1,(zoom-0.6)/0.2);
+    var appear=Math.min(1,(zoom-0.42)/0.18);
     var fs=(big?16:14.5)*grow*Math.sqrt(q.d)*(on?1.12:1);
     octx.font=(on||big?'500 ':'400 ')+fs.toFixed(1)+'px '+TXT;
     var fl=(mode==='model'&&FLICK[nd.id])?dim(nd.id):1;   /* flickering names in a model */
@@ -669,9 +670,14 @@ function placePanel(){
 function out(){focus=null;panel.classList.remove('on');hud();}
 function whole(){
   out();
-  pxT=(ALL.x0+ALL.x1)/2; pyT=(ALL.y0+ALL.y1)/2;
-  var pad=110;
-  var zx=W/((ALL.x1-ALL.x0+pad*2)*SC), zy=H/((ALL.y1-ALL.y0+pad*2)*SC);
+  /* on a narrow screen, frame just the main map; otherwise everything */
+  var B=ALL;
+  if(W<700){ B={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9}; NODES.forEach(function(n){ if(n.r==='dog') return;
+    B.x0=Math.min(B.x0,n.x); B.x1=Math.max(B.x1,n.x); B.y0=Math.min(B.y0,n.y); B.y1=Math.max(B.y1,n.y); }); }
+  pxT=(B.x0+B.x1)/2; pyT=(B.y0+B.y1)/2;
+  /* names keep their size while the map shrinks, so leave room for them in screen pixels */
+  var lx=W<700?70:190, ly=W<700?150:120;   /* on a phone the map fills the width; side names can be dragged into view */
+  var zx=Math.max(40,W-2*lx)/((B.x1-B.x0)*SC*1.12), zy=Math.max(40,H-70-2*ly)/((B.y1-B.y0)*SC*1.12);
   zoomT=Math.max(0.3,Math.min(zx,zy));
 }
 document.getElementById('bWords').addEventListener('click',function(e){ e.stopPropagation(); WORDS=!WORDS; this.setAttribute('aria-pressed',String(WORDS)); this.textContent=WORDS?'words on':'words off'; });
@@ -712,12 +718,23 @@ cv.addEventListener('click',function(e){
   else { selN=null; selE=null; }
   LITK=null;
 });
+var PTR={}, pinch=null;   /* fingers on the screen, and a pinch in progress */
+function pinchState(){ var k=Object.keys(PTR); if(k.length<2) return null; var a=PTR[k[0]],b=PTR[k[1]];
+  return {d:Math.hypot(a.x-b.x,a.y-b.y)||1, mx:(a.x+b.x)/2, my:(a.y+b.y)/2}; }
 cv.addEventListener('pointerdown',function(e){
+  PTR[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(PTR).length===2){ pinch=pinchState(); pinch.z=zoomT; drag=false; moved=99; return; }
   drag=true; moved=0; lx=e.clientX; ly=e.clientY;
   cv.classList.add('grabbing'); try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',function(e){
   var r=cv.getBoundingClientRect();
+  if(PTR[e.pointerId]) PTR[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(pinch){ var ps=pinchState(); if(ps){
+      var mx=ps.mx-r.left, my=ps.my-r.top, wx=px+(mx-CX)/(SC*zoom), wy=py+(my-CY)/(SC*zoom);
+      var nz=Math.max(0.3,Math.min(4.2,pinch.z*ps.d/pinch.d)); zoomT=nz; zoom=nz;
+      pxT=wx-(mx-CX)/(SC*nz); pyT=wy-(my-CY)/(SC*nz); px=pxT; py=pyT; }
+    return; }
   if(!drag){ return; }   /* hovering does nothing for now */
   var dx=e.clientX-lx,dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy);
   pxT-=dx/(SC*zoom); pyT-=dy/(SC*zoom); px=pxT; py=pyT;
@@ -725,7 +742,7 @@ cv.addEventListener('pointermove',function(e){
   lx=e.clientX; ly=e.clientY;
 });
 cv.addEventListener('pointerleave',function(){hover=null;});
-function dend(){drag=false;cv.classList.remove('grabbing');}
+function dend(e){ if(e&&e.pointerId!==undefined) delete PTR[e.pointerId]; if(Object.keys(PTR).length<2) pinch=null; drag=false; cv.classList.remove('grabbing'); }
 cv.addEventListener('pointerup',dend); cv.addEventListener('pointercancel',dend);
 cv.addEventListener('wheel',function(e){
   e.preventDefault();
