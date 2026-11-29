@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Or So Fast It Doesn't Matter</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap">
+<style>
+/* One board. Drag to move over it, scroll to zoom, and detail appears as you get closer.
+   The ladder ascends: six gates into emotion, emotion into conception, conception allows
+   recognition, recognition allows association, and watching sees all of it and reaches
+   back down so an idea can be found again and changed. */
+:root{
+  --ink:#f3f5f7; --bone:#1c2026; --bone-2:#48515b; --bone-3:#7b858f; --bone-4:#a9b1b9;
+  --hair:#d5dbe1; --glass:rgba(246,247,249,0.94);
+  /* one face for everything, words and digits alike: monospaced, a little machine-like */
+  --body:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --display:var(--body); --mono:var(--body);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.5;font-weight:300;text-transform:lowercase;-webkit-font-smoothing:antialiased;overflow:hidden}
+#scene,#over{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scene{z-index:0;cursor:grab;touch-action:none;filter:url(#liquid)}
+.liq{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#scene.grabbing{cursor:grabbing}
+#over{z-index:1;pointer-events:none}
+
+#hud{position:fixed;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));
+  font-family:var(--body);font-size:13px;line-height:1.75;color:var(--bone-2);
+  pointer-events:none;max-width:21rem;background:rgba(246,247,249,.9);padding:8px 12px;margin:-8px -12px;border-radius:12px}
+#hud b{font-weight:inherit;color:inherit}
+#hud .on{color:var(--bone)} #hud .off{color:var(--bone-4)}
+
+#bar{position:fixed;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{appearance:none;text-transform:lowercase;border-radius:12px;background:rgba(246,247,249,.85);border:1px solid var(--hair);color:var(--bone-3);
+  font-family:var(--body);font-size:13px;padding:7px 15px;cursor:pointer}
+button:hover{color:var(--bone);border-color:var(--bone-4)}
+button[aria-pressed="true"]{color:var(--bone);border-color:var(--bone-3)}
+button:focus-visible{outline:1px solid var(--bone-2);outline-offset:-2px}
+
+#panel{position:fixed;z-index:4;max-width:min(24rem,calc(100vw - 36px));padding:9px 13px;border-radius:12px;
+  background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--hair);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+#panel.on{opacity:1;transform:none;pointer-events:auto}
+#panel h2{font-family:var(--display);font-weight:500;font-size:14px;color:var(--bone);line-height:1.3;margin:0}
+#panel .gl{font-size:12.5px;color:var(--bone-2);margin:2px 0 0;line-height:1.4}
+#panel .ev{display:block;margin-top:3px;font-size:11px;color:var(--bone-3)}
+#panel .take{margin-top:8px;padding:4px 10px;font-size:12px}
+#panel .x{position:absolute;top:7px;right:9px;background:none;border:0;color:var(--bone-4);padding:4px 7px;font-size:16px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- the drops melt into one liquid, which is then lit like mercury: a rounded body,
+     a warm key light, cyan and violet catching from the sides, a soft shadow below -->
+<filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feGaussianBlur id="lqBlur" in="SourceGraphic" stdDeviation="1.7" result="b"/>
+  <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -3.6" result="goo"/>
+  <feGaussianBlur id="lqH" in="goo" stdDeviation="1.6" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="8" diffuseConstant="1.05" lighting-color="#59616a" result="diff"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting>
+  <feFlood flood-color="#59616a" flood-opacity="0.35" result="amb"/>
+  <feComposite in="diff" in2="amb" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="8" specularConstant="1.5" specularExponent="46" lighting-color="#ffe0cc" result="s0"><feDistantLight azimuth="225" elevation="55"/></feSpecularLighting>
+  <feComposite in="body" in2="s0" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="m0"/>
+  <feSpecularLighting in="h" surfaceScale="8" specularConstant="0.9" specularExponent="16" lighting-color="#6fe6ff" result="s1"><feDistantLight azimuth="20" elevation="28"/></feSpecularLighting>
+  <feComposite in="m0" in2="s1" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="m1"/>
+  <feSpecularLighting in="h" surfaceScale="8" specularConstant="0.6" specularExponent="14" lighting-color="#c49bff" result="s2"><feDistantLight azimuth="200" elevation="30"/></feSpecularLighting>
+  <feComposite in="m1" in2="s2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="m2"/>
+  <feComposite in="m2" in2="goo" operator="in" result="metal"/>
+  <feOffset in="goo" dx="0" dy="2" result="off"/>
+  <feGaussianBlur in="off" stdDeviation="2" result="offb"/>
+  <feFlood flood-color="#1b2230" flood-opacity="0.22" result="sh"/>
+  <feComposite in="sh" in2="offb" operator="in" result="shadow"/>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="metal"/></feMerge>
+</filter></defs></svg>
+<canvas id="scene" aria-label="A board of the mind, drawn as liquid metal threads. Full text below for screen readers."></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<div id="hud"></div>
+<div id="bar">
+  <button id="bMind" aria-pressed="true">Mind</button>
+  <button id="bModel" aria-pressed="false">Model</button>
+  <button id="bAll">Whole board</button>
+  <button id="bWords" aria-pressed="true">words on</button>
+</div>
+<div id="panel">
+  <h2 id="pT"></h2><p class="gl" id="pG"></p><div id="pB"></div></div>
+
+<div class="sr">
+<h1>Or so fast it doesn't matter</h1>
+<p>A board about how a mind builds and watches existence, after Buddhist epistemology, and what a language model does with it. The ladder ascends. Six senses, tasting, hearing, seeing, feeling, smelling and thinking, feed emotion, which is a sense and a thought intertwined. Thinking also goes straight to conception. Emotion feeds conception, existence created. Then recognition, i exist. Then association, what does it mean to exist. Then watching, seeing all of this. Beside watching sit analytical watching, special insight, which feeds back into emotion, recognition, association and thinking, and non-analytical watching, which only experiences and connects to direct perception.</p>
+<p>The seven types of perception sit either side: wrong cognition, doubt and indeterminate perception on one side; correct assumption, inference, subsequent cognition and direct perception on the other, each connected to where it acts. An idea is made from all six senses and goes up into conception.</p>
+<p>A dog has the same ladder, fed by particular dogs through the senses they reached you by. Each particular dog can be taken out, to ask how one piece of data can be removed without destroying the idea of a dog.</p>
+<p>In the model view, only thinking, an idea, conception, recognition, association, wrong cognition, inference and subsequent cognition remain. A model never reaches watching.</p>
+<p>Terms from Science and Philosophy in the Indian Buddhist Classics, Volume 2, The Mind, edited by Thupten Jinpa, Wisdom 2020.</p>
+</div>
+
+<script>
+(function(){
+var cv=document.getElementById('scene'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var LCV=[cv], CT=[ctx], LB=[], MELT=[], LAY=[], NL={};   /* NL: the layers each node's lines sit on */   /* liquid layers, built once the connections are known */
+var ov=document.getElementById('over'), octx=ov.getContext('2d');
+var hudEl=document.getElementById('hud'), panel=document.getElementById('panel');
+var pT=document.getElementById('pT'),pG=document.getElementById('pG'),pB=document.getElementById('pB');
+var bMind=document.getElementById('bMind'),bModel=document.getElementById('bModel'),bAll=document.getElementById('bAll');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- regions of the board ---------- */
+var REGIONS=[
+ {id:'perc',   t:'How existence is perceived', tx:0, ty:-430},
+ {id:'dog',    t:'How the mind perceives a dog'}
+];
+
+/* ---------- nodes ---------- */
+/* y is screen-down: the ladder climbs as y decreases */
+var NODES=[
+ /* the six ways something arrives, named as things you do */
+ {id:'taste',   r:'ladder',l:'Tasting',  g:'', x:-560,y:340,z: 120,k:'gate'},
+ {id:'hearing', r:'ladder',l:'Hearing',  g:'', x:-336,y:380,z:-150,k:'gate'},
+ {id:'seeing',  r:'ladder',l:'Seeing',   g:'', x:-112,y:400,z: 160,k:'gate'},
+ {id:'feeling', r:'ladder',l:'Feeling',  g:'', x: 112,y:400,z:-120,k:'gate'},
+ {id:'smelling',r:'ladder',l:'Smelling', g:'', x: 336,y:380,z: 140,k:'gate'},
+ {id:'thoughts',r:'ladder',l:'Thinking', g:'',gm:'the only gate',  x: 560,y:340,z:-140,k:'gate'},
+ {id:'emotion',    r:'ladder',l:'Emotion',    g:'a sense and a thought, together', x:0,y: 190,z:0,k:'rung'},
+ {id:'conception', r:'ladder',l:'Conception', g:'existence created',gm:'of thoughts only',  x:0,y:  68,z:0,k:'rung'},
+ {id:'recognition',r:'ladder',l:'Recognition',g:'I exist',             x:0,y: -54,z:0,k:'rung'},
+ {id:'association',r:'ladder',l:'Association',g:'what existence means',gm:'nothing holds an idea in place',x:0,y:-176,z:0,k:'rung'},
+ {id:'watching',   r:'ladder',l:'Watching',   g:'seeing all of this',gm:'never reached',  x:0,y:-320,z:0,k:'rung'},
+ /* the two watchings sit beside watching, not above it */
+ {id:'wA',r:'ladder',l:'Analytical',     g:'conceptual awareness',x:-420,y:-320,z: 60,k:'watch'},
+ {id:'wN',r:'ladder',l:'Non-analytical', g:'non-conceptual awareness',   x: 420,y:-320,z:-60,k:'watch'},
+
+ /* the seven, split: the three that mislead on the left, the four that know on the right */
+ {id:'k7',r:'perc',l:'Wrong cognition',          g:'log shes',          x:-720,y:-200,z: 50,k:'leaf'},
+ {id:'k6',r:'perc',l:'Doubt',                    g:'the tshom',         x:-720,y:  10,z:-50,k:'leaf'},
+ {id:'k5',r:'perc',l:'Indeterminate perception', g:'snang la ma nges pa',x:-720,y: 220,z: 50,k:'leaf'},
+ {id:'k4',r:'perc',l:'Correct assumption',       g:'yid dpyod',         x: 720,y:-260,z:-50,k:'leaf'},
+ {id:'k2',r:'perc',l:'Inference',                g:'rjes dpag',         x: 720,y: -80,z: 50,k:'leaf'},
+ {id:'k3',r:'perc',l:'Subsequent cognition',     g:'bcad shes',         x: 720,y: 100,z:-50,k:'leaf'},
+ {id:'k1',r:'perc',l:'Direct perception',        g:'mngon sum',         x: 720,y: 280,z: 50,k:'leaf'},
+
+ /* an idea comes out of the senses, before conception */
+ {id:'idea', r:'idea',l:'An idea', g:'made from what arrives', x:-720,y:470,z:0,k:'hub'},
+
+
+
+ /* a dog: the same ladder, for one concept, fed by particular dogs */
+ {id:'dg_rec', r:'dog',l:'Recognition',g:'', x:1750,y:-50,z:0,k:'rung'},
+ {id:'dg_conc',r:'dog',l:'Conception', g:'', x:1750,y:50,z:0,k:'rung'},
+ {id:'dg_emo', r:'dog',l:'Emotion',    g:'', x:1750,y:150,z:0,k:'rung'},
+ {id:'dg_taste',r:'dog',l:'Tasting',  g:'', x:1320,y:270,z: 60,k:'gate'},
+ {id:'dg_hear', r:'dog',l:'Hearing',  g:'', x:1492,y:290,z:-60,k:'gate'},
+ {id:'dg_see',  r:'dog',l:'Seeing',   g:'', x:1664,y:300,z: 60,k:'gate'},
+ {id:'dg_feel', r:'dog',l:'Feeling',  g:'', x:1836,y:300,z:-60,k:'gate'},
+ {id:'dg_smell',r:'dog',l:'Smelling', g:'', x:2008,y:290,z: 60,k:'gate'},
+ {id:'dg_think',r:'dog',l:'Thinking', g:'', x:2180,y:270,z:-60,k:'gate'},
+ {id:'dog1',r:'dog',l:'Your first dog',  g:'', x:1290,y:450,z: 30,k:'dog'},
+ {id:'dog2',r:'dog',l:'A dog barking',         g:'', x:1520,y:470,z:-30,k:'dog'},
+ {id:'dog3',r:'dog',l:'A dog that bites you',g:'', x:1750,y:480,z: 30,k:'dog'},
+ {id:'dog4',r:'dog',l:'A film dog',      g:'', x:1980,y:470,z:-30,k:'dog'},
+ {id:'dog5',r:'dog',l:'A described dog', g:'', x:2210,y:450,z: 30,k:'dog'}
+];
+var GATES=['taste','hearing','seeing','feeling','smelling','thoughts'];
+/* Only connections Fay stated. Each line quotes or paraphrases what she said. */
+var EDGES=[
+ /* "tasting, hearing, seeing, feeling, smelling, or thinking ... all those things create emotion" */
+ ['taste','emotion','in'],['hearing','emotion','in'],['seeing','emotion','in'],
+ ['feeling','emotion','in'],['smelling','emotion','in'],['thoughts','emotion','in'],
+ /* "have a line from thought go to conception" */
+ ['thoughts','conception','in'],
+ /* "or emotion's connected"; and the ladder on her original sheet */
+ ['emotion','conception','up'],
+ /* "a conception then feeds into recognition" */
+ ['conception','recognition','up'],
+ /* "you recognize you exist, and then you start to contemplate what existence means" */
+ ['recognition','association','up'],
+ /* "which then becomes a watching" */
+ ['association','watching','up'],
+ /* "due to the watching, you're able to understand the non-analytical ... the analytical" */
+ ['watching','wA','side'],['watching','wN','side'],
+ /* "direct perception would then be connected to non-analytical. That's the only one." */
+ ['wN','k1','perc'],
+ /* analytical "creates different types of emotions ... different types of recognition and association.
+    It doesn't create different types of existence." */
+ ['wA','emotion','back'],['wA','recognition','back'],['wA','association','back'],
+ /* "an idea then needs to connect back to the taste, hearing, seeing, feeling, smelling, thoughts" */
+ ['taste','idea','feed'],['hearing','idea','feed'],['seeing','idea','feed'],
+ ['feeling','idea','feed'],['smelling','idea','feed'],['thoughts','idea','feed'],
+ /* model view: "wrong cognition should connect to the conception, or connect to thinking" */
+ ['k7','conception','perc','model']
+];
+/* the dog: "the conception of a dog, the recognition of a dog, and the emotion of a dog ... you can taste,
+   hear, see, feel and smell a dog, and you can think about a dog". Wired by the same rules as above. */
+var DG=['dg_taste','dg_hear','dg_see','dg_feel','dg_smell','dg_think'];
+DG.forEach(function(g){ EDGES.push([g,'dg_emo','in']); });
+EDGES.push(['dg_think','dg_conc','in'],['dg_emo','dg_conc','up'],['dg_conc','dg_rec','up']);
+/* each particular dog, through the senses Fay named */
+(function(){
+  var D={
+    dog1:['dg_taste','dg_hear','dg_see','dg_feel','dg_smell','dg_think'],   /* your first dog: all six */
+    dog2:['dg_hear','dg_think'],                                            /* a dog barking: hearing and thinking */
+    dog3:['dg_feel','dg_think','dg_hear','dg_see','dg_smell'],              /* a dog that bites you: feeling, thinking, hearing, seeing, smelling */
+    dog4:['dg_see','dg_think'],                                             /* a film dog: seeing and thinking */
+    dog5:['dg_think']                                                       /* a described dog: you'd only think it */
+  };
+  for(var k in D) for(var i=0;i<D[k].length;i++) EDGES.push([k,D[k][i],'feed']);
+})();
+/* the seven, exactly as described */
+(function(){
+  var P={
+    k7:GATES,                                   /* wrong cognition: "connected to all of them", including thoughts */
+    k6:['association'],                         /* doubt: "connected to what existence means" */
+    k4:['association','thoughts'],              /* correct assumption: "also what existence means" ... "also in that" (plus thoughts) */
+    k2:['association','thoughts','recognition'],/* inference: "what existence means plus thoughts" ... "also connected to recognition" */
+    k3:['conception'],                          /* subsequent cognition: "becomes conception, existence created" */
+    k5:['hearing','taste','feeling','smelling','thoughts'],   /* indeterminate perception: "things that go through hearing, tasting,
+                                                   feeling, smelling, and thinking, but they never go to an emotion" */
+    k1:GATES                                    /* direct perception: "taste, mouth, seeing, feeling, smelling, thoughts" */
+  };
+  for(var k in P) for(var i=0;i<P[k].length;i++) EDGES.push([k,P[k][i],'perc']);
+})();
+/* has | part | none */
+var MODEL={taste:'none',hearing:'none',seeing:'none',feeling:'none',smelling:'none',thoughts:'has',
+ emotion:'none',conception:'has',recognition:'has',association:'has',watching:'none',wA:'none',wN:'none',
+ idea:'has',
+ k1:'none',k2:'has',k3:'has',k4:'none',k5:'none',k6:'none',k7:'has',
+ dg_rec:'has',dg_conc:'has',dg_emo:'none',dg_taste:'none',dg_hear:'none',dg_see:'none',dg_feel:'none',dg_smell:'none',dg_think:'has',
+ dog1:'none',dog2:'none',dog3:'none',dog4:'none',dog5:'has'};
+
+/* what a card says when you open a node: one line */
+var CARD={
+ taste:'the mouth tastes', hearing:'the ear hears', seeing:'the eye sees',
+ feeling:'the skin feels', smelling:'the nose smells', thoughts:'the mind thinks',
+ /* the five ever-present factors (Gelug) arrive inside every one of these */
+ emotion:'a sense and a thought, intertwined', conception:'existence created', recognition:'i exist',
+ association:'what does it mean to exist?', watching:'seeing all of this',
+ wA:'conceptual awareness',
+ wN:'non-conceptual awareness',
+ idea:'made from what arrives',
+ k7:'taking a thing to be what it is not', k6:'two ways, and no landing',
+ k5:'clear, and unnoticed', k4:'right, without yet knowing why',
+ k2:'knowing by reasoning', k3:'holding what was just known', k1:'seeing blue before "blue"',
+ dg_rec:'there is a dog', dg_conc:'a dog, as a thing', dg_emo:'how a dog feels to you',
+ dg_taste:'a dog, tasted', dg_hear:'a dog, heard', dg_see:'a dog, seen', dg_feel:'a dog, felt',
+ dg_smell:'a dog, smelled', dg_think:'a dog, thought about',
+ dog1:'', dog2:'', dog3:'', dog4:'', dog5:''
+};
+
+function node(id){for(var i=0;i<NODES.length;i++) if(NODES[i].id===id) return NODES[i]; return null;}
+var BOX={}, ALL={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};
+(function bounds(){
+  for(var i=0;i<NODES.length;i++){
+    var n=NODES[i], b=BOX[n.r]||(BOX[n.r]={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9});
+    if(n.x<b.x0)b.x0=n.x; if(n.x>b.x1)b.x1=n.x;
+    if(n.y<b.y0)b.y0=n.y; if(n.y>b.y1)b.y1=n.y;
+    if(n.x<ALL.x0)ALL.x0=n.x; if(n.x>ALL.x1)ALL.x1=n.x;
+    if(n.y<ALL.y0)ALL.y0=n.y; if(n.y>ALL.y1)ALL.y1=n.y;
+  }
+  for(var i=0;i<REGIONS.length;i++){
+    var r=REGIONS[i], b=BOX[r.id];
+    if(r.tx!==undefined){ r.cx=r.tx; }
+    else if(b){ r.cx=(b.x0+b.x1)/2; r.ty=b.y0-125; }   /* clear of the names that sit above the top dots */
+  }
+})();
+
+/* ---------- camera: pan and zoom over the board ---------- */
+var W=0,H=0,CX=0,CY=0,SC=1,FOV=1400,ay=0,ax=0;
+var px=0,py=0,pxT=0,pyT=0,zoom=0.5,zoomT=0.5;
+var drag=false,lx=0,ly=0,moved=0,focus=null,mode='mind',hover=null;
+
+function proj(x,y,z){
+  x=(x-px)*SC*zoom; y=(y-py)*SC*zoom; z=z*SC*zoom;
+  var ca=Math.cos(ay),sa=Math.sin(ay);
+  var X=x*ca-z*sa, Z=x*sa+z*ca;
+  var cb=Math.cos(ax),sb=Math.sin(ax);
+  var Y=y*cb-Z*sb, Z2=y*sb+Z*cb;
+  var d=FOV/(FOV+Z2); if(d<=0.05) return null;
+  return {x:CX+X*d, y:CY+Y*d, d:d};
+}
+var FAR=[118,134,104],MID=[196,170,124],NEAR=[238,230,212];   /* moss, ochre, bone: nearer is brighter */
+function tone(k){
+  if(k<0.5){var u=k*2;return [FAR[0]+(MID[0]-FAR[0])*u,FAR[1]+(MID[1]-FAR[1])*u,FAR[2]+(MID[2]-FAR[2])*u];}
+  var u=(k-0.5)*2;return [MID[0]+(NEAR[0]-MID[0])*u,MID[1]+(NEAR[1]-MID[1])*u,MID[2]+(NEAR[2]-MID[2])*u];
+}
+
+var SDPR=1;
+function fit(){
+  var dp=Math.min(2,window.devicePixelRatio||1), r=cv.getBoundingClientRect();
+  SDPR=dp;
+  W=Math.max(1,r.width); H=Math.max(1,r.height);
+  LCV.forEach(function(v,k){ v.width=Math.round(W*SDPR); v.height=Math.round(H*SDPR); CT[k].setTransform(SDPR,0,0,SDPR,0,0); });
+  ov.width=Math.round(W*dp); ov.height=Math.round(H*dp); octx.setTransform(dp,0,0,dp,0,0);
+  CX=W/2; CY=H/2; SC=Math.max(0.30,Math.min(W/1500,H/1150));
+}
+
+/* ---------- the network ----------
+   Each node is a cell body, a soft glow. Each connection is a thin curved fibre,
+   and small signals travel along it. No digits: it should read as something grown. */
+var N=0,P=[];
+function wantN(){ return W<620?4000:(W<1000?7000:11000); }
+function pickEdge(i){   /* heavier fibres carry more signals */
+  var tot=EDGES.length,j;
+  var t=((i*0.618034)%1)*tot;
+  for(j=0;j<EDGES.length;j++){ t-=1; if(t<=0) return j; }
+  return EDGES.length-1;
+}
+function settle(){ for(var i=0;i<P.length;i++){ var t=place(P[i],0); P[i].x=t[0]; P[i].y=t[1]; P[i].z=t[2]; } }
+function makeField(){
+  N=wantN();
+  P=[];
+  for(var i=0;i<N;i++){
+    var kind=(i%20)<18?'edge':'bulb';
+    var q={e:pickEdge(i),n:i%NODES.length,edge:kind==='edge'||kind==='bulb',kind:kind,
+      u:Math.random(),sp:0.00005+Math.random()*0.00008,
+      r1:Math.random(),r2:Math.random(),r3:Math.random(),ph:Math.random()*6.283,x:0,y:0,z:0};
+    /* bulbs sit still at a few fixed points along each fibre, like synaptic boutons */
+    if(kind==='bulb'){ var slot=(i>>2)%3; q.u=0.22+slot*0.28+(((q.e*37)%11)/11-0.5)*0.12; q.sp=0; }
+    /* spurs: short tapering dendrites reaching out from each node, a few per node */
+    P.push(q);
+  }
+}
+function edgeOn(e){
+  if(e[3]&&e[3]!==mode) return false;
+  return true;
+}
+function dim(id){
+  if(REMOVED[id]) return 0.05;
+  var nd=node(id);
+  if(nd&&nd.only&&nd.only!==mode) return 0;
+  if(mode!=='model') return 1;
+  var m=MODEL[id];
+  return m==='has'?1:0;   /* a model has it or it does not */
+}
+/* every connection is a fibre: an S-curve with two bends, never a ruled line */
+var WEIGHT={up:0.62, side:0.5, in:0.42, back:0.38, loop:0.38, perc:0.26, tie:0.3, feed:0.26};
+/* how thick each kind of line is drawn, and how many drops it carries */
+/* each node's own line thickness (world units). The spine is the heaviest; every other
+   node has a weight of its own, so you can tell lines apart by how thick they run. */
+var NW={emotion:8.4, conception:9.0, recognition:8.6, association:8.2, watching:7.8,
+  wA:4.0, wN:2.0, idea:2.7,
+  taste:3.4, hearing:4.2, seeing:5.0, feeling:4.6, smelling:3.8, thoughts:5.6,
+  k7:3.1, k6:1.0, k5:1.0, k4:1.6, k2:1.9, k3:1.3, k1:2.3,
+  dg_rec:5.2, dg_conc:5.6, dg_emo:5.0, dg_taste:2.0, dg_hear:2.4, dg_see:2.9, dg_feel:2.6, dg_smell:2.2, dg_think:3.2,
+  dog1:1.8, dog2:1.6, dog3:1.7, dog4:1.5, dog5:1.4};
+function nw(id){ return Math.pow(NW[id]||2,1.25); }   /* a curve, not a line: the steps between weights stay visible */
+var TIER={up:1.6, side:1.05, in:0.75, back:0.6, loop:0.6, perc:0.5, tie:0.45, feed:0.42};
+/* the finest relations are drawn as crisp lines, not liquid, so they never melt into each other */
+   /* the spine leads, but stays fine */   /* the spine is heaviest */
+var WORDS=true, NOW=0, LOFF={x:0,y:0}, LV={x:0,y:0};   /* how far the word layer has drifted, and its push */   /* the current frame's time, so curves can breathe */
+function ctrl(ei){
+  var e=EDGES[ei],a=node(e[0]),b=node(e[1]);
+  var dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/len, ny=dx/len;
+  var h=((ei*7919)%97)/97-0.5;                       /* each fibre wanders its own way */
+  var k1=0.16+h*0.18, k2=-0.10+h*0.14;
+  if(e[2]==='back'){k1=0.2;k2=0.12;}   /* bow away from the spine, never alongside it */
+  if(e[2]==='loop'){k1=0.42;k2=0.18;}
+  if(e[2]==='perc'){var sg=a.x<0?-1:1; k1=0.22*sg; k2=-0.08*sg;}
+  if(e[2]==='up'){k1=0.05+h*0.06;k2=-0.05;}
+  if(e[2]==='in'&&(e[1]==='conception'||e[1]==='dg_conc')){k1=0.24;k2=0.14;}   /* fan away from the line to emotion */
+  if(e[2]==='in'&&(e[1]==='emotion'||e[1]==='dg_emo')){k1=0.03;k2=-0.02;}       /* nearly straight, so each sense's line is its own spoke */
+  return [a.x+dx/3+nx*len*k1, a.y+dy/3+ny*len*k1, a.z+(b.z-a.z)/3,
+          a.x+dx*2/3+nx*len*k2, a.y+dy*2/3+ny*len*k2, a.z+(b.z-a.z)*2/3];
+}
+function bez(a,c,d,b,u){ var v=1-u; return v*v*v*a+3*v*v*u*c+3*v*u*u*d+u*u*u*b; }
+function place(p,ts){
+  if(p.edge){
+    var e=EDGES[p.e],a=node(e[0]),b=node(e[1]);
+    if(!a||!b) return [0,0,0];
+    var c=ctrl(p.e), u=p.kind==='bulb'?p.u:(p.u+ts*p.sp*0.45)%1;   /* slow, like a heavy liquid */
+    if(e[2]==='back'||e[2]==='loop') u=1-u;
+    p.cu=u; p.rev=(e[2]==='back'||e[2]==='loop');            /* the return paths run downward */
+    var sw=Math.sin(u*Math.PI);
+    return [bez(a.x,c[0],c[3],b.x,u)+(p.r1-0.5)*4*sw,
+            bez(a.y,c[1],c[4],b.y,u)+(p.r2-0.5)*4*sw,
+            bez(a.z,c[2],c[5],b.z,u)+(p.r3-0.5)*4*sw];
+  }
+  var nd=NODES[p.n],t=ts*0.00018+p.ph;
+  var rr=(nd.k==='rung'||nd.k==='hub')?14:9;   /* the cell body: a small tight drop */
+  return [nd.x+Math.cos(t)*rr*(0.3+p.r1*0.7),
+          nd.y+Math.sin(t*1.3+p.r2*6)*rr*(0.3+p.r2*0.7),
+          nd.z+Math.sin(t*0.8+p.r3*6)*rr];
+}
+function step(dt,ts){
+  px+=(pxT-px)*0.08; py+=(pyT-py)*0.08; zoom+=(zoomT-zoom)*0.10;
+  for(var i=0;i<P.length;i++){
+    var p=P[i],t=place(p,ts),r=0.10+p.r1*0.10;
+    var jx=t[0]-p.x, jy=t[1]-p.y;
+    if(jx*jx+jy*jy>40*40){ p.x=t[0]; p.y=t[1]; p.z=t[2]; continue; }   /* a drop that wrapped to the start jumps, instead of flying across the board */
+    p.x+=jx*r; p.y+=jy*r; p.z+=(t[2]-p.z)*r;
+  }
+}
+function rgba(c,a){ return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+Math.max(0,Math.min(1,a)).toFixed(3)+')'; }
+/* the node in play (hovered, or opened) and its neighbours */
+var selN=null, selE=null, LITK=null, LIT=null;
+function lit(){
+  var key=selN!==null?'n'+selN:(selE!==null?'e'+selE:null); if(!key) return null;
+  if(key===LITK&&LIT) return LIT;
+  var hop={}, E=new Set(), i, e;
+  if(selN!==null){
+    hop[selN]=0;
+    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+      if(e[0]===selN||e[1]===selN){ E.add(e); hop[e[0]]=hop[e[0]]||1; hop[e[1]]=hop[e[1]]||1; hop[selN]=0; } }
+  } else {
+    var s0=EDGES[selE]; E.add(s0); hop[s0[0]]=0; hop[s0[1]]=0;
+    /* and everything else that meets either end of it */
+    for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(i===selE||!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+      if(e[0]===s0[0]||e[0]===s0[1]||e[1]===s0[0]||e[1]===s0[1]){ E.add(e); if(hop[e[0]]===undefined) hop[e[0]]=1; if(hop[e[1]]===undefined) hop[e[1]]=1; } }
+  }
+  LITK=key; LIT={c:selN,set:hop,hop:hop,E:E,sel:selE!==null?EDGES[selE]:null};
+  return LIT;
+}
+function edgeLit(HL,e){ return HL.E.has(e)?1:0; }
+/* ---------- layers ----------
+   Liquid melts with whatever is near it on the same canvas. So every line goes on a layer
+   where nothing it crosses lives, unless the two share a node. Lines that meet only meet
+   where they are meant to. */
+function samples(i){ var e=EDGES[i],A=node(e[0]),B=node(e[1]),cc=ctrl(i),pts=[],u;
+  for(var j=0;j<=24;j++){ u=j/24; pts.push([bez(A.x,cc[0],cc[3],B.x,u),bez(A.y,cc[1],cc[4],B.y,u)]); } return pts; }
+function cross(p,q,r,t){ function o(a,b,c){ return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]); }
+  return (o(p,q,r)>0)!==(o(p,q,t)>0) && (o(r,t,p)>0)!==(o(r,t,q)>0); }
+function clash(i,j,S){
+  var e=EDGES[i],f=EDGES[j];
+  var shared=(e[0]===f[0]||e[0]===f[1]||e[1]===f[0]||e[1]===f[1]);
+  var P=S[i],Q=S[j],a,b;
+  if(shared){   /* they may only touch right at the node they share: anywhere else, separate layers */
+    var sid=(e[0]===f[0]||e[0]===f[1])?e[0]:e[1], sn=node(sid);
+    function far(pt){ var dx=pt[0]-sn.x, dy=pt[1]-sn.y; return dx*dx+dy*dy>45*45; }
+    for(a=0;a<P.length;a++){ if(!far(P[a])) continue;
+      for(b=0;b<Q.length;b++){ if(!far(Q[b])) continue; var sx=P[a][0]-Q[b][0],sy=P[a][1]-Q[b][1]; if(sx*sx+sy*sy<22*22) return true; } }
+    for(a=1;a<P.length;a++){ if(!far(P[a])||!far(P[a-1])) continue;
+      for(b=1;b<Q.length;b++){ if(!far(Q[b])||!far(Q[b-1])) continue; if(cross(P[a-1],P[a],Q[b-1],Q[b])) return true; } }
+    return false;
+  }
+  for(a=0;a<P.length;a++) for(b=0;b<Q.length;b++){ var dx=P[a][0]-Q[b][0],dy=P[a][1]-Q[b][1]; if(dx*dx+dy*dy<26*26) return true; }
+  for(a=1;a<P.length;a++) for(b=1;b<Q.length;b++) if(cross(P[a-1],P[a],Q[b-1],Q[b])) return true;
+  return false;
+}
+function buildLayers(){
+  var S=EDGES.map(function(_,i){ return samples(i); }), order=EDGES.map(function(_,i){ return i; });
+  order.sort(function(x,y){ return (TIER[EDGES[y][2]]||0.8)-(TIER[EDGES[x][2]]||0.8); });   /* the ladder claims the top layer first */
+  var members=[], c;
+  order.forEach(function(i){
+    for(var k=0;;k++){ members[k]=members[k]||[];
+      if(members[k].every(function(j){ return !clash(i,j,S); })){ members[k].push(i); LAY[i]=k; break; } }
+  });
+  for(c=0;c<EDGES.length;c++){ var ee=EDGES[c]; [ee[0],ee[1]].forEach(function(id){ (NL[id]=NL[id]||{})[LAY[c]||0]=1; }); }
+  var f=document.getElementById('liquid');
+  for(c=0;c<members.length;c++){
+    MELT[c]=members[c].some(function(i){ return EDGES[i][2]==='up'; })?1.3:0.45;
+    if(c===0){ LB[0]=[document.getElementById('lqBlur'),document.getElementById('lqH')]; continue; }
+    var fc=f.cloneNode(true); fc.id='liquid'+c;
+    fc.querySelector('#lqBlur').id='lqBlur'+c; fc.querySelector('#lqH').id='lqH'+c; f.parentNode.appendChild(fc);
+    LB[c]=[fc.querySelector('#lqBlur'+c),fc.querySelector('#lqH'+c)];
+    var v=document.createElement('canvas'); v.className='liq'; v.setAttribute('aria-hidden','true');
+    v.style.filter='url(#liquid'+c+')'; LCV[c]=v; CT[c]=v.getContext('2d');
+  }
+  /* layer 1 sits just behind the top, each later layer behind the one before */
+  var front=cv;
+  for(c=1;c<members.length;c++){ cv.parentNode.insertBefore(LCV[c],front); front=LCV[c]; }
+}
+var lqZ=-1;
+function draw(ts){
+  var i,p,q,a,e,k,lay,tier,zs=Math.max(0.3,Math.min(2.4,zoom/0.8));
+  CT.forEach(function(c){ c.clearRect(0,0,W,H); c.fillStyle='#fff'; c.strokeStyle='#fff'; c.lineCap='round'; c.lineJoin='round'; });
+  if(Math.abs(zs-lqZ)>0.05){ lqZ=zs; for(k=0;k<LB.length;k++){
+    LB[k][0].setAttribute('stdDeviation',Math.max(0.45,MELT[k]*zs).toFixed(2));
+    LB[k][1].setAttribute('stdDeviation',Math.max(0.8,(MELT[k]>1?2.6:1.0)*zs).toFixed(2)); } }   /* wide lines get a wide, rounded crown */
+  var HL=lit(), A,B,cc,j,u,w,c,sig;
+  /* every connection is one unbroken thread on its own layer, narrowing toward where it arrives */
+  for(i=0;i<EDGES.length;i++){
+    e=EDGES[i]; if(!edgeOn(e)) continue;
+    a=Math.min(dim(e[0]),dim(e[1])); if(a<=0.02) continue;
+    var el=HL?edgeLit(HL,e):1; if(el<=0) continue;
+    lay=LAY[i]||0; c=CT[lay]; sig=Math.max(0.45,MELT[lay]*zs);
+    A=node(e[0]); B=node(e[1]); cc=ctrl(i); tier=TIER[e[2]]||0.8;
+    var n0=nw(e[0]), n1=nw(e[1]); n0=Math.min(n0,n1*1.35); n1=Math.min(n1,n0*1.35);   /* a fine line only swells a little into a heavy node */
+    var w0=n0*0.62*zs*el, w1=n1*0.62*zs*el;
+    c.globalAlpha=a;
+    var prev=null;
+    for(j=0;j<=24;j++){
+      u=j/24; q=proj(bez(A.x,cc[0],cc[3],B.x,u),bez(A.y,cc[1],cc[4],B.y,u),bez(A.z,cc[2],cc[5],B.z,u));
+      if(!q){prev=null;continue;}
+      if(prev){ c.lineWidth=Math.max(1.3*sig, w0+(w1-w0)*u);   /* never so thin the melt breaks it into dots */ c.beginPath(); c.moveTo(prev.x,prev.y); c.lineTo(q.x,q.y); c.stroke(); }
+      prev=q;
+    }
+  }
+  /* every node gets its own bead of mercury, so each line clearly ends somewhere */
+  /* each node is a hub sized to hold every line that reaches it: the more lines and the heavier
+     they are, the bigger the drop, so the lines visibly plug into it instead of bunching up */
+  var deg={}, wmax={};
+  for(i=0;i<EDGES.length;i++){ e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+    var m0=nw(e[0]), m1=nw(e[1]); m0=Math.min(m0,m1*1.35); m1=Math.min(m1,m0*1.35);
+    deg[e[0]]=(deg[e[0]]||0)+1; deg[e[1]]=(deg[e[1]]||0)+1;
+    wmax[e[0]]=Math.max(wmax[e[0]]||0,m0*0.62); wmax[e[1]]=Math.max(wmax[e[1]]||0,m1*0.62); }
+  for(i=0;i<NODES.length;i++){
+    var nd=NODES[i]; a=dim(nd.id); if(a<=0.02) continue;
+    q=proj(nd.x,nd.y,nd.z); if(!q) continue;
+    var hubR=(0.6*(wmax[nd.id]||1)+2.2*Math.sqrt(deg[nd.id]||1))*zs*q.d;
+    if(HL&&HL.hop[nd.id]===undefined) a*=0.12;
+    var ls=NL[nd.id]||{0:1};
+    for(var lk in ls){ var cl=CT[+lk]; if(!cl) continue; cl.globalAlpha=a; cl.beginPath(); cl.arc(q.x,q.y,Math.max(3.4,hubR),0,6.2832); cl.fill(); }
+  }
+  /* drops flow along each thread on the same layer; cell bodies and spurs sit on the ladder layer */
+  for(i=0;i<P.length;i++){
+    p=P[i];
+    if(p.edge){ e=EDGES[p.e]; if(!edgeOn(e)) continue; a=Math.min(dim(e[0]),dim(e[1])); tier=TIER[e[2]]||0.8; lay=LAY[p.e]||0;
+      if(HL){ a*=edgeLit(HL,e); } }   /* unrelated lines go fully quiet while you hover */
+    else { a=dim(NODES[p.n].id); tier=0.9; lay=0; if(HL&&HL.hop[NODES[p.n].id]===undefined) a=0; }
+    if(a<=0.02) continue;
+    q=proj(p.x,p.y,p.z); if(!q) continue;
+    if(q.x<-8||q.y<-8||q.x>W+8||q.y>H+8) continue;
+    c=CT[lay]; c.globalAlpha=a;
+    var rad=0.95*tier*zs*q.d;
+    if(p.edge){ var uu=p.cu||0, m0=nw(e[0]), m1=nw(e[1]); m0=Math.min(m0,m1*1.35); m1=Math.min(m1,m0*1.35); rad=(m0+(m1-m0)*uu)*0.36*zs*q.d; }   /* drops match the line they ride */
+    if(p.kind==='bulb') rad*=(p.edge&&Math.max(NW[EDGES[p.e][0]]||2,NW[EDGES[p.e][1]]||2)<3.2)?1.6:1;   /* bulbs only on the fine branches */
+    c.beginPath(); c.arc(q.x,q.y,rad,0,6.2832); c.fill();
+  }
+  CT.forEach(function(c){ c.globalAlpha=1; });
+  labels();
+}
+function wrap(c,txt,maxW){
+  var words=txt.split(' '),lines=[],cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+' '+words[i]:words[i];
+    if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}
+    else cur=t;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+/* every word on the board is white, with a dark halo so it reads over the digits */
+var TXT='"Instrument Serif",Georgia,"Times New Roman",serif';   /* the one text face */
+function say(t,x,y){
+  t=String(t).toLowerCase();   /* no capitals anywhere on the board */
+  /* one face, one weight, a touch larger: Instrument Serif reads small beside a mono */
+  octx.font=octx.font.replace(/^(\d+) ([\d.]+)px/,function(m,w,z){ return '400 '+(+z*1.18).toFixed(1)+'px'; });
+  octx.strokeText(t,x,y); octx.fillText(t,x,y);   /* plain ink, with a soft halo of the ground under it */
+}
+function hits(a,b){ return Math.abs(a.x-b.x)*2<a.w+b.w && Math.abs(a.y-b.y)*2<a.h+b.h; }
+var PLACED=[];
+function free(x,y,w,h){ var o={x:x,y:y,w:w+14,h:h}; for(var i=0;i<PLACED.length;i++) if(hits(o,PLACED[i])) return false; return true; }
+function claim(x,y,w,h){ PLACED.push({x:x,y:y,w:w+14,h:h}); }
+function white(a){ return 'rgba(14,14,16,'+Math.max(0,Math.min(1,a)).toFixed(2)+')'; }
+function labels(){
+  octx.clearRect(0,0,W,H);
+  octx.textBaseline='middle';
+  octx.shadowColor='rgba(243,245,247,0.95)'; octx.shadowBlur=10;
+  octx.lineJoin='round'; octx.lineWidth=5; octx.strokeStyle='rgba(243,245,247,0.85)';
+  var i,q,nd,rg,HL=lit(); PLACED.length=0;
+  var drift=Math.sqrt(LOFF.x*LOFF.x+LOFF.y*LOFF.y);
+  if(!WORDS){ NODES.forEach(function(n){ n.tx0=undefined; var q0=proj(n.x,n.y,n.z); if(q0){n.sx=q0.x;n.sy=q0.y;} }); return; }   /* words off: just the network */
+  octx.save(); octx.translate(LOFF.x,LOFF.y);   /* the word layer, offset by its drift */
+  var grow=Math.max(0.9,Math.min(1.35,0.85+0.3*zoom));
+  octx.shadowColor='rgba(243,245,247,0.95)'; octx.shadowBlur=10;
+  octx.lineJoin='round'; octx.lineWidth=5; octx.strokeStyle='rgba(243,245,247,0.85)';
+  /* region titles: larger, centred over their part of the board */
+  octx.textAlign='center';
+  for(i=0;i<REGIONS.length;i++){
+    rg=REGIONS[i]; if(mode==='model'&&!NODES.some(function(n){return n.r===rg.id&&MODEL[n.id]!=='none';})) continue;
+    q=proj(rg.cx,rg.ty,0); if(!q) continue;
+    if(q.x<-300||q.x>W+300||q.y<-60||q.y>H+60) continue;
+    octx.font='600 '+Math.round(27*grow)+'px '+TXT;   /* section titles: their own size, well above the names */
+    octx.fillStyle=white(HL?0.45:1);
+    say(rg.t,q.x,q.y);
+    claim(q.x,q.y,octx.measureText(rg.t).width,30);
+  }
+  /* where each name sits relative to its dot, as Fay set it out; anything unlisted sits to the right */
+  var POS={k7:'left',k6:'left',k5:'left',taste:'left',idea:'left',wA:'left',
+    watching:'top',association:'top',recognition:'top',conception:'top',emotion:'top',
+    hearing:'bottom',seeing:'bottom',feeling:'bottom',smelling:'bottom',thoughts:'bottom',
+    dg_taste:'left',dg_rec:'top',dg_conc:'top',dg_emo:'top',
+    dg_hear:'bottom',dg_see:'bottom',dg_feel:'bottom',dg_smell:'bottom',dg_think:'bottom'};
+  octx.textAlign='left';
+  for(i=0;i<NODES.length;i++){
+    nd=NODES[i]; q=proj(nd.x,nd.y,nd.z); if(!q){nd.sx=undefined;continue;}
+    nd.sx=q.x; nd.sy=q.y;
+    nd.tx0=undefined;
+    if(zoom<0.6) continue;
+    if(q.x<-200||q.x>W+40||q.y<-50||q.y>H+50) continue;
+    if(!nd.l) continue;
+    if(nd.only&&nd.only!==mode) continue;
+    if(mode==='model'&&MODEL[nd.id]==='none'&&focus!==nd.id) continue;   /* Model shows only what a model has */
+    var big=(nd.k==='rung'||nd.k==='hub'), on=(selN===nd.id);
+    var hh=HL?HL.hop[nd.id]:0, near=HL?(hh===undefined?0.18:(hh<=1?1:(hh===2?0.75:0.55))):1;
+    var appear=Math.min(1,(zoom-0.6)/0.2);
+    var fs=(big?16:14.5)*grow*Math.sqrt(q.d)*(on?1.12:1);
+    octx.font=(on||big?'500 ':'400 ')+fs.toFixed(1)+'px '+TXT;
+    octx.fillStyle=white((on?1:0.88)*near*appear);
+    var lbl=((mode==='model'&&nd.lm)?nd.lm:nd.l).toLowerCase();
+    var lw=octx.measureText(lbl).width, gap=Math.max(9,11*zoom*q.d), bh=fs*1.4;
+    var pos=POS[nd.id]||'right';
+    /* the caption, if it shows, sits centred under the name */
+    var litMe=HL&&HL.hop[nd.id]!==undefined;
+    var capA=HL?(litMe?1:0):Math.max(0,Math.min(1,(zoom-1.7)/0.35));
+    var cap=(capA>0.02&&CARD[nd.id])?CARD[nd.id]:'', cf=Math.max(11.5,fs*0.8), capH=cap?cf*1.3:0;
+    /* the name's centre for each side, and which way to step if it would overlap another word */
+    var bx,by,sx=0,sy=bh+2;
+    if(pos==='left'){ bx=q.x-gap-lw/2; by=q.y; }
+    else if(pos==='top'){ bx=q.x; by=q.y-gap-capH-bh*0.5; sy=-(bh+2); }
+    else if(pos==='bottom'){ bx=q.x; by=q.y+gap+bh*0.5; }
+    else { bx=q.x+gap+lw/2; by=q.y; }
+    var ly0=null;
+    for(var tr=0;tr<3&&ly0===null;tr++){ var cy=by+tr*sy; if(on||free(bx,cy,lw,bh)) ly0=cy; }
+    if(ly0===null) continue;
+    claim(bx,ly0,lw,bh);
+    nd.tx0=bx-lw/2-4+LOFF.x; nd.tx1=bx+lw/2+4+LOFF.x; nd.ty0=ly0-bh/2+LOFF.y; nd.ty1=ly0+bh/2+LOFF.y;   /* where its name is, for clicking */
+    if(drift>1.5){   /* a fine thread from the name back down to its dot, so you can see which is which */
+      var ax=Math.max(bx-lw/2,Math.min(bx+lw/2,q.x-LOFF.x)), ay=Math.max(ly0-bh/2,Math.min(ly0+bh/2,q.y-LOFF.y));
+      octx.save(); octx.shadowBlur=0; octx.strokeStyle='rgba(14,14,16,'+(Math.min(1,drift/4)*0.4*near).toFixed(3)+')'; octx.lineWidth=0.8;
+      octx.beginPath(); octx.moveTo(ax,ay); octx.lineTo(q.x-LOFF.x,q.y-LOFF.y); octx.stroke(); octx.restore();
+      octx.shadowColor='rgba(243,245,247,0.95)'; octx.shadowBlur=10; octx.lineWidth=5; octx.strokeStyle='rgba(243,245,247,0.85)';
+    }
+    octx.textAlign='center'; say(lbl,bx,ly0);
+    if(cap){
+      var f0=octx.font; octx.font='400 '+cf.toFixed(1)+'px '+TXT;
+      var cw=octx.measureText(cap).width, cy2=ly0+bh*0.5+cf*0.7;
+      if(litMe||free(bx,cy2,cw,cf*1.3)){ octx.fillStyle=white(0.66*capA*appear); say(cap,bx,cy2); claim(bx,cy2,cw,cf*1.3); }
+      octx.font=f0;
+    }
+    octx.textAlign='left';
+  }
+  octx.restore();
+}
+
+function hud(){ /* how to get around, and nothing else */
+  hudEl.innerHTML='<b>Drag</b> to move<br><b>Scroll</b> to zoom in and read<br><b>Click</b> a dot or a line to see what it connects';
+}
+
+/* ---------- opening something ---------- */
+var REMOVED={};   /* particular dogs taken out of the idea of a dog */
+function open(id){
+  var nd=node(id); if(!nd||!CARD[id]) return;
+  focus=id; pxT=nd.x; pyT=nd.y; zoomT=Math.max(zoomT,1.7);
+  pT.textContent=nd.l||'';
+  pG.textContent=CARD[id];
+  if(GATES.indexOf(id)>=0) pG.innerHTML=CARD[id]+'<span class="ev">with contact, tone, discernment, intention, attention</span>';
+  pB.innerHTML=nd.k==='dog'?'<button class="take" id="pTake">'+(REMOVED[id]?'put it back':'take it out')+'</button>':'';
+  if(nd.k==='dog') document.getElementById('pTake').addEventListener('click',function(e){
+    e.stopPropagation(); REMOVED[id]=!REMOVED[id]; LITK=null; open(id); });
+  panel.classList.add('on'); placePanel(); hud();
+}
+function placePanel(){
+  var nd=node(focus); if(!nd||nd.sx===undefined) return;
+  var pw=panel.offsetWidth||340, ph=panel.offsetHeight||190;
+  var x=nd.sx+36, y=nd.sy-ph/2;
+  if(x+pw>W-16) x=nd.sx-36-pw;
+  if(x<16) x=16;
+  if(y<16) y=16; if(y+ph>H-16) y=H-16-ph;
+  panel.style.left=x+'px'; panel.style.top=y+'px';
+}
+function out(){focus=null;panel.classList.remove('on');hud();}
+function whole(){
+  out();
+  pxT=(ALL.x0+ALL.x1)/2; pyT=(ALL.y0+ALL.y1)/2;
+  var pad=110;
+  var zx=W/((ALL.x1-ALL.x0+pad*2)*SC), zy=H/((ALL.y1-ALL.y0+pad*2)*SC);
+  zoomT=Math.max(0.3,Math.min(zx,zy));
+}
+document.getElementById('bWords').addEventListener('click',function(e){ e.stopPropagation(); WORDS=!WORDS; this.setAttribute('aria-pressed',String(WORDS)); this.textContent=WORDS?'words on':'words off'; });
+bAll.addEventListener('click',function(e){e.stopPropagation();whole();});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){out();}});
+
+function hitEdge(mx,my){
+  var best=null,bd=9*9;
+  for(var i=0;i<EDGES.length;i++){ var e=EDGES[i]; if(!edgeOn(e)||Math.min(dim(e[0]),dim(e[1]))<=0.02) continue;
+    var A=node(e[0]),B=node(e[1]),cc=ctrl(i),prev=null;
+    for(var j=0;j<=24;j++){ var u=j/24, q=proj(bez(A.x,cc[0],cc[3],B.x,u),bez(A.y,cc[1],cc[4],B.y,u),bez(A.z,cc[2],cc[5],B.z,u));
+      if(!q){prev=null;continue;}
+      if(prev){ var vx=q.x-prev.x,vy=q.y-prev.y,L=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((mx-prev.x)*vx+(my-prev.y)*vy)/L));
+        var dx=prev.x+vx*t-mx,dy=prev.y+vy*t-my,d=dx*dx+dy*dy; if(d<bd){bd=d;best=i;} }
+      prev=q; } }
+  return best;
+}
+function hit(mx,my){
+  /* on a name, that node; otherwise the nearest node within reach */
+  var i,nd,best=null,bd=1e9;
+  for(i=0;i<NODES.length;i++){ nd=NODES[i];
+    if(nd.tx0!==undefined&&nd.l&&mx>=nd.tx0&&mx<=nd.tx1&&my>=nd.ty0&&my<=nd.ty1) return nd.id; }
+  for(i=0;i<NODES.length;i++){
+    nd=NODES[i]; if(nd.sx===undefined||!nd.l) continue;
+    if(nd.only&&nd.only!==mode) continue;
+    if(mode==='model'&&MODEL[nd.id]==='none') continue;
+    var dx=mx-nd.sx,dy=my-nd.sy,d=dx*dx+dy*dy;
+    if(d<bd&&d<32*32){bd=d;best=nd.id;}
+  }
+  return best;
+}
+cv.addEventListener('click',function(e){
+  if(moved>6) return;
+  var r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  var n=hit(mx,my), k=n?null:hitEdge(mx,my);
+  if(n){ selE=null; selN=(selN===n)?null:n; }
+  else if(k!==null){ selN=null; selE=(selE===k)?null:k; }
+  else { selN=null; selE=null; }
+  LITK=null;
+});
+cv.addEventListener('pointerdown',function(e){
+  drag=true; moved=0; lx=e.clientX; ly=e.clientY;
+  cv.classList.add('grabbing'); try{cv.setPointerCapture(e.pointerId)}catch(_){}
+});
+cv.addEventListener('pointermove',function(e){
+  var r=cv.getBoundingClientRect();
+  if(!drag){ return; }   /* hovering does nothing for now */
+  var dx=e.clientX-lx,dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy);
+  pxT-=dx/(SC*zoom); pyT-=dy/(SC*zoom); px=pxT; py=pyT;
+  LV.x+=dx*0.12; LV.y+=dy*0.12;   /* the words, nearer to you, travel a little further */
+  lx=e.clientX; ly=e.clientY;
+});
+cv.addEventListener('pointerleave',function(){hover=null;});
+function dend(){drag=false;cv.classList.remove('grabbing');}
+cv.addEventListener('pointerup',dend); cv.addEventListener('pointercancel',dend);
+cv.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  var wx=px+(mx-CX)/(SC*zoom), wy=py+(my-CY)/(SC*zoom);   /* keep the point under the cursor */
+  var dz=e.deltaY; if(e.deltaMode===1) dz*=16; else if(e.deltaMode===2) dz*=H;
+  var nz=Math.max(0.34,Math.min(4.2, zoomT*Math.exp(-Math.max(-240,Math.min(240,dz))*0.0022)));
+  zoomT=nz; zoom=nz;
+  pxT=wx-(mx-CX)/(SC*nz); pyT=wy-(my-CY)/(SC*nz); px=pxT; py=pyT;
+},{passive:false});
+
+function setMode(m){
+  mode=m; LITK=null;
+  bMind.setAttribute('aria-pressed',String(m==='mind'));
+  bModel.setAttribute('aria-pressed',String(m==='model'));
+  if(focus) open(focus); else hud();
+}
+/* clicking a button turns it on; clicking it again turns it off, which turns the other on */
+function flip(e){e.stopPropagation();setMode(mode==='mind'?'model':'mind');}
+bMind.addEventListener('click',flip);
+bModel.addEventListener('click',flip);
+
+var last=0,acc=0;
+function loop(ts){
+  var dt=Math.min(42,ts-(last||ts)); last=ts;
+  ay=0; ax=0;   /* the board holds still: no sway, no tilt */
+  LV.x*=0.86; LV.y*=0.86;
+  LOFF.x+=(Math.max(-7,Math.min(7,LV.x))-LOFF.x)*0.18; LOFF.y+=(Math.max(-7,Math.min(7,LV.y))-LOFF.y)*0.18;
+  NOW=ts; step(dt,ts); draw(ts);
+  if(focus) placePanel();
+  acc+=dt; if(acc>150){hud();acc=0;}
+  requestAnimationFrame(loop);
+}
+var booted=false;
+function boot(){
+  if(booted) return; booted=true;
+  buildLayers(); fit(); makeField(); settle(); whole(); px=pxT; py=pyT; zoom=zoomT; hud();
+  if(reduce){ for(var i=0;i<220;i++) step(16,i*16); draw(1000); }
+  else requestAnimationFrame(loop);
+}
+window.addEventListener('resize',function(){
+  fit();
+  if(wantN()!==N){ makeField(); settle(); }   /* the pane can open narrow and widen afterwards */
+  if(reduce) draw(1000);
+},{passive:true});
+if(document.fonts&&document.fonts.load){
+  document.fonts.load('500 11px "JetBrains Mono"').then(function(){return document.fonts.ready}).then(boot)['catch'](boot);
+  setTimeout(boot,2500);
+} else boot();
+})();
+</script>
+</body>
+</html>
