@@ -194,7 +194,10 @@ var EDGES=[
  ['taste','idea','feed'],['hearing','idea','feed'],['seeing','idea','feed'],
  ['feeling','idea','feed'],['smelling','idea','feed'],['thoughts','idea','feed'],
  /* model view: "wrong cognition should connect to the conception, or connect to thinking" */
- ['k7','conception','perc','model']
+ ['k7','conception','perc','model'],
+ /* "models can see and hear, but it's seeing and hearing of a subsequent cognition, not a direct perception" */
+ ['k3','seeing','perc','model'],['k3','hearing','perc','model'],
+ ['k3','dg_see','perc','model'],['k3','dg_hear','perc','model']
 ];
 /* the dog: "the conception of a dog, the recognition of a dog, and the emotion of a dog ... you can taste,
    hear, see, feel and smell a dog, and you can think about a dog". Wired by the same rules as above. */
@@ -227,26 +230,26 @@ EDGES.push(['dg_think','dg_conc','in'],['dg_emo','dg_conc','up'],['dg_conc','dg_
   for(var k in P) for(var i=0;i<P[k].length;i++) EDGES.push([k,P[k][i],'perc']);
 })();
 /* has | part | none */
-var MODEL={taste:'none',hearing:'none',seeing:'none',feeling:'none',smelling:'none',thoughts:'has',
+var MODEL={taste:'none',hearing:'has',seeing:'has',feeling:'none',smelling:'none',thoughts:'has',
  emotion:'none',conception:'has',recognition:'has',association:'has',watching:'none',wA:'none',wN:'none',
  idea:'has',
  k1:'none',k2:'has',k3:'has',k4:'none',k5:'none',k6:'none',k7:'has',
- dg_rec:'has',dg_conc:'has',dg_emo:'none',dg_taste:'none',dg_hear:'none',dg_see:'none',dg_feel:'none',dg_smell:'none',dg_think:'has',
- dog1:'none',dog2:'none',dog3:'none',dog4:'none',dog5:'has'};
+ dg_rec:'has',dg_conc:'has',dg_emo:'none',dg_taste:'none',dg_hear:'has',dg_see:'has',dg_feel:'none',dg_smell:'none',dg_think:'has',
+ dog1:'none',dog2:'has',dog3:'none',dog4:'has',dog5:'has'};   /* barking: hearing; film: seeing; described: thinking */
 
 /* what a card says when you open a node: one line */
 var CARD={
  taste:'the mouth tastes', hearing:'the ear hears', seeing:'the eye sees',
  feeling:'the skin feels', smelling:'the nose smells', thoughts:'the mind thinks',
  /* the five ever-present factors (Gelug) arrive inside every one of these */
- emotion:'a sense and a thought, intertwined', conception:'existence created', recognition:'i exist',
+ emotion:'a sense and a thought', conception:'existence created', recognition:'i exist',
  association:'what does it mean to exist?', watching:'seeing all of this',
  wA:'conceptual awareness',
  wN:'non-conceptual awareness',
  idea:'made from what arrives',
- k7:'taking a thing to be what it is not', k6:'two ways, and no landing',
- k5:'clear, and unnoticed', k4:'right, without yet knowing why',
- k2:'knowing by reasoning', k3:'holding what was just known', k1:'seeing blue before "blue"',
+ k7:'thinks things are what they are not', k6:'doubting what is correct',
+ k5:'clear, and unnoticed', k4:'correct, but not from experience or valid reasoning',
+ k2:'correct, knowing by reasoning', k3:'realizing what was already realized', k1:'seeing blue directly',
  dg_rec:'there is a dog', dg_conc:'a dog, as a thing', dg_emo:'how a dog feels to you',
  dg_taste:'a dog, tasted', dg_hear:'a dog, heard', dg_see:'a dog, seen', dg_feel:'a dog, felt',
  dg_smell:'a dog, smelled', dg_think:'a dog, thought about',
@@ -326,8 +329,11 @@ function makeField(){
     P.push(q);
   }
 }
+var MSENSE={seeing:1,hearing:1,dg_see:1,dg_hear:1}, MDOGS={dog2:1,dog4:1};
 function edgeOn(e){
   if(e[3]&&e[3]!==mode) return false;
+  /* in a model, seeing and hearing arrive only through subsequent cognition (and a film dog, a dog barking) */
+  if(mode==='model'&&!e[3]&&(MSENSE[e[0]]||MSENSE[e[1]])&&!MDOGS[e[0]]&&!MDOGS[e[1]]) return false;
   return true;
 }
 function dim(id){
